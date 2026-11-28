@@ -13,6 +13,7 @@ export default class Projectile {
         this.size = new Size(this.radius*2, this.radius*2);
         this.velocity = velocity;
         this.sprite = new Sprite(ability.form.data_config.sprite, this.size.dw, this.size.dh);
+        this.speed = ability.form.data_config.speed;
         //this.sprite = this.determineSprite();        
 
     }
@@ -51,8 +52,8 @@ export default class Projectile {
 
     updateProjectile(renderer, camera, deltaTime){
         this.renderProjectile(renderer, camera, deltaTime);
-        this.position.x = this.position.x + this.velocity.x *150 * deltaTime;
-        this.position.y = this.position.y + this.velocity.y *150 * deltaTime;
+        this.position.x = this.position.x + this.velocity.x *this.speed * deltaTime;
+        this.position.y = this.position.y + this.velocity.y *this.speed * deltaTime;
     }
 
     // castEntityProjectile(array, enemy, target, ability) {
