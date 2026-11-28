@@ -18,7 +18,7 @@ import { entityProjectilesArray, projectilesArray, radialArray, screenSize, test
 import { animationLogicUpdate } from "./AnimationLogic.js";
 import { getMapHeight, getMapWidth, getTile, tileMapConfig, tileMapData } from "./MapLogic.js";
 import { movementLogicUpdate } from "./MovementLogic.js";
-import { ABILITY_ENTITY_TYPE } from "../../data/ability_data/ability_entity_type.js";
+import { ABILITY_ENTITY_TYPE } from "../../data/ability_entity_data/ability_entity_type.js";
 
 
 let nextMap = false;

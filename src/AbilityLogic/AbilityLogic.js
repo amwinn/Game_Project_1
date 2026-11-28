@@ -3,7 +3,7 @@ import { Position, Size, Sprite } from "../Utility.js";
 import Projectile from "../AbilityEntity/Projectile.js";
 import Area from "../AbilityEntity/AreaOfEffect.js";
 import { radialArray } from "../Main.js";
-import { ABILITY_ENTITY_TYPE } from "../../data/ability_data/ability_entity_type.js"
+import { ABILITY_ENTITY_TYPE } from "../../data/ability_entity_data/ability_entity_type.js"
 
 export function castAbility(ability, source, dataSet){
     let form = ability.form.type;
