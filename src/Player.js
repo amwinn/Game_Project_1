@@ -32,7 +32,7 @@ export default class Player{
         // this.max_mana = 100;
         this.spawnState = ENTITY_STATE.UNSPAWNED;
         this.base_speed = 332;
-        this.speed = null; //was 1, could make this.base_speed
+        this.speed = this.base_speed; //was 1, could make this.base_speed
         this.modifiers = [];
         this.effectsOverTime = [];
         this.configReference = PLAYER_CONFIG[this.type];
