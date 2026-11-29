@@ -11,6 +11,7 @@ import { tileMap, getMapWidth, getMapHeight } from "./MapLogic.js";
 
 
 export function returnSpeed(entity) {
+    entity.speed = entity.base_speed;
     let fastComponent = 1;
     let slowComponent = 0;
     let stunComponent = 1;
@@ -29,7 +30,7 @@ export function returnSpeed(entity) {
             }
         }
     }
-    entity.speed = 1*((fastComponent-slowComponent)*stunComponent);
+    entity.speed = entity.speed * 1*((fastComponent-slowComponent)*stunComponent);
     return entity.speed;
 }
 
