@@ -35,8 +35,8 @@ export default class Entity {
         this.cooldown = cooldown;
         this.sprite = new Sprite(CREATURE_RENDER[this.type].idle[this.direction][0], this.size.dw, this.size.dh)
         //this.sprite = this.determineSprite();
-        this.base_speed = 1;
-        this.speed = 1;
+        this.base_speed = 100;
+        this.speed = this.base_speed;
         this.modifiers = [];
         this.effectsOverTime = [];
         this.configReference = CREATURE_CONFIG[this.type];
@@ -75,17 +75,16 @@ export default class Entity {
         inRange = this.entityRangeCheck(entity, target, 20 )
         if(inRange != true) { 
             const angle = Math.atan2(((target.position.y + target.size.dh/5) - this.position.y), ((target.position.x + target.size.dw/5) - this.position.x))  //the /5 for size x and size y are to make center of player sprite the target, not top left
-            this.velocity.y = Math.sin(angle)/1.5;
-            this.velocity.x = Math.cos(angle)/1.5;
+            this.velocity.y = Math.sin(angle);
+            this.velocity.x = Math.cos(angle);
         } 
         if(inRange === true) { 
             this.velocity.x = 0;
             this.velocity.y = 0;
         }
 
-
-        this.position.x = this.position.x + this.velocity.x *this.speed;
-        this.position.y = this.position.y + this.velocity.y *this.speed;
+        this.position.x += this.velocity.x *this.speed *deltaTime;
+        this.position.y += this.velocity.y *this.speed *deltaTime;
         
     }
 
@@ -101,11 +100,11 @@ export default class Entity {
             this.velocity.y = 0;
         } else if(inRange != true) {
             const angle = Math.atan2(((target.position.y + target.size.dh/5) - this.position.y), ((target.position.x + target.size.dw/5) - this.position.x))
-            this.velocity.y = Math.sin(angle)/1.5;
-            this.velocity.x = Math.cos(angle)/1.5;
+            this.velocity.y = Math.sin(angle);
+            this.velocity.x = Math.cos(angle);
         }
-        this.position.x = this.position.x + this.velocity.x *this.speed;
-        this.position.y = this.position.y + this.velocity.y *this.speed;
+        this.position.x = this.position.x + this.velocity.x *this.speed *deltaTime;
+        this.position.y = this.position.y + this.velocity.y *this.speed *deltaTime;
         
     }
 
