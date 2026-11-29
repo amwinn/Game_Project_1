@@ -89,7 +89,7 @@ function updatePlayerVelocity(player) {
     if(activeMovementKeys.has("KeyS")) {velocity.y += 1;}
     if(activeMovementKeys.has("KeyD")) {velocity.x += 1;}
     const length = Math.sqrt(velocity.x**2 + velocity.y**2);
-    if(length > 0) {
+    if(length !== 0) {
         velocity.x /= length;
         velocity.y /= length;
     }
