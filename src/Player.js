@@ -10,7 +10,7 @@ import Container from "./GameLogic/Container.js"
 import GameLogic from "./GameLogic/GameLogic.js";
 
 export default class Player{
-    constructor(position, size, velocity) {
+    constructor(position, size) {
         this.position = position;
         // this.position.x = x;
         // this.position.y = y;
@@ -18,9 +18,9 @@ export default class Player{
         this.size = size;
         // this.dw = dw;
         // this.dh = dh;
-        this.velocity = velocity;
-        this.previousVelocity = velocity;
-        this.diagonalVelocity = velocity*.7; //could instead do Math.SQRT2 but there are too many decimal positions involved
+        this.velocity = {x:0,y:0};   
+        //this.previousVelocity = velocity;
+        //this.diagonalVelocity = velocity*.7; //could instead do Math.SQRT2 but there are too many decimal positions involved
         this.previousPosition = {x: position.x, y: position.y};
         this.direction = "right"; //default value, could set to null but might mess with default rendered sprite?
         this.animationDirection = "right"
@@ -31,8 +31,8 @@ export default class Player{
         // this.mana = 100;//rough draft
         // this.max_mana = 100;
         this.spawnState = ENTITY_STATE.UNSPAWNED;
-        this.base_speed = 1;
-        this.speed = 1;
+        this.base_speed = 332;
+        this.speed = null; //was 1, could make this.base_speed
         this.modifiers = [];
         this.effectsOverTime = [];
         this.configReference = PLAYER_CONFIG[this.type];
@@ -56,6 +56,7 @@ export default class Player{
         player.effectsOverTime.forEach((effect,i) => {
             effect.update(deltaTime);
         });
+        console.log(player.position.x, player.speed, player.direction)
     }
 
     spawnPlayer() {
