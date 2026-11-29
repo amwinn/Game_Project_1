@@ -16,7 +16,7 @@ import { biomeSprites } from "../AssetRegistry.js";
 import Item from "../Item.js";
 import { entityProjectilesArray, projectilesArray, radialArray, screenSize, test_item_array, testItemMap } from "../Main.js";
 import { animationLogicUpdate } from "./AnimationLogic.js";
-import { getMapHeight, getMapWidth, getTile, tileMapConfig, tileMapData } from "./MapLogic.js";
+import { getMapHeight, getMapWidth, getTile, tileMap, tileMapConfig, tileMapData } from "./MapLogic.js";
 import { movementLogicUpdate } from "./MovementLogic.js";
 import { ABILITY_ENTITY_TYPE } from "../../data/ability_entity_data/ability_entity_type.js";
 
@@ -509,14 +509,20 @@ entityCollisionResolution(entity1, entity2) {
     //Necessary because if the user ctrl + zooms out too far, the player could spawn outside the bounds of the map
     //Must be called in mapHandler for intial map, as well as in changeMap while playerSpawned is once again false
     repositionPlayer() {
-        if (this.player.position.x > tileMapConfig.columns * tileMapConfig.tsize && this.player.spawnState === ENTITY_STATE.UNSPAWNED) {
+        if (this.player.position.x > tileMapConfig.columns * tileMapConfig.tsize ) {
             this.player.position.x = (tileMapConfig.columns * tileMapConfig.tsize) / 2;
             console.log("repositioned player")
         }
-        if (this.player.position.y > (tileMapConfig.rows * tileMapConfig.tsize) && this.player.spawnState === ENTITY_STATE.UNSPAWNED) {
+        if(this.player.position.x < (0-this.player.size.dw)) {
+            this.player.position.x = (tileMapConfig.columns * tileMapConfig.tsize)/2;
+        }
+        if (this.player.position.y > (tileMapConfig.rows * tileMapConfig.tsize) ) {
             this.player.position.y = (tileMapConfig.rows * tileMapConfig.tsize) / 2;
             console.log("repositioned player")
         };
+        if(this.player.position.y < (0-this.player.size.dh)) {
+            this.player.position.y = (tileMapConfig.rows * tileMapConfig.tsize)/2;
+        }
     }
 
 /*
