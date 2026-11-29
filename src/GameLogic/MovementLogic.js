@@ -93,7 +93,6 @@ function updatePlayerVelocity(player) {
         velocity.x /= length;
         velocity.y /= length;
     }
-    console.log(velocity.x, velocity.y)
 
 
     player.velocity.x = velocity.x;

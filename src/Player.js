@@ -56,7 +56,6 @@ export default class Player{
         player.effectsOverTime.forEach((effect,i) => {
             effect.update(deltaTime);
         });
-        console.log(player.position.x, player.speed, player.direction)
     }
 
     spawnPlayer() {
