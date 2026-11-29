@@ -52,33 +52,52 @@ export function withinBottomBounds(character) {
 
 
 export function movementLogicUpdate(player) {
-    adjustDiagonalVelocity(player);
+    updatePlayerVelocity(player);
+    //adjustDiagonalVelocity(player);
         
 }
 //this will need to be changed to be more abstract in that it will have to take in whatever keys are assigned to movement
 //perhaps something like activeMovementKeys.has(defaultKeyBindings.up.key) which wouldnt work but just a thought
-function adjustDiagonalVelocity(player){
-    //player.setPreviousPosition(); 
-    const isDiagonal = (
-        (activeMovementKeys.has("KeyW") && activeMovementKeys.has("KeyD")) ||
-        (activeMovementKeys.has("KeyW") && activeMovementKeys.has("KeyA")) ||
-        (activeMovementKeys.has("KeyS") && activeMovementKeys.has("KeyD")) ||
-        (activeMovementKeys.has("KeyS") && activeMovementKeys.has("KeyA")) 
-    );
+// function adjustDiagonalVelocity(player){
+//     //player.setPreviousPosition(); 
+//     const isDiagonal = (
+//         (activeMovementKeys.has("KeyW") && activeMovementKeys.has("KeyD")) ||
+//         (activeMovementKeys.has("KeyW") && activeMovementKeys.has("KeyA")) ||
+//         (activeMovementKeys.has("KeyS") && activeMovementKeys.has("KeyD")) ||
+//         (activeMovementKeys.has("KeyS") && activeMovementKeys.has("KeyA")) 
+//     );
 
-    const hasConflictingDirections = (
-        (activeMovementKeys.has("KeyW") && activeMovementKeys.has("KeyS")) ||
-        (activeMovementKeys.has("KeyA") && activeMovementKeys.has("KeyD"))
-    );
-    //console.log(player.velocity, player.diagonalVelocity)
+//     const hasConflictingDirections = (
+//         (activeMovementKeys.has("KeyW") && activeMovementKeys.has("KeyS")) ||
+//         (activeMovementKeys.has("KeyA") && activeMovementKeys.has("KeyD"))
+//     );
+//     //console.log(player.velocity, player.diagonalVelocity)
     
-    if(isDiagonal) {
-        player.velocity = player.diagonalVelocity;
-    } else if(hasConflictingDirections) {
-        player.velocity =0;
-    } else {
-        player.velocity = player.previousVelocity;
+//     if(isDiagonal) {
+//         player.velocity = player.diagonalVelocity;
+//     } else if(hasConflictingDirections) {
+//         player.velocity =0;
+//     } else {
+//         player.velocity = player.previousVelocity;
+//     }
+
+// }
+function updatePlayerVelocity(player) {
+    let velocity = {x:0, y:0};
+    if(activeMovementKeys.has("KeyW")) {velocity.y -= 1;}
+    if(activeMovementKeys.has("KeyA")) {velocity.x -= 1;}
+    if(activeMovementKeys.has("KeyS")) {velocity.y += 1;}
+    if(activeMovementKeys.has("KeyD")) {velocity.x += 1;}
+    const length = Math.sqrt(velocity.x**2 + velocity.y**2);
+    if(length > 0) {
+        velocity.x /= length;
+        velocity.y /= length;
     }
+    console.log(velocity.x, velocity.y)
+
+
+    player.velocity.x = velocity.x;
+    player.velocity.y = velocity.y;
 
 }
 
