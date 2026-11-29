@@ -67,7 +67,7 @@ export const enemyMasterArray = [
 
 let playerPosition = new Position(screenSize.width/2, screenSize.height/2);
 let playerSize = new Size(tileMapConfig.tsize/1.5, tileMapConfig.tsize/1.5); //both were /1.5
-let player = new Player(playerPosition, playerSize, 332);
+let player = new Player(playerPosition, playerSize);
 
 //DEPENDENTS
 const renderLogic = new RenderLogic(camera, player); //originally objectMap, changed to map, easier to type and more concise
