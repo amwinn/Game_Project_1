@@ -4,11 +4,11 @@ export default class Item {
     constructor(id, durability, sprite, x, y) {
         this.id = id;
         this.uid = generateUID();
-        this.durability = durability;
+        this.durability = durability; //will rely on item_data
         this.owner = null;
-        this.sprite = sprite;
-        this.x = x;
-        this.y = y;
+        this.sprite = sprite; //will rely on item_render and loaded imagegroup
+        this.x = x; //probably remove from class arg
+        this.y = y; //probably remove from class arg
 
     }
 }
