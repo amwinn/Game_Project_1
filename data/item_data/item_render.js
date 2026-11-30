@@ -1,0 +1,2 @@
+//will have ALL render objs here, such as WEAPON_RENDER, ARMOR_RENDER(would include all slots besides weapon), ITEM_RENDER (for misc non-equipped items)
+//could also alternatively have the render objs based on if item can exist in equippable vs unequippable (all can exist in world as drops)
