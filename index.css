@@ -1,0 +1,37 @@
+.vitalsContainer {
+    width: 15%;
+    height: 10%;
+    background-color: rgb(95, 103, 109);
+    border: 2px solid rgb(0, 0, 0, .5);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+  
+}
+
+.statBar {
+    width: 80%;
+    height: 10%;
+    border: 2px solid rgb(124, 129, 137);
+}
+
+#healthFill {
+    width: 100%;
+    height: 100%;
+    background-color: rgb(14, 235, 128);
+}
+
+#manaFill {
+    /* width: 100%; */
+    height: 100%;
+    background-color: #717ef5;
+
+}
+
+#staminaFill {
+    width: 100%;
+    height: 100%;
+    background-color: rgb(229, 219, 31);
+}
