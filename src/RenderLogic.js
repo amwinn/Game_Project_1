@@ -139,7 +139,11 @@ export default class RenderLogic{
             this.test_renderLoot(renderer, item, this.camera)
         })
         //END TEST CODE
+
+        
         fillBar(userInterface.vitalsUI.manaBarFill, this.player.stats.mana);
+        fillBar(userInterface.vitalsUI.healthBarFill, this.player.stats.health);
+        fillBar(userInterface.vitalsUI.staminaBarFill, this.player.stats.stamina);
 
         
 
