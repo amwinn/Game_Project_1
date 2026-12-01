@@ -1,8 +1,17 @@
+#gameUI {
+    padding: 0px;
+    margin: 0px;
+}
+
 .vitalsContainer {
+    position: absolute;
+    bottom: 5px;
+    left: 35%;
+    transform: translateX(50%);
     width: 15%;
     height: 10%;
-    background-color: rgb(95, 103, 109);
-    border: 2px solid rgb(0, 0, 0, .5);
+    /* background-color: rgb(95, 103, 109);
+    border: 2px solid rgb(0, 0, 0, .5); */
     border-radius: 10px;
     display: flex;
     flex-direction: column;
@@ -14,19 +23,22 @@
 .statBar {
     width: 80%;
     height: 10%;
-    border: 2px solid rgb(124, 129, 137);
+    border: 3px solid rgba(6, 6, 7, .5);
+    border-radius: 10px;
 }
 
 #healthFill {
     width: 100%;
     height: 100%;
-    background-color: rgb(14, 235, 128);
+    background-color: rgb(238, 83, 41);
+    border-radius: 10px;
 }
 
 #manaFill {
     /* width: 100%; */
     height: 100%;
-    background-color: #717ef5;
+    background-color: #d667e0;
+    border-radius: 10px;
 
 }
 
@@ -34,4 +46,5 @@
     width: 100%;
     height: 100%;
     background-color: rgb(229, 219, 31);
+    border-radius: 10px;
 }
