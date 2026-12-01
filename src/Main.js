@@ -154,7 +154,7 @@ function gameLoop(){
     //temp spot end
     //renderLoot(renderer); //temp spot while testing, move to renderLogic eventually
     renderLogic.renderHandler(renderer);
-    displayVitals(player);
+    //displayVitals(player);
     displayControls();
     inputLogic.executeInput(deltaTime);
 
