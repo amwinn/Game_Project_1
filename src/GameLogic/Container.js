@@ -2,6 +2,18 @@ export default class Container {
     constructor() {
         this.inventory = [];
     }
+
+
+    addItem(item) {
+        this.inventory.push(item);
+    }
+
+
+
+
+
+
+
 }
 
 
