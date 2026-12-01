@@ -298,6 +298,7 @@ playerPortalCheck(player, array) {
 projectilePlayerCollision(array, player) { 
     array.forEach((arrayItem, arrayIndex) => {
         if(
+            arrayItem.source !== player &&
             arrayItem.position.x + arrayItem.size.dw > player.position.x  &&
             arrayItem.position.x  < player.position.x + player.size.dw &&
             arrayItem.position.y + arrayItem.size.dh > player.position.y &&
