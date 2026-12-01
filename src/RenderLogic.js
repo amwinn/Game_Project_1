@@ -1,13 +1,15 @@
 import { meleeEntityArray, rangedEntityArray } from "./Entity.js";
 import { gameObjectArray } from "./GameObject.js";
-import { entityProjectilesArray, projectilesArray, radialArray } from "./Main.js";
+import { entityProjectilesArray, gameUI, projectilesArray, radialArray } from "./Main.js";
 import { objectSpawnTracker } from "./GameLogic/GameLogic.js";
-import { test_item_array } from "./Main.js";
+import { test_item_array, userInterface } from "./Main.js";
 import { mapDatabase } from "../data/map_data/map_data.js";
 import { getMapHeight, getMapWidth, getTile, tileMapConfig, tileMapData } from "./GameLogic/MapLogic.js";
 import { BIOME_CONFIG } from "../data/biome_data/biome_config.js";
 import { GAMEOBJECT_SUBTYPE, MESH_SUBTYPE, MESH_TYPE } from "../data/biome_data/biome_type.js";
 import { biomeSprites } from "./AssetRegistry.js";
+import { fillBar } from "./UserInterface/Vitals.js";
+
 
 
 
@@ -137,6 +139,9 @@ export default class RenderLogic{
             this.test_renderLoot(renderer, item, this.camera)
         })
         //END TEST CODE
+        fillBar(userInterface.vitalsUI.manaBarFill, this.player.stats.mana);
+
+        
 
         
     }
