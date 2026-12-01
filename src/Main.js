@@ -14,6 +14,8 @@ import { Position, Size } from "./Utility.js";
 
 import { tileMapConfig } from "./GameLogic/MapLogic.js";
 
+import { loadUI } from "./UserInterface/UserInterface.js";
+import { fillBar } from "./UserInterface/Vitals.js"
 //******************************************************************************INITIAL GUIDANCE******************************************************************************
 //firstly, ctrl and - will zoom out on code and side bars, ctrl and + will zome in, we are one increment zoomed in, so to go default hit ctrl and -
 //to add curor to multiple lines, ctrl alt up/down, alt click to selectively do so
@@ -32,6 +34,7 @@ document.body.style.cursor = "crosshair";
 const gameMap = document.getElementById("gameCanvas");
 const renderer = gameMap.getContext("2d");
 export const gameUI = document.getElementById("gameUI");
+
 
 //Screensize
 export const screenSize = {width: window.innerWidth, height: window.innerHeight};
@@ -124,9 +127,10 @@ function displayControls() {
 //        renderer.drawImage(item.sprite.image, item.x-camera.x, item.y-camera.x, 64, 64);
 //     });
 // }
-
+export const userInterface = loadUI();
 let lastTime = null;
 function gameLoop(){
+
     //console.log(BIOME_CONFIG)
     //temp test start
     audio.volume = .2;
