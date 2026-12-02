@@ -1,5 +1,4 @@
 import { Sprite, Position } from "./Utility.js";
-import { spriteData_player } from "../data/player_spriteData.js";
 import { PLAYER_RENDER } from "../data/entity_data/entity_render.js";
 import { PLAYER_CONFIG } from "../data/entity_data/entity_config.js";
 import { PLAYER_TYPE } from "../data/entity_data/entity_type.js";
