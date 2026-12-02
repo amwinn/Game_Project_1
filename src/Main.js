@@ -33,7 +33,7 @@ document.body.style.cursor = "crosshair";
 //Canvas / Context
 const gameMap = document.getElementById("gameCanvas");
 const renderer = gameMap.getContext("2d");
-export const gameUI = document.getElementById("gameUI");
+export const gameUI = document.getElementById("gameUI"); //would prefer this in userinterface.js but it was circular dependency
 
 
 //Screensize
@@ -134,7 +134,7 @@ function gameLoop(){
     //console.log(BIOME_CONFIG)
     //temp test start
     audio.volume = .2;
-    //audio.play();
+    audio.play();
     //temp test end, remove once confirmed working on other pcs
     let currentTime = performance.now();
     if(lastTime === null) {
