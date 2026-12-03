@@ -19,6 +19,7 @@ import { animationLogicUpdate } from "./AnimationLogic.js";
 import { getMapHeight, getMapWidth, getTile, tileMap, tileMapConfig, tileMapData } from "./MapLogic.js";
 import { movementLogicUpdate } from "./MovementLogic.js";
 import { ABILITY_ENTITY_TYPE } from "../../data/ability_entity_data/ability_entity_type.js";
+import { GAMEOBJECT_CONFIG } from "../../data/biome_data/gameobject_config.js";
 
 
 let nextMap = false;
@@ -467,15 +468,15 @@ entityCollisionResolution(entity1, entity2) {
                             const gameObject = grouping === GAMEOBJECT_TYPE.SPAWNER ? new Spawner() : new GameObject(); 
                             gameObject.type = grouping;
                             gameObject.subType = GAMEOBJECT_SUBTYPE[grouping][item]; 
-                            gameObject.position = new Position(x, y);
-                            gameObject.size = new Size(tileMapConfig.tsize, tileMapConfig.tsize); 
+                            gameObject.position = new Position(x+(tileMapConfig.tsize*GAMEOBJECT_CONFIG[grouping].tile_size_offset.x), y+(tileMapConfig.tsize*GAMEOBJECT_CONFIG[grouping].tile_size_offset.y));
+                            gameObject.size = new Size(tileMapConfig.tsize*GAMEOBJECT_CONFIG[grouping].collision_factor.x, tileMapConfig.tsize*GAMEOBJECT_CONFIG[grouping].collision_factor.y); 
                             gameObject.sprite = biomeSprites[gameObject.type][gameObject.subType]; //was gameObjectSprite[grouping][GAMEOBJECT_TYPE[grouping][item]]
 
                             switch(grouping) {
                                 case GAMEOBJECT_TYPE.BUSH:
                                     
-                                    gameObject.position = new Position(x + (tileMapConfig.tsize / 3.3), y + tileMapConfig.tsize / 3.5);
-                                    gameObject.size = new Size(tileMapConfig.tsize /2, tileMapConfig.tsize /2);
+                                    // gameObject.position = new Position(x + (tileMapConfig.tsize / 3.3), y + tileMapConfig.tsize / 3.5);
+                                    // gameObject.size = new Size(tileMapConfig.tsize /2, tileMapConfig.tsize /2);
                                     //bushObjectArray.push(gameObject);
                                     gameObjectArray.push(gameObject);
                                     break;
