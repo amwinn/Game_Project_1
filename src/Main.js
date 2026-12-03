@@ -134,13 +134,15 @@ function gameLoop(){
     //console.log(BIOME_CONFIG)
     //temp test start
     audio.volume = .2;
-    audio.play();
+    //audio.play();
     //temp test end, remove once confirmed working on other pcs
     let currentTime = performance.now();
     if(lastTime === null) {
         lastTime = currentTime;
     }
-    const deltaTime = (currentTime - lastTime) /1000;//REMINDER, MEASURED IN SECONDS, BECAUSE WE /1000 TO CONVERT MILLISECONDS TO SECONDS
+    //clamping with min so that it stops teleporting entitied outside of map bounds if i alt tab
+    const deltaTime = Math.min((currentTime - lastTime) /1000, .10);
+    //const deltaTime = (currentTime - lastTime) /1000;//REMINDER, MEASURED IN SECONDS, BECAUSE WE /1000 TO CONVERT MILLISECONDS TO SECONDS
     lastTime = currentTime;
     renderer.clearRect(0,0, gameMap.width, gameMap.height);
     gameLogic.mapHandler(deltaTime);
