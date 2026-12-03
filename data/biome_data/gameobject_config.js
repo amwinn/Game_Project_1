@@ -5,25 +5,25 @@ export const GAMEOBJECT_CONFIG = {
     [GAMEOBJECT_TYPE.BUSH]: {
        tile_size_offset: {x: .5, y: .5},
        render_factor: {x: 1, y: 1},
-       collision_factor: {x: 1, y: 1}
+       collision_factor: {x: .5, y: .5}
     },
     [GAMEOBJECT_TYPE.PORTAL]: {
-       tile_size_offset: {x: 1, y: 1},
+       tile_size_offset: {x: 0, y: 0},
        render_factor: {x: 1, y: 1},
        collision_factor: {x: 1, y: 1}
     },
     [GAMEOBJECT_TYPE.ROCK]: {
-       tile_size_offset: {x: 1, y: 1},
+       tile_size_offset: {x: 0, y: 0},
        render_factor: {x: 1, y: 1},
        collision_factor: {x: 1, y: 1}
     },
     [GAMEOBJECT_TYPE.SPAWNER]: {
-       tile_size_offset: {x: 1, y: 1},
+       tile_size_offset: {x: 0, y: 0},
        render_factor: {x: 1, y: 1},
        collision_factor: {x: 1, y: 1}
     },
     [GAMEOBJECT_TYPE.TREE]: {
-       tile_size_offset: {x: 1, y: 1},
+       tile_size_offset: {x: 0, y: 0},
        render_factor: {x: 1, y: 1},
        collision_factor: {x: 1, y: 1}
     }
