@@ -4,6 +4,9 @@ import { withinBottomBounds, withinLeftBounds, withinRightBounds, withinTopBound
 //import { gameObjectMasterArray } from "../Main.js";
 import { gameObjectArray} from "../GameObject.js";
 import { GAMEOBJECT_TYPE } from "../../data/biome_data/biome_type.js";
+import { tileMapConfig } from "../GameLogic/MapLogic.js";
+import { GAMEOBJECT_CONFIG } from "../../data/biome_data/gameobject_config.js";
+import { PLAYER_CONFIG } from "../../data/entity_data/entity_config.js";
 
 export default class MovementAction extends Action {
 
@@ -51,10 +54,10 @@ export default class MovementAction extends Action {
         array.forEach((object, objectIndex) => {
             if(
                 object.type !== GAMEOBJECT_TYPE.PORTAL &&
-                player.position.x  + player.size.dw/3  > object.position.x &&  
-                player.position.x   < object.position.x + object.size.dw/1.5 && 
-                player.position.y + player.size.dh/1.3 > object.position.y && 
-                player.position.y   < object.position.y + object.size.dh/1.5 
+                player.position.x  + player.size.dw *PLAYER_CONFIG[player.type].collision_factor.x  > object.position.x &&  //was /3
+                player.position.x   < object.position.x + object.size.dw*GAMEOBJECT_CONFIG[object.type].collision_factor.x && //was /1.5
+                player.position.y + player.size.dh *PLAYER_CONFIG[player.type].collision_factor.y > object.position.y && //was /1.3
+                player.position.y   < object.position.y + object.size.dh*GAMEOBJECT_CONFIG[object.type].collision_factor.y //was /1.5
             ) {
                 switch(player.direction) {
 
