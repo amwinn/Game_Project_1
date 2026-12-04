@@ -16,6 +16,8 @@ import { tileMapConfig } from "./GameLogic/MapLogic.js";
 
 import { loadUI } from "./UserInterface/UserInterface.js";
 import { fillBar } from "./UserInterface/Vitals.js"
+import { PLAYER_CONFIG } from "../data/entity_data/entity_config.js";
+import { PLAYER_TYPE } from "../data/entity_data/entity_type.js";
 //******************************************************************************INITIAL GUIDANCE******************************************************************************
 //firstly, ctrl and - will zoom out on code and side bars, ctrl and + will zome in, we are one increment zoomed in, so to go default hit ctrl and -
 //to add curor to multiple lines, ctrl alt up/down, alt click to selectively do so
@@ -68,8 +70,8 @@ export const enemyMasterArray = [
     rangedEntityArray
 ];
 
-let playerPosition = new Position(screenSize.width/2, screenSize.height/2);
-let playerSize = new Size(tileMapConfig.tsize/1.5, tileMapConfig.tsize/1.5); //both were /1.5
+let playerPosition = new Position(null, null); // was screenSize.width/2, screenSize.height/2 but it is overwritten anyways in gamelogic on init
+let playerSize = new Size(tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].render_factor.x, tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].render_factor.y); //both were /1.5
 let player = new Player(playerPosition, playerSize);
 
 //DEPENDENTS
