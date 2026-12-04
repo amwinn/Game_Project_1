@@ -96,6 +96,7 @@ export const CREATURE_CONFIG = {
 
 export const PLAYER_CONFIG = {
     [PLAYER_TYPE.PLAYER]: {
+        collision_factor: {x: .5, y:.7},
         stats: {
             health: {
                 default: 100,
