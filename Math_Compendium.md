@@ -20,7 +20,7 @@
 - distance = Math.sqrt(((vector.x^2)+(vector.y^2)))
 - velocity = {x: vector.x/distance, y: vector.y/distance}
 
-# Normalize vector
+# Normalize Vector
 - Find the magnitude: Math.sqrt(x^2 + y^2 + z^2)
 - Normalized vector = ((x/magnitude), (y/magnitude), (z/magnitude))
 - Primary point is to conserve the direction of the vector and its components while removing magnitude/length/distance from the equation
