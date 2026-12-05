@@ -7,6 +7,7 @@ import { updateModifiers } from "./AbilityLogic/ModifierLogic.js";
 import { screenSize } from "./Main.js";
 import Container from "./GameLogic/Container.js"
 import GameLogic from "./GameLogic/GameLogic.js";
+import { tileMapConfig } from "./GameLogic/MapLogic.js";
 
 export default class Player{
     constructor(position, size) {
@@ -58,8 +59,8 @@ export default class Player{
     }
 
     spawnPlayer() {
-        this.position.x = screenSize.width/2;
-        this.position.y = screenSize.height/2;
+        this.position.x = screenSize.width/2 + (tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].tile_size_offset.x);
+        this.position.y = screenSize.height/2 + (tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].tile_size_offset.y);
     }
 
 
