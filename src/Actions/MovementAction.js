@@ -52,12 +52,27 @@ export default class MovementAction extends Action {
 
     playerObjectCollision(player, array) {
         array.forEach((object, objectIndex) => {
+            if(object.type === GAMEOBJECT_TYPE.PORTAL) {return;}
+            const playerOffSet = {
+                x: tileMapConfig.tsize * ((1-PLAYER_CONFIG[player.type].scale.x)/2),
+                y: tileMapConfig.tsize * ((1-PLAYER_CONFIG[player.type].scale.y)/2)
+            }
+            const objectOffSet = {
+                x: tileMapConfig.tsize * ((1-GAMEOBJECT_CONFIG[object.type].scale.x)/2),
+                y: tileMapConfig.tsize * ((1-GAMEOBJECT_CONFIG[object.type].scale.y)/2)
+
+            }
+            const playerCollisionFactor = {
+                x:player.size.dw *PLAYER_CONFIG[player.type].collision_factor.x,
+                y:player.size.dw *PLAYER_CONFIG[player.type].collision_factor.y
+            }
+            console.log(playerOffSet, objectOffSet)
             if(
                 object.type !== GAMEOBJECT_TYPE.PORTAL &&
-                player.position.x  + player.size.dw *PLAYER_CONFIG[player.type].collision_factor.x  > object.position.x &&  //was /3
-                player.position.x   < object.position.x + object.size.dw*GAMEOBJECT_CONFIG[object.type].collision_factor.x && //was /1.5
+                player.position.x - tileMapConfig.tsize * ((1-PLAYER_CONFIG[player.type].scale.x)/2)  + player.size.dw *PLAYER_CONFIG[player.type].collision_factor.x  > object.position.x - tileMapConfig.tsize*(1-(GAMEOBJECT_CONFIG[object.type].scale.x))/2 &&  //was /3
+                player.position.x  < object.position.x + object.size.dw*GAMEOBJECT_CONFIG[object.type].collision_factor.x && //was /1.5
                 player.position.y + player.size.dh *PLAYER_CONFIG[player.type].collision_factor.y > object.position.y && //was /1.3
-                player.position.y   < object.position.y + object.size.dh*GAMEOBJECT_CONFIG[object.type].collision_factor.y //was /1.5
+                player.position.y  < object.position.y + object.size.dh*GAMEOBJECT_CONFIG[object.type].collision_factor.y //was /1.5
             ) {
                 switch(player.direction) {
 
