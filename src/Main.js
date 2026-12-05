@@ -71,7 +71,7 @@ export const enemyMasterArray = [
 ];
 
 let playerPosition = new Position(null, null); // was screenSize.width/2, screenSize.height/2 but it is overwritten anyways in gamelogic on init
-let playerSize = new Size(tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].render_factor.x, tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].render_factor.y); //both were /1.5
+let playerSize = new Size(tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].scale.x, tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].scale.y); //both were /1.5
 let player = new Player(playerPosition, playerSize);
 
 //DEPENDENTS
