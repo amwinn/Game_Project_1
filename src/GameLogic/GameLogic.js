@@ -470,6 +470,10 @@ entityCollisionResolution(entity1, entity2) {
                                 x: (1-GAMEOBJECT_CONFIG[grouping].scale.x)/2,
                                 y: (1-GAMEOBJECT_CONFIG[grouping].scale.y)/2
                             } 
+                            const scale = {
+                                x:GAMEOBJECT_CONFIG[grouping].scale.x,
+                                y:GAMEOBJECT_CONFIG[grouping].scale.y
+                            }
                             gameObject.type = grouping;
                             gameObject.subType = GAMEOBJECT_SUBTYPE[grouping][item]; 
                             gameObject.position = new Position(x+(tileMapConfig.tsize*offSet.x), y+(tileMapConfig.tsize*offSet.y));
