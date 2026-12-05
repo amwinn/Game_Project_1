@@ -477,7 +477,7 @@ entityCollisionResolution(entity1, entity2) {
                             gameObject.type = grouping;
                             gameObject.subType = GAMEOBJECT_SUBTYPE[grouping][item]; 
                             gameObject.position = new Position(x+(tileMapConfig.tsize*offSet.x), y+(tileMapConfig.tsize*offSet.y));
-                            gameObject.size = new Size(tileMapConfig.tsize*GAMEOBJECT_CONFIG[grouping].scale.x, tileMapConfig.tsize*GAMEOBJECT_CONFIG[grouping].scale.y); 
+                            gameObject.size = new Size(tileMapConfig.tsize*scale.x, tileMapConfig.tsize*scale.y); 
                             gameObject.sprite = biomeSprites[gameObject.type][gameObject.subType]; //was gameObjectSprite[grouping][GAMEOBJECT_TYPE[grouping][item]]
 
                             switch(grouping) {
