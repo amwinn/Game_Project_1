@@ -69,8 +69,8 @@ updatePortalSpawner(array, deltaTime) {
             const magePosition  = new Position(portal.position.x, portal.position.y) //same
             const meleeEnemySize = new Size(tileMapConfig.tsize/2, tileMapConfig.tsize/2); //eventually remove these and inside the spawnEntity function just call a new Size(creatureTypeData.creature_name.size.dw/dh)
             const rangedEnemySize = new Size(tileMapConfig.tsize/2, tileMapConfig.tsize/2); //eventually remove these and inside the spawnEntity function just call a new Size(creatureTypeData.creature_name.size.dw/dh)
-            this.spawnEntity(meleeEntityArray, 50, CREATURE_TYPE.FOREST_CREATURE, Entity.melee, meleePosition, meleeEnemySize, {x: 1, y: 1}, 5, 7); //had to have both velocity values or else it wouldnt have worked
-            this.spawnEntity(rangedEntityArray, 25, CREATURE_TYPE.GREATER_FOREST_CREATURE, Entity.mage, magePosition, rangedEnemySize, {x:1, y:1}, 5, 7); //maybe change cooldown number to random number, between 400-500?   
+            this.spawnEntity(meleeEntityArray, 0, CREATURE_TYPE.FOREST_CREATURE, Entity.melee, meleePosition, meleeEnemySize, {x: 1, y: 1}, 5, 7); //had to have both velocity values or else it wouldnt have worked
+            this.spawnEntity(rangedEntityArray, 0, CREATURE_TYPE.GREATER_FOREST_CREATURE, Entity.mage, magePosition, rangedEnemySize, {x:1, y:1}, 5, 7); //maybe change cooldown number to random number, between 400-500?   
             portal.spawnTimer = 0;      
         }
     }
@@ -465,11 +465,15 @@ entityCollisionResolution(entity1, entity2) {
                             if(objectSpawnTracker.has(tileID) || !isTileValid) {
                                 continue; //if use return, it will only load the first screen chunk of items
                             } else {objectSpawnTracker.add(tileID);}
-                            const gameObject = grouping === GAMEOBJECT_TYPE.SPAWNER ? new Spawner() : new GameObject(); 
+                            const gameObject = grouping === GAMEOBJECT_TYPE.SPAWNER ? new Spawner() : new GameObject();
+                            const offSet = {
+                                x: (1-GAMEOBJECT_CONFIG[grouping].scale.x)/2,
+                                y: (1-GAMEOBJECT_CONFIG[grouping].scale.y)/2
+                            } 
                             gameObject.type = grouping;
                             gameObject.subType = GAMEOBJECT_SUBTYPE[grouping][item]; 
-                            gameObject.position = new Position(x+(tileMapConfig.tsize*GAMEOBJECT_CONFIG[grouping].tile_size_offset.x), y+(tileMapConfig.tsize*GAMEOBJECT_CONFIG[grouping].tile_size_offset.y));
-                            gameObject.size = new Size(tileMapConfig.tsize*GAMEOBJECT_CONFIG[grouping].render_factor.x, tileMapConfig.tsize*GAMEOBJECT_CONFIG[grouping].render_factor.y); 
+                            gameObject.position = new Position(x+(tileMapConfig.tsize*offSet.x), y+(tileMapConfig.tsize*offSet.y));
+                            gameObject.size = new Size(tileMapConfig.tsize*GAMEOBJECT_CONFIG[grouping].scale.x, tileMapConfig.tsize*GAMEOBJECT_CONFIG[grouping].scale.y); 
                             gameObject.sprite = biomeSprites[gameObject.type][gameObject.subType]; //was gameObjectSprite[grouping][GAMEOBJECT_TYPE[grouping][item]]
 
                             switch(grouping) {
