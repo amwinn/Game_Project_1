@@ -98,7 +98,7 @@ export const PLAYER_CONFIG = {
     [PLAYER_TYPE.PLAYER]: {
         tile_size_offset: {x: 0, y: 0},
         scale: {x: .75 ,y: .75},
-        collision_factor: {x: .5, y:.7},
+        collision_factor: {x: .3, y:.7},
         stats: {
             health: {
                 default: 100,
