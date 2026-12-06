@@ -466,7 +466,7 @@ entityCollisionResolution(entity1, entity2) {
                                 continue; //if use return, it will only load the first screen chunk of items
                             } else {objectSpawnTracker.add(tileID);}
                             const gameObject = grouping === GAMEOBJECT_TYPE.SPAWNER ? new Spawner() : new GameObject();
-                            const offSet = {
+                            const tilePositionOffset = {
                                 x: (1-GAMEOBJECT_CONFIG[grouping].scale.x)/2,
                                 y: (1-GAMEOBJECT_CONFIG[grouping].scale.y)/2
                             } 
@@ -476,7 +476,7 @@ entityCollisionResolution(entity1, entity2) {
                             }
                             gameObject.type = grouping;
                             gameObject.subType = GAMEOBJECT_SUBTYPE[grouping][item]; 
-                            gameObject.position = new Position(x+(tileMapConfig.tsize*offSet.x), y+(tileMapConfig.tsize*offSet.y));
+                            gameObject.position = new Position(x+(tileMapConfig.tsize*tilePositionOffset.x), y+(tileMapConfig.tsize*tilePositionOffset.y));
                             gameObject.size = new Size(tileMapConfig.tsize*scale.x, tileMapConfig.tsize*scale.y); 
                             gameObject.sprite = biomeSprites[gameObject.type][gameObject.subType]; //was gameObjectSprite[grouping][GAMEOBJECT_TYPE[grouping][item]]
                             gameObjectArray.push(gameObject);
