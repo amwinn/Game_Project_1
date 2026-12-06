@@ -59,8 +59,8 @@ export default class Player{
     }
 
     spawnPlayer() {
-        this.position.x = screenSize.width/2 + (tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].tile_size_offset.x);
-        this.position.y = screenSize.height/2 + (tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].tile_size_offset.y);
+        this.position.x = screenSize.width/2 + (tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].image_padding_offset.x);
+        this.position.y = screenSize.height/2 + (tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].image_padding_offset.y);
     }
 
 

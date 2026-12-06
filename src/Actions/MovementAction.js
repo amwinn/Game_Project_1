@@ -53,13 +53,13 @@ export default class MovementAction extends Action {
     playerObjectCollision(player, array) {
         array.forEach((object, objectIndex) => {
             if(object.type === GAMEOBJECT_TYPE.PORTAL) {return;}
-            const playerOffSet = {
-                x: tileMapConfig.tsize *  PLAYER_CONFIG[player.type].tile_size_offset.x,
-                y: tileMapConfig.tsize *  PLAYER_CONFIG[player.type].tile_size_offset.y
+            const playerOffset = {
+                x: tileMapConfig.tsize *  PLAYER_CONFIG[player.type].image_padding_offset.x,
+                y: tileMapConfig.tsize *  PLAYER_CONFIG[player.type].image_padding_offset.y
             }
-            const objectOffSet = {
-                x: tileMapConfig.tsize * GAMEOBJECT_CONFIG[object.type].tile_size_offset.x,
-                y: tileMapConfig.tsize * GAMEOBJECT_CONFIG[object.type].tile_size_offset.y
+            const objectOffset = {
+                x: tileMapConfig.tsize * GAMEOBJECT_CONFIG[object.type].image_padding_offset.x,
+                y: tileMapConfig.tsize * GAMEOBJECT_CONFIG[object.type].image_padding_offset.y
 
             }
             const playerCollisionFactor = {
@@ -76,10 +76,10 @@ export default class MovementAction extends Action {
             //object collision factor x dictates padding on right side of object, left side of player | object collision y dictates padding on botton of object, top of player
             if(
                 object.type !== GAMEOBJECT_TYPE.PORTAL &&
-                player.position.x   + playerCollisionFactor.x  > object.position.x - objectOffSet.x &&  //was /3
-                player.position.x -playerOffSet.x  < object.position.x + objectCollisionFactor.x && //was /1.5
-                player.position.y + playerCollisionFactor.y > object.position.y -objectOffSet.y && //was /1.3
-                player.position.y -playerOffSet.y < object.position.y + objectCollisionFactor.y //was /1.5
+                player.position.x   + playerCollisionFactor.x  > object.position.x - objectOffset.x &&  //was /3
+                player.position.x - playerOffset.x  < object.position.x + objectCollisionFactor.x && //was /1.5
+                player.position.y + playerCollisionFactor.y > object.position.y - objectOffset.y && //was /1.3
+                player.position.y - playerOffset.y < object.position.y + objectCollisionFactor.y //was /1.5
             ) {
                 switch(player.direction) {
 

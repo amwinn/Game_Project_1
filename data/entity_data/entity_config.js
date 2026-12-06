@@ -96,7 +96,7 @@ export const CREATURE_CONFIG = {
 
 export const PLAYER_CONFIG = {
     [PLAYER_TYPE.PLAYER]: {
-        tile_size_offset: {x: 0, y: 0},
+        image_padding_offset: {x: 0, y: 0},
         scale: {x: .75 ,y: .75},
         collision_factor: {x: .3, y:.7},
         stats: {
