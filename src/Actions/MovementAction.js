@@ -66,13 +66,17 @@ export default class MovementAction extends Action {
                 x:player.size.dw *PLAYER_CONFIG[player.type].collision_factor.x,
                 y:player.size.dw *PLAYER_CONFIG[player.type].collision_factor.y
             }
+            const objectCollisionFactor = {
+                x:object.size.dw *GAMEOBJECT_CONFIG[object.type].collision_factor.x,
+                y:object.size.dw *GAMEOBJECT_CONFIG[object.type].collision_factor.y
+            }
             console.log(playerOffSet, objectOffSet)
             if(
                 object.type !== GAMEOBJECT_TYPE.PORTAL &&
-                player.position.x - tileMapConfig.tsize * ((1-PLAYER_CONFIG[player.type].scale.x)/2)  + player.size.dw *PLAYER_CONFIG[player.type].collision_factor.x  > object.position.x - tileMapConfig.tsize*(1-(GAMEOBJECT_CONFIG[object.type].scale.x))/2 &&  //was /3
-                player.position.x  < object.position.x + object.size.dw*GAMEOBJECT_CONFIG[object.type].collision_factor.x && //was /1.5
-                player.position.y + player.size.dh *PLAYER_CONFIG[player.type].collision_factor.y > object.position.y && //was /1.3
-                player.position.y  < object.position.y + object.size.dh*GAMEOBJECT_CONFIG[object.type].collision_factor.y //was /1.5
+                player.position.x - playerOffSet.x  + playerCollisionFactor.x  > object.position.x - objectOffSet.x &&  //was /3
+                player.position.x  < object.position.x + objectCollisionFactor.x && //was /1.5
+                player.position.y + playerCollisionFactor.y > object.position.y && //was /1.3
+                player.position.y  < object.position.y + objectCollisionFactor.y //was /1.5
             ) {
                 switch(player.direction) {
 
