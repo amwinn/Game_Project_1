@@ -479,36 +479,39 @@ entityCollisionResolution(entity1, entity2) {
                             gameObject.position = new Position(x+(tileMapConfig.tsize*offSet.x), y+(tileMapConfig.tsize*offSet.y));
                             gameObject.size = new Size(tileMapConfig.tsize*scale.x, tileMapConfig.tsize*scale.y); 
                             gameObject.sprite = biomeSprites[gameObject.type][gameObject.subType]; //was gameObjectSprite[grouping][GAMEOBJECT_TYPE[grouping][item]]
+                            gameObjectArray.push(gameObject);
 
-                            switch(grouping) {
-                                case GAMEOBJECT_TYPE.BUSH:
+                            //redundant now that gameobjects in unified array, sizes/positions and their scale/offsets are data-defined and not hardcoded
+                            //remove if no side-effects
+                            // switch(grouping) {
+                            //     case GAMEOBJECT_TYPE.BUSH:
                                     
-                                    // gameObject.position = new Position(x + (tileMapConfig.tsize / 3.3), y + tileMapConfig.tsize / 3.5);
-                                    // gameObject.size = new Size(tileMapConfig.tsize /2, tileMapConfig.tsize /2);
-                                    //bushObjectArray.push(gameObject);
-                                    gameObjectArray.push(gameObject);
-                                    break;
-                                case GAMEOBJECT_TYPE.PORTAL:
-                                    //portalObjectArray.push(gameObject);
+                            //         // gameObject.position = new Position(x + (tileMapConfig.tsize / 3.3), y + tileMapConfig.tsize / 3.5);
+                            //         // gameObject.size = new Size(tileMapConfig.tsize /2, tileMapConfig.tsize /2);
+                            //         //bushObjectArray.push(gameObject);
+                            //         gameObjectArray.push(gameObject);
+                            //         break;
+                            //     case GAMEOBJECT_TYPE.PORTAL:
+                            //         //portalObjectArray.push(gameObject);
 
-                                    gameObjectArray.push(gameObject);
-                                    break;
-                                case GAMEOBJECT_TYPE.ROCK:
-                                    //rockObjectArray.push(gameObject);
+                            //         gameObjectArray.push(gameObject);
+                            //         break;
+                            //     case GAMEOBJECT_TYPE.ROCK:
+                            //         //rockObjectArray.push(gameObject);
 
-                                    gameObjectArray.push(gameObject);
-                                    break;
-                                case GAMEOBJECT_TYPE.SPAWNER:
-                                    //spawnerArray.push(gameObject);
+                            //         gameObjectArray.push(gameObject);
+                            //         break;
+                            //     case GAMEOBJECT_TYPE.SPAWNER:
+                            //         //spawnerArray.push(gameObject);
 
-                                    gameObjectArray.push(gameObject);
-                                    break;
-                                case GAMEOBJECT_TYPE.TREE:
-                                    //treeObjectArray.push(gameObject);
+                            //         gameObjectArray.push(gameObject);
+                            //         break;
+                            //     case GAMEOBJECT_TYPE.TREE:
+                            //         //treeObjectArray.push(gameObject);
 
-                                    gameObjectArray.push(gameObject);
-                                    break;
-                            }
+                            //         gameObjectArray.push(gameObject);
+                            //         break;
+                            // }
                         }
                     }
                 }
