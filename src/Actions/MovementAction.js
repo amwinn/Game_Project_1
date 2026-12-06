@@ -64,16 +64,18 @@ export default class MovementAction extends Action {
             }
             const playerCollisionFactor = {
                 x:player.size.dw *PLAYER_CONFIG[player.type].collision_factor.x,
-                y:player.size.dw *PLAYER_CONFIG[player.type].collision_factor.y
+                y:player.size.dh *PLAYER_CONFIG[player.type].collision_factor.y
             }
             const objectCollisionFactor = {
                 x:object.size.dw *GAMEOBJECT_CONFIG[object.type].collision_factor.x,
-                y:object.size.dw *GAMEOBJECT_CONFIG[object.type].collision_factor.y
+                y:object.size.dh *GAMEOBJECT_CONFIG[object.type].collision_factor.y
             }
-            console.log(playerOffSet, objectOffSet)
+
+            //player collision factor x dictates padding on left side of object, right side of player | player collision y dictates padding on top of object, bottom of player
+            //object collision factor x dictates padding on right side of object, left side of player | object collision y dictates padding on botton of object, top of player
             if(
                 object.type !== GAMEOBJECT_TYPE.PORTAL &&
-                player.position.x - playerOffSet.x  + playerCollisionFactor.x  > object.position.x - objectOffSet.x &&  //was /3
+                player.position.x   + playerCollisionFactor.x  > object.position.x &&  //was /3
                 player.position.x  < object.position.x + objectCollisionFactor.x && //was /1.5
                 player.position.y + playerCollisionFactor.y > object.position.y && //was /1.3
                 player.position.y  < object.position.y + objectCollisionFactor.y //was /1.5
