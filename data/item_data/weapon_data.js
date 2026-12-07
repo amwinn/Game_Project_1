@@ -8,6 +8,11 @@ export const gnarled_staff = {
         type: "wild"
     }, //for the primary/default ability that comes with the staff? might not need cooldown
     required: [], //again, might not need, paring is easier than inserting so just placed it here for now
+    durability: {
+        default: 100,
+        max: 100,
+        min: 0
+    },
     form: {
         type: "staff",
         data_config: {
