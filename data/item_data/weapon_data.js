@@ -3,7 +3,7 @@ import { Sprite } from "../../src/Utility.js"
 //removed cooldown key because it would just go into the ability data of the ability that is triggered
 export const gnarled_staff = {
     id:"gnarled staff",
-    school_type: { //essentially this is what school the weapon unlocks
+    school_type: { //essentially this is what school the weapon unlocks, if i go that route
         category: "nature",
         type: "wild"
     }, //for the primary/default ability that comes with the staff? might not need cooldown
