@@ -20,6 +20,8 @@ import { getMapHeight, getMapWidth, getTile, tileMap, tileMapConfig, tileMapData
 import { movementLogicUpdate } from "./MovementLogic.js";
 import { ABILITY_ENTITY_TYPE } from "../../data/ability_entity_data/ability_entity_type.js";
 import { GAMEOBJECT_CONFIG } from "../../data/biome_data/gameobject_config.js";
+import { item_repository } from "../../data/item_data/item_repository.js";
+import { gnarled_staff } from "../../data/item_data/weapon_data.js";
 
 
 let nextMap = false;
@@ -233,7 +235,7 @@ projectileObjectCollision(projectileArray, array) {
                     array.splice(objectIndex, 1);
                 }
                 if(object.type === GAMEOBJECT_TYPE.SPAWNER) {
-                    test_item_array.push(new Item(testItemMap.get(1), 100, new Sprite("Images/draft_loot_bag1.png", tileMapConfig.tsize/3, tileMapConfig.tsize/3), object.position.x, object.position.y));
+                    test_item_array.push(new Item(item_repository.weapons[gnarled_staff.id], new Sprite("Images/draft_loot_bag1.png", tileMapConfig.tsize/3, tileMapConfig.tsize/3), object.position.x, object.position.y));
                 }
                 projectileArray.splice(projectileIndex, 1);
             }
