@@ -5,6 +5,7 @@
 
 
 export const BIOME_TYPE = {
+    ALPINE: "alpine",
     FOREST: "forest",
     SWAMP: "swamp",
 }
