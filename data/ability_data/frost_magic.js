@@ -1,5 +1,6 @@
 export const frostbolt = {
     id:"frostbolt",
+    display_id: "Frostbolt",
     damage_type: {
         category: "elemental",
         type: "frost"

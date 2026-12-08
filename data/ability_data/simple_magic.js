@@ -4,6 +4,7 @@
 
 export const spellbolt = {
     id:"spellbolt",
+    display_id: "Spellbolt",
     damage_type: {
         category: "sorcery",
         type: "arcane"
@@ -36,6 +37,7 @@ export const spellbolt = {
 
 export const spellnova = {
     id:"spellnova",
+    display_id: "Spell Nova",
     damage_type: {
         category: "sorcery",
         type: "arcane"
@@ -76,6 +78,7 @@ export const spellnova = {
 
 export const spellblast = {
     id:"spellblast",
+    display_id: "Spell Blast",
     damage_type: {
         category: "sorcery",
         type: "arcane"

@@ -1,6 +1,7 @@
 
 export const strike = {
     id: "strike",
+    display_id: "Strike",
     damage_type: {
         category: "physical",
         type: "infliction"
