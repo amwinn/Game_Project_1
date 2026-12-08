@@ -93,16 +93,16 @@ export const dataSet = {
 
 
 //temporary function to display mana, ui will be after ability system and inventory/item system
-function displayVitals(player) {
-    renderer.font = "40px Chaucer";
-    renderer.fillStyle = "DeepSkyBlue";
+// function displayVitals(player) {
+//     renderer.font = "40px Chaucer";
+//     renderer.fillStyle = "DeepSkyBlue";
 
-    renderer.fillText(
-        `MANA: ${player.stats.mana.current}/${player.stats.mana.max}`,
-        25,
-        50
-    );
-}
+//     renderer.fillText(
+//         `MANA: ${player.stats.mana.current}/${player.stats.mana.max}`,
+//         25,
+//         50
+//     );
+// }
 
 function displayControls() {
     renderer.font = "20px Chaucer";
