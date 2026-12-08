@@ -55,7 +55,7 @@ export const mapDatabase = [
             3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,
             3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,
         ],
-        biome: BIOME_TYPE.FOREST,
+        biome: BIOME_TYPE.ALPINE,
     },
     {
         tiles: [
