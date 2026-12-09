@@ -60,8 +60,8 @@ export default class MovementAction extends Action {
             const objectOffset = {
                 // x: tileMapConfig.tsize * GAMEOBJECT_TYPE_CONFIG[object.type].image_padding_offset.x,
                 // y: tileMapConfig.tsize * GAMEOBJECT_TYPE_CONFIG[object.type].image_padding_offset.y
-                x: tileMapConfig.tsize * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].image_padding_offset.x,
-                y: tileMapConfig.tsize * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].image_padding_offset.y
+                x: object.size.dw * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].image_padding_offset.x,
+                y: object.size.dh * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].image_padding_offset.y
 
             }
             const playerCollisionFactor = {
@@ -71,8 +71,8 @@ export default class MovementAction extends Action {
             const objectCollisionFactor = {
                 // x:object.size.dw *GAMEOBJECT_TYPE_CONFIG[object.type].collision_factor.x,
                 // y:object.size.dh *GAMEOBJECT_TYPE_CONFIG[object.type].collision_factor.y
-                x: tileMapConfig.tsize * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].collision_factor.x,
-                y: tileMapConfig.tsize * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].collision_factor.y
+                x: object.size.dw * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].collision_factor.x,
+                y: object.size.dh * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].collision_factor.y
             }
             //TODO: CHANGE OBJECT OFFSET TO BE THE TILE_SIZE_OFFSET.X/Y, AND THEN RENAME IT IN CONFIGS SINCE ITS NOT USED
 
