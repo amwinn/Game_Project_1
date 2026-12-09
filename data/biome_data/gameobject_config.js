@@ -69,9 +69,9 @@ export const GAMEOBJECT_SUBTYPE_CONFIG = {
 
    [GAMEOBJECT_TYPE.TREE]: {
       [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_ALPINE]: {
-         image_padding_offset: {x: -.5, y: 0},
+         image_padding_offset: {x: -.2, y: 0},
          scale: {x: 3, y: 3},
-         collision_factor: {x: 2, y: 2.25}
+         collision_factor: {x: .5, y: .7}
       },
       [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_FOREST]: {
          image_padding_offset: {x: 0, y: 0},
@@ -81,7 +81,7 @@ export const GAMEOBJECT_SUBTYPE_CONFIG = {
       [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_SWAMP]: {
          image_padding_offset: {x: -.25, y: 0},
          scale: {x: 2, y: 2},
-         collision_factor: {x: .7, y: 1.25}
+         collision_factor: {x: .5, y: .6}
       },
       
    }
