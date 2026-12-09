@@ -156,9 +156,10 @@ export default class RenderLogic{
 
  
     renderSprite(renderer, sprite, x, y, dw, dh) {
+        renderer.drawImage(sprite.image, x-this.camera.x, y-this.camera.y, dw, dh);
         // if(x+dw/2 >= 0 && x < this.mapWidth && y+dh/2 >= 0 && y < this.mapHeight) {
             
-            renderer.drawImage(sprite.image, x - this.camera.x, y-this.camera.y, dw, dh);
+        //     renderer.drawImage(sprite.image, x - this.camera.x, y-this.camera.y, dw, dh);
         // }     
     }
 
