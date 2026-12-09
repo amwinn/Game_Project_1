@@ -5,6 +5,7 @@ export const BIOME_RENDER = {
         [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.BUSH].BUSH_FOREST]: "Images/Forest/practice_bush1.png",
     },
     [MESH_TYPE.GRASS]: {
+        [MESH_SUBTYPE[MESH_TYPE.GRASS].GRASS_ALPINE]: "Images/Alpine/GRASS_ALPINE_1.png",
         [MESH_SUBTYPE[MESH_TYPE.GRASS].GRASS_FOREST]: "Images/Forest/practice_grass5.png",
         [MESH_SUBTYPE[MESH_TYPE.GRASS].GRASS_SWAMP]: "Images/Swamp/practice_swampGrass1.png",
     },
