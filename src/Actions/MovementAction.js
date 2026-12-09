@@ -5,7 +5,7 @@ import { withinBottomBounds, withinLeftBounds, withinRightBounds, withinTopBound
 import { gameObjectArray} from "../GameObject.js";
 import { GAMEOBJECT_TYPE } from "../../data/biome_data/biome_type.js";
 import { tileMapConfig } from "../GameLogic/MapLogic.js";
-import { GAMEOBJECT_CONFIG } from "../../data/biome_data/gameobject_config.js";
+import { GAMEOBJECT_TYPE_CONFIG } from "../../data/biome_data/gameobject_config.js";
 import { PLAYER_CONFIG } from "../../data/entity_data/entity_config.js";
 
 export default class MovementAction extends Action {
@@ -58,8 +58,8 @@ export default class MovementAction extends Action {
                 y: tileMapConfig.tsize *  PLAYER_CONFIG[player.type].image_padding_offset.y
             }
             const objectOffset = {
-                x: tileMapConfig.tsize * GAMEOBJECT_CONFIG[object.type].image_padding_offset.x,
-                y: tileMapConfig.tsize * GAMEOBJECT_CONFIG[object.type].image_padding_offset.y
+                x: tileMapConfig.tsize * GAMEOBJECT_TYPE_CONFIG[object.type].image_padding_offset.x,
+                y: tileMapConfig.tsize * GAMEOBJECT_TYPE_CONFIG[object.type].image_padding_offset.y
 
             }
             const playerCollisionFactor = {
@@ -67,8 +67,8 @@ export default class MovementAction extends Action {
                 y:player.size.dh *PLAYER_CONFIG[player.type].collision_factor.y
             }
             const objectCollisionFactor = {
-                x:object.size.dw *GAMEOBJECT_CONFIG[object.type].collision_factor.x,
-                y:object.size.dh *GAMEOBJECT_CONFIG[object.type].collision_factor.y
+                x:object.size.dw *GAMEOBJECT_TYPE_CONFIG[object.type].collision_factor.x,
+                y:object.size.dh *GAMEOBJECT_TYPE_CONFIG[object.type].collision_factor.y
             }
             //TODO: CHANGE OBJECT OFFSET TO BE THE TILE_SIZE_OFFSET.X/Y, AND THEN RENAME IT IN CONFIGS SINCE ITS NOT USED
 

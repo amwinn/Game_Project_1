@@ -19,7 +19,7 @@ import { animationLogicUpdate } from "./AnimationLogic.js";
 import { getMapHeight, getMapWidth, getTile, tileMap, tileMapConfig, tileMapData } from "./MapLogic.js";
 import { movementLogicUpdate } from "./MovementLogic.js";
 import { ABILITY_ENTITY_TYPE } from "../../data/ability_entity_data/ability_entity_type.js";
-import { GAMEOBJECT_CONFIG } from "../../data/biome_data/gameobject_config.js";
+import { GAMEOBJECT_TYPE_CONFIG } from "../../data/biome_data/gameobject_config.js";
 import { item_repository } from "../../data/item_data/item_repository.js";
 import { gnarled_staff } from "../../data/item_data/weapon_data.js";
 
@@ -469,12 +469,12 @@ entityCollisionResolution(entity1, entity2) {
                             } else {objectSpawnTracker.add(tileID);}
                             const gameObject = grouping === GAMEOBJECT_TYPE.SPAWNER ? new Spawner() : new GameObject();
                             const tilePositionOffset = {
-                                x: (1-GAMEOBJECT_CONFIG[grouping].scale.x)/2,
-                                y: (1-GAMEOBJECT_CONFIG[grouping].scale.y)/2
+                                x: (1-GAMEOBJECT_TYPE_CONFIG[grouping].scale.x)/2,
+                                y: (1-GAMEOBJECT_TYPE_CONFIG[grouping].scale.y)/2
                             } 
                             const scale = {
-                                x:GAMEOBJECT_CONFIG[grouping].scale.x,
-                                y:GAMEOBJECT_CONFIG[grouping].scale.y
+                                x:GAMEOBJECT_TYPE_CONFIG[grouping].scale.x,
+                                y:GAMEOBJECT_TYPE_CONFIG[grouping].scale.y
                             }
                             gameObject.type = grouping;
                             gameObject.subType = GAMEOBJECT_SUBTYPE[grouping][item]; 

@@ -2,7 +2,7 @@ import { GAMEOBJECT_TYPE } from "./biome_type.js";
 import { GAMEOBJECT_SUBTYPE } from "./biome_type.js";
 
 //if subtypes such as ALPINE_TREE needs to be made, can be swapped in collision function (movementaction.js) and gameobjectcreation function (gamelogic.js)
-export const GAMEOBJECT_CONFIG = {
+export const GAMEOBJECT_TYPE_CONFIG = {
     [GAMEOBJECT_TYPE.BUSH]: {
        image_padding_offset: {x: .25, y: .10},
        scale: {x: .5, y: .5},
@@ -31,20 +31,23 @@ export const GAMEOBJECT_CONFIG = {
     
 }
 
-export const TREE_OBJECT_CONFIG = {
-   [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_ALPINE]: {
-      image_padding_offset: {x: 0, y: 0},
-      scale: {x: 1, y: 1.5},
-      collision_factor: {x: .45, y: .5}
-   },
+export const GAMEOBJECT_SUBTYPE_CONFIG = {
+   [GAMEOBJECT_TYPE.TREE]: {
+      [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_ALPINE]: {
+         image_padding_offset: {x: 0, y: 0},
+         scale: {x: 1, y: 1.5},
+         collision_factor: {x: .45, y: .5}
+      },
       [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_FOREST]: {
-      image_padding_offset: {x: 0, y: 0},
-      scale: {x: 1, y: 1},
-      collision_factor: {x: .45, y: .5}
-   },
+         image_padding_offset: {x: 0, y: 0},
+         scale: {x: 1, y: 1},
+         collision_factor: {x: .45, y: .5}
+      },
       [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_SWAMP]: {
-      image_padding_offset: {x: 0, y: 0},
-      scale: {x: 1, y: 1},
-      collision_factor: {x: .45, y: .5}
+         image_padding_offset: {x: 0, y: 0},
+         scale: {x: 1, y: 1},
+         collision_factor: {x: .45, y: .5}
+      },
+      
    }
 }
