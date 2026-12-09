@@ -19,7 +19,7 @@ import { animationLogicUpdate } from "./AnimationLogic.js";
 import { getMapHeight, getMapWidth, getTile, tileMap, tileMapConfig, tileMapData } from "./MapLogic.js";
 import { movementLogicUpdate } from "./MovementLogic.js";
 import { ABILITY_ENTITY_TYPE } from "../../data/ability_entity_data/ability_entity_type.js";
-import { GAMEOBJECT_TYPE_CONFIG } from "../../data/biome_data/gameobject_config.js";
+import { GAMEOBJECT_SUBTYPE_CONFIG, GAMEOBJECT_TYPE_CONFIG } from "../../data/biome_data/gameobject_config.js";
 import { item_repository } from "../../data/item_data/item_repository.js";
 import { gnarled_staff } from "../../data/item_data/weapon_data.js";
 
@@ -465,32 +465,30 @@ entityCollisionResolution(entity1, entity2) {
                 let selectedBiomeTile = biomeTileAssignments[tile];
 
 
-                for(const grouping in GAMEOBJECT_SUBTYPE) {
-                    for(const item in GAMEOBJECT_SUBTYPE[grouping]) {
-                        if(GAMEOBJECT_SUBTYPE[grouping][item] === selectedBiomeTile) {
+                for(const type in GAMEOBJECT_SUBTYPE) {
+                    for(const subType in GAMEOBJECT_SUBTYPE[type]) {
+                        if(GAMEOBJECT_SUBTYPE[type][subType] === selectedBiomeTile) {
                             if(objectSpawnTracker.has(tileID) || !isTileValid) {
                                 continue; //if use return, it will only load the first screen chunk of items
                             } else {objectSpawnTracker.add(tileID);}
-                            const gameObject = grouping === GAMEOBJECT_TYPE.SPAWNER ? new Spawner() : new GameObject();
+                            const gameObject = type === GAMEOBJECT_TYPE.SPAWNER ? new Spawner() : new GameObject();
                             const tilePositionOffset = {
-                                x: (1-GAMEOBJECT_TYPE_CONFIG[grouping].scale.x)/2,
-                                y: (1-GAMEOBJECT_TYPE_CONFIG[grouping].scale.y)/2
+                                // x: (1-GAMEOBJECT_TYPE_CONFIG[type].scale.x)/2,
+                                // y: (1-GAMEOBJECT_TYPE_CONFIG[type].scale.y)/2
+                                x: (1-GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]].scale.x)/2,
+                                y: (1-GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]].scale.y)/2
                             } 
-                            // const overTilePositionOffset = {
-                            //     x: (1-GAMEOBJECT_TYPE_CONFIG[grouping].scale.x),
-                            //     y: (1-GAMEOBJECT_TYPE_CONFIG[grouping].scale.y)
-                            // } 
+                            // if(type === "tree") {
+                            //         console.log(GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]].scale)
+                            // }
                             const scale = {
-                                x:GAMEOBJECT_TYPE_CONFIG[grouping].scale.x,
-                                y:GAMEOBJECT_TYPE_CONFIG[grouping].scale.y
+                                // x:GAMEOBJECT_TYPE_CONFIG[type].scale.x,
+                                // y:GAMEOBJECT_TYPE_CONFIG[type].scale.y
+                                x: GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]].scale.x,
+                                y: GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]].scale.y
                             }
-                            gameObject.type = grouping;
-                            gameObject.subType = GAMEOBJECT_SUBTYPE[grouping][item]; 
-                            // gameObject.position = new Position(scale.x > 1 ? x:(x+(tileMapConfig.tsize * tilePositionOffset.x)), scale.y > 1 ? y:(y+(tileMapConfig.tsize * tilePositionOffset.y)));
-                            // gameObject.position = new Position(
-                            //     scale.x > 1 ? x + (tileMapConfig.tsize * tilePositionOffset.x) : x + (tileMapConfig.tsize * tilePositionOffset.x),
-                            //     scale.y > 1 ? y + (tileMapConfig.tsize * tilePositionOffset.y) : y + (tileMapConfig.tsize * tilePositionOffset.y)
-                            // )
+                            gameObject.type = type;
+                            gameObject.subType = GAMEOBJECT_SUBTYPE[type][subType]; 
 
                             gameObject.position = new Position(x+(tileMapConfig.tsize*tilePositionOffset.x), y+(tileMapConfig.tsize*tilePositionOffset.y));
                             gameObject.size = new Size(tileMapConfig.tsize*scale.x, tileMapConfig.tsize*scale.y); 
