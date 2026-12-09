@@ -69,9 +69,9 @@ export default class RenderLogic{
         //let rightBounds = Math.floor((this.camera.x + this.camera.size.dw) / tileMapConfig.tsize) +1; // was originally this.camera.w instead of this.mapWidth //was endcol
         //let topBounds = Math.floor(this.camera.y / tileMapConfig.tsize); //was originally this.camera.y instead of this.tilemap.rows //was startrow
         //let bottomBounds = Math.floor((this.camera.y + this.camera.size.dh) / tileMapConfig.tsize) +1; //was originally this.camera.h instead of this.mapHeight //was endrow
-        let leftBounds = Math.max(Math.floor((this.camera.x)/tileMapConfig.tsize),0);
+        let leftBounds = Math.max(Math.floor((this.camera.x)/tileMapConfig.tsize)-1,0);
         let rightBounds = Math.min(Math.floor((this.camera.x+this.camera.size.dw)/tileMapConfig.tsize) +1, tileMapConfig.columns); //+1 ensures grass renders within camera
-        let topBounds = Math.max(Math.floor((this.camera.y)/tileMapConfig.tsize),0)
+        let topBounds = Math.max(Math.floor((this.camera.y)/tileMapConfig.tsize)-1,0)
         let bottomBounds = Math.min(Math.floor(( this.camera.y+this.camera.size.dh)/tileMapConfig.tsize) +1, tileMapConfig.rows); //+1 ensures grass renders within camera
 
         for(let c = leftBounds; c < rightBounds ; c++) { 
