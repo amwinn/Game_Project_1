@@ -26,6 +26,7 @@ export const GAMEOBJECT_TYPE = {
 
 export const MESH_SUBTYPE = {
     [MESH_TYPE.GRASS]: {
+        GRASS_ALPINE: "alpine_grass",
         GRASS_FOREST: "forest_grass",
         GRASS_SWAMP: "swamp_grass",
     },
