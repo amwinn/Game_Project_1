@@ -440,14 +440,18 @@ entityCollisionResolution(entity1, entity2) {
 
     createGameObjects() {
         //don't even bother trying to console dot log these hogs, they dont have any values b/c camera isnt connected yet, has to be connected inside of main.js unless we find a better way
-        let leftBounds = Math.floor(this.camera.x / tileMapConfig.tsize);
-        let rightBounds = Math.floor((this.camera.x + this.camera.size.dw) / tileMapConfig.tsize) + 1;
-        let topBounds = Math.floor(this.camera.y / tileMapConfig.tsize);
-        let bottomBounds = Math.floor((this.camera.y + this.camera.size.dh) / tileMapConfig.tsize) + 1;
+        // let leftBounds = Math.floor(this.camera.x / tileMapConfig.tsize);
+        // let rightBounds = Math.floor((this.camera.x + this.camera.size.dw) / tileMapConfig.tsize) + 1;
+        // let topBounds = Math.floor(this.camera.y / tileMapConfig.tsize);
+        // let bottomBounds = Math.floor((this.camera.y + this.camera.size.dh) / tileMapConfig.tsize) + 1;
+        let leftBounds = Math.max(Math.floor((this.camera.x)/tileMapConfig.tsize),0);
+        let rightBounds = Math.min(Math.floor((this.camera.x+this.camera.size.dw)/tileMapConfig.tsize)+1, tileMapConfig.columns); //+1 ensures objects are created within camera, slightly before
+        let topBounds = Math.max(Math.floor((this.camera.y)/tileMapConfig.tsize),0)
+        let bottomBounds = Math.min(Math.floor(( this.camera.y+this.camera.size.dh)/tileMapConfig.tsize)+1, tileMapConfig.rows) //+1 ensures objects are created within camera, slightly before
 
 
-        for (let c = leftBounds; c <= rightBounds; c++) {
-            for (let r = topBounds; r <= bottomBounds; r++) {
+        for (let c = leftBounds; c < rightBounds; c++) {
+            for (let r = topBounds; r < bottomBounds; r++) {
 
                 const tileID = `${c},${r}`; 
                 const tile = getTile(r,c); //was this.tileMap.getTile(c,r); note the parameter differents, column row vs row column
@@ -472,12 +476,22 @@ entityCollisionResolution(entity1, entity2) {
                                 x: (1-GAMEOBJECT_TYPE_CONFIG[grouping].scale.x)/2,
                                 y: (1-GAMEOBJECT_TYPE_CONFIG[grouping].scale.y)/2
                             } 
+                            // const overTilePositionOffset = {
+                            //     x: (1-GAMEOBJECT_TYPE_CONFIG[grouping].scale.x),
+                            //     y: (1-GAMEOBJECT_TYPE_CONFIG[grouping].scale.y)
+                            // } 
                             const scale = {
                                 x:GAMEOBJECT_TYPE_CONFIG[grouping].scale.x,
                                 y:GAMEOBJECT_TYPE_CONFIG[grouping].scale.y
                             }
                             gameObject.type = grouping;
                             gameObject.subType = GAMEOBJECT_SUBTYPE[grouping][item]; 
+                            // gameObject.position = new Position(scale.x > 1 ? x:(x+(tileMapConfig.tsize * tilePositionOffset.x)), scale.y > 1 ? y:(y+(tileMapConfig.tsize * tilePositionOffset.y)));
+                            // gameObject.position = new Position(
+                            //     scale.x > 1 ? x + (tileMapConfig.tsize * tilePositionOffset.x) : x + (tileMapConfig.tsize * tilePositionOffset.x),
+                            //     scale.y > 1 ? y + (tileMapConfig.tsize * tilePositionOffset.y) : y + (tileMapConfig.tsize * tilePositionOffset.y)
+                            // )
+
                             gameObject.position = new Position(x+(tileMapConfig.tsize*tilePositionOffset.x), y+(tileMapConfig.tsize*tilePositionOffset.y));
                             gameObject.size = new Size(tileMapConfig.tsize*scale.x, tileMapConfig.tsize*scale.y); 
                             gameObject.sprite = biomeSprites[gameObject.type][gameObject.subType]; //was gameObjectSprite[grouping][GAMEOBJECT_TYPE[grouping][item]]

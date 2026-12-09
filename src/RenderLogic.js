@@ -4,7 +4,7 @@ import { entityProjectilesArray, gameUI, projectilesArray, radialArray } from ".
 import { objectSpawnTracker } from "./GameLogic/GameLogic.js";
 import { test_item_array, userInterface } from "./Main.js";
 import { mapDatabase } from "../data/map_data/map_data.js";
-import { getMapHeight, getMapWidth, getTile, tileMapConfig, tileMapData } from "./GameLogic/MapLogic.js";
+import { getMapHeight, getMapWidth, getTile, tileMap, tileMapConfig, tileMapData } from "./GameLogic/MapLogic.js";
 import { BIOME_CONFIG } from "../data/biome_data/biome_config.js";
 import { GAMEOBJECT_SUBTYPE, MESH_SUBTYPE, MESH_TYPE } from "../data/biome_data/biome_type.js";
 import { biomeSprites } from "./AssetRegistry.js";
@@ -65,14 +65,17 @@ export default class RenderLogic{
 //once object creation is moved maybe render map is just renderMesh type of situation
     renderMap(renderer){
 
-        let leftBounds = Math.floor(this.camera.x / tileMapConfig.tsize);//was start col
-        let rightBounds = Math.floor((this.camera.x + this.camera.size.dw) / tileMapConfig.tsize) +1; // was originally this.camera.w instead of this.mapWidth //was endcol
-        let topBounds = Math.floor(this.camera.y / tileMapConfig.tsize); //was originally this.camera.y instead of this.tilemap.rows //was startrow
-        let bottomBounds = Math.floor((this.camera.y + this.camera.size.dh) / tileMapConfig.tsize) +1; //was originally this.camera.h instead of this.mapHeight //was endrow
+        //let leftBounds = Math.floor(this.camera.x / tileMapConfig.tsize);//was start col
+        //let rightBounds = Math.floor((this.camera.x + this.camera.size.dw) / tileMapConfig.tsize) +1; // was originally this.camera.w instead of this.mapWidth //was endcol
+        //let topBounds = Math.floor(this.camera.y / tileMapConfig.tsize); //was originally this.camera.y instead of this.tilemap.rows //was startrow
+        //let bottomBounds = Math.floor((this.camera.y + this.camera.size.dh) / tileMapConfig.tsize) +1; //was originally this.camera.h instead of this.mapHeight //was endrow
+        let leftBounds = Math.max(Math.floor((this.camera.x)/tileMapConfig.tsize),0);
+        let rightBounds = Math.min(Math.floor((this.camera.x+this.camera.size.dw)/tileMapConfig.tsize) +1, tileMapConfig.columns); //+1 ensures grass renders within camera
+        let topBounds = Math.max(Math.floor((this.camera.y)/tileMapConfig.tsize),0)
+        let bottomBounds = Math.min(Math.floor(( this.camera.y+this.camera.size.dh)/tileMapConfig.tsize) +1, tileMapConfig.rows); //+1 ensures grass renders within camera
 
-
-        for(let c = leftBounds; c <= rightBounds ; c++) { 
-            for(let r = topBounds; r <= bottomBounds ; r++) { 
+        for(let c = leftBounds; c < rightBounds ; c++) { 
+            for(let r = topBounds; r < bottomBounds ; r++) { 
                 //recently commented out as of march 8 2026
                 //const tileID = `${c},${r}`;
                 const tile = getTile(r,c);
@@ -153,10 +156,10 @@ export default class RenderLogic{
 
  
     renderSprite(renderer, sprite, x, y, dw, dh) {
-        if(x >= 0 && x < this.mapWidth && y >= 0 && y < this.mapHeight) {
+        // if(x+dw/2 >= 0 && x < this.mapWidth && y+dh/2 >= 0 && y < this.mapHeight) {
             
             renderer.drawImage(sprite.image, x - this.camera.x, y-this.camera.y, dw, dh);
-        }     
+        // }     
     }
 
     renderPlayer(renderer, player, camera) {
