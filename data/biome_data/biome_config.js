@@ -5,8 +5,8 @@ import { BIOME_RENDER } from "./biome_render.js"
 //thinking here is that we just map the numbers to each biome by biome type, and then any one-off/odd objects can be isnerted at any time
 export const BIOME_CONFIG = {
     [BIOME_TYPE.ALPINE]: {
-        0:MESH_SUBTYPE[MESH_TYPE.GRASS].GRASS_FOREST,
-        2:MESH_SUBTYPE[MESH_TYPE.GRASS].GRASS_FOREST,
+        0:MESH_SUBTYPE[MESH_TYPE.GRASS].GRASS_ALPINE,
+        2:MESH_SUBTYPE[MESH_TYPE.GRASS].GRASS_ALPINE,
         3:GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_ALPINE,
         4:GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.BUSH].BUSH_FOREST,
         5:GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.ROCK].ROCK_FOREST,
