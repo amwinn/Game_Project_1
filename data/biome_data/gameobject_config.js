@@ -25,7 +25,7 @@ export const GAMEOBJECT_TYPE_CONFIG = {
     },
     [GAMEOBJECT_TYPE.TREE]: {
        image_padding_offset: {x: 0, y: 0},
-       scale: {x: 1, y: 1},
+       scale: {x: 1.1, y: 1.1},
        collision_factor: {x: .45, y: .5}
     }
     
