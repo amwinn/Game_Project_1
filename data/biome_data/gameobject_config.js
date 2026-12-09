@@ -32,20 +32,55 @@ export const GAMEOBJECT_TYPE_CONFIG = {
 }
 
 export const GAMEOBJECT_SUBTYPE_CONFIG = {
+   [GAMEOBJECT_TYPE.BUSH]: {
+      [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.BUSH].BUSH_FOREST]: {
+         image_padding_offset: {x: .25, y: .10},
+         scale: {x: .5, y: .5},
+         collision_factor: {x: .5, y: .5}
+      },
+   },
+
+
+   [GAMEOBJECT_TYPE.PORTAL]: {
+      [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.PORTAL].PORTAL_FOREST]: {
+         image_padding_offset: {x: 0, y: 0},
+         scale: {x: 1, y: 1},
+         collision_factor: {x: .5, y: .5} //note portal collision factor doesnt matter until its connected to the portal collision func in gamelogic
+      },
+
+   },
+
+   [GAMEOBJECT_TYPE.ROCK]: {
+      [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.ROCK].ROCK_FOREST]: {
+         image_padding_offset: {x: 0, y: 0},
+         scale: {x: 1, y: 1},
+         collision_factor: {x: .5, y: .5}
+      },
+   },
+
+   [GAMEOBJECT_TYPE.SPAWNER]: {
+      [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.SPAWNER].SPAWNER_FOREST]: {
+         image_padding_offset: {x: 0, y: 0},
+         scale: {x: 1, y: 1},
+         collision_factor: {x: .5, y: .5}
+      },
+   },
+
+
    [GAMEOBJECT_TYPE.TREE]: {
       [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_ALPINE]: {
          image_padding_offset: {x: 0, y: 0},
-         scale: {x: 1, y: 1.5},
+         scale: {x: 1.25, y: 1.5},
          collision_factor: {x: .45, y: .5}
       },
       [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_FOREST]: {
          image_padding_offset: {x: 0, y: 0},
-         scale: {x: 1, y: 1},
+         scale: {x: 1.1, y: 1.1},
          collision_factor: {x: .45, y: .5}
       },
       [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_SWAMP]: {
          image_padding_offset: {x: 0, y: 0},
-         scale: {x: 1, y: 1},
+         scale: {x: 2, y: 2},
          collision_factor: {x: .45, y: .5}
       },
       
