@@ -79,9 +79,9 @@ export default class MovementAction extends Action {
             //player collision factor x dictates padding on left side of object, right side of player | player collision y dictates padding on top of object, bottom of player
             //object collision factor x dictates padding on right side of object, left side of player | object collision y dictates padding on botton of object, top of player
             if(
-                player.position.x   + playerCollisionFactor.x  > object.position.x - objectOffset.x &&
+                player.position.x   + playerCollisionFactor.x  > object.position.x + objectOffset.x &&
                 player.position.x - playerOffset.x  < object.position.x + objectCollisionFactor.x &&
-                player.position.y + playerCollisionFactor.y > object.position.y - objectOffset.y &&
+                player.position.y + playerCollisionFactor.y > object.position.y + objectOffset.y &&
                 player.position.y - playerOffset.y < object.position.y + objectCollisionFactor.y
             ) {
                 switch(player.direction) {
