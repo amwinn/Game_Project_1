@@ -48,6 +48,7 @@ export const GAMEOBJECT_SUBTYPE = {
     },
     [GAMEOBJECT_TYPE.TREE]: {
         TREE_ALPINE: "alpine_tree",
+        TREE_ALPINE_SMALL: "alpine_tree_small",
         TREE_FOREST: "forest_tree",
         TREE_SWAMP: "dead_tree"
     },

@@ -73,6 +73,11 @@ export const GAMEOBJECT_SUBTYPE_CONFIG = {
          scale: {x: 3, y: 3},
          collision_factor: {x: .5, y: .7}
       },
+      [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_ALPINE_SMALL]: {
+         image_padding_offset: {x: .2, y: 0},
+         scale: {x: 1.3, y: 1.3},
+         collision_factor: {x: .5, y: .7}
+      },
       [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_FOREST]: {
          image_padding_offset: {x: 0, y: 0},
          scale: {x: 1.2, y: 1.2},

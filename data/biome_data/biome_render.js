@@ -23,6 +23,7 @@ export const BIOME_RENDER = {
     },
     [GAMEOBJECT_TYPE.TREE]: {
         [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_ALPINE]: "Images/Alpine/TREE_ALPINE_2.png",
+        [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_ALPINE_SMALL]: "Images/Alpine/TREE_ALPINE_2.png",
         [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_FOREST]: "Images/Forest/practice_cypress1.png",
         [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.TREE].TREE_SWAMP]: "Images/Swamp/practice_deadTree1.png"
     },
