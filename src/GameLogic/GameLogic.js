@@ -472,11 +472,14 @@ entityCollisionResolution(entity1, entity2) {
                                 continue; //if use return, it will only load the first screen chunk of items
                             } else {objectSpawnTracker.add(tileID);}
                             const gameObject = type === GAMEOBJECT_TYPE.SPAWNER ? new Spawner() : new GameObject();
+                            console.log(GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]])
+                            const gameobjectConfig = GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]] ? GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]] : GAMEOBJECT_TYPE_CONFIG[type];
+                            console.log(gameobjectConfig)
                             const tilePositionOffset = {
                                 // x: (1-GAMEOBJECT_TYPE_CONFIG[type].scale.x)/2,
                                 // y: (1-GAMEOBJECT_TYPE_CONFIG[type].scale.y)/2
-                                x: (1-GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]].scale.x)/2,
-                                y: (1-GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]].scale.y)/2
+                                x: (1-gameobjectConfig.scale.x)/2,
+                                y: (1-gameobjectConfig.scale.y)/2
                             } 
                             // if(type === "tree") {
                             //         console.log(GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]].scale)
@@ -484,8 +487,8 @@ entityCollisionResolution(entity1, entity2) {
                             const scale = {
                                 // x:GAMEOBJECT_TYPE_CONFIG[type].scale.x,
                                 // y:GAMEOBJECT_TYPE_CONFIG[type].scale.y
-                                x: GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]].scale.x,
-                                y: GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]].scale.y
+                                x: gameobjectConfig.scale.x,
+                                y: gameobjectConfig.scale.y
                             }
                             gameObject.type = type;
                             gameObject.subType = GAMEOBJECT_SUBTYPE[type][subType]; 
