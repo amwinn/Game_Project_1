@@ -473,8 +473,12 @@ entityCollisionResolution(entity1, entity2) {
                             } else {objectSpawnTracker.add(tileID);}
                             const gameObject = type === GAMEOBJECT_TYPE.SPAWNER ? new Spawner() : new GameObject();
                             console.log(GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]])
-                            const gameobjectConfig = GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]] ? GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]] : GAMEOBJECT_TYPE_CONFIG[type];
-                            console.log(gameobjectConfig)
+                            
+                            const gameobjectConfig = 
+                            GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]] 
+                            ? GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]] 
+                            : GAMEOBJECT_TYPE_CONFIG[type];
+
                             const tilePositionOffset = {
                                 // x: (1-GAMEOBJECT_TYPE_CONFIG[type].scale.x)/2,
                                 // y: (1-GAMEOBJECT_TYPE_CONFIG[type].scale.y)/2
