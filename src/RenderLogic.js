@@ -113,10 +113,10 @@ export default class RenderLogic{
     renderObjects(renderer, array, camera) {
         array.forEach((object, index) => {
             if(
-                object.position.x >= camera.x - tileMapConfig.tsize &&
-                object.position.x <= camera.x + camera.size.dw + tileMapConfig.tsize &&
-                object.position.y >= camera.y - tileMapConfig.tsize &&
-                object.position.y <= camera.y + camera.size.dh + tileMapConfig.tsize
+                object.position.x + object.size.dw >= camera.x &&
+                object.position.x <= camera.x + camera.size.dw &&
+                object.position.y + object.size.dh >= camera.y &&
+                object.position.y <= camera.y + camera.size.dh
             ) {this.renderSprite(renderer, object.sprite, object.position.x, object.position.y, object.size.dw, object.size.dh)}
             //this.renderSprite(renderer, object.sprite, object.position.x, object.position.y, object.size.dw, object.size.dh);
         })
