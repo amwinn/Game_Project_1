@@ -110,9 +110,15 @@ export default class RenderLogic{
     }
 
 
-    renderObjects(renderer, array) {
+    renderObjects(renderer, array, camera) {
         array.forEach((object, index) => {
-            this.renderSprite(renderer, object.sprite, object.position.x, object.position.y, object.size.dw, object.size.dh);
+            if(
+                object.position.x >= camera.x - tileMapConfig.tsize &&
+                object.position.x <= camera.x + camera.size.dw + tileMapConfig.tsize &&
+                object.position.y >= camera.y - tileMapConfig.tsize &&
+                object.position.y <= camera.y + camera.size.dh + tileMapConfig.tsize
+            ) {this.renderSprite(renderer, object.sprite, object.position.x, object.position.y, object.size.dw, object.size.dh)}
+            //this.renderSprite(renderer, object.sprite, object.position.x, object.position.y, object.size.dw, object.size.dh);
         })
     }
 
@@ -125,7 +131,7 @@ export default class RenderLogic{
             
         })
         //this.renderPlayer(renderer, this.player, this.camera);
-        this.renderObjects(renderer, gameObjectArray);
+        this.renderObjects(renderer, gameObjectArray, this.camera);
         //this.renderObjects(renderer);
         this.renderPlayer(renderer, this.player, this.camera);
 
