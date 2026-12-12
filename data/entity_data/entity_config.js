@@ -3,6 +3,9 @@ import { CREATURE_TYPE, PLAYER_TYPE } from "./entity_type.js"
 
 export const CREATURE_CONFIG = {
     [CREATURE_TYPE.FOREST_CREATURE]: {
+        image_padding_offset: {x: 0, y: 0},
+        scale: {x: 5 ,y: 5},
+        collision_factor: {x: .3, y:.7},
         stats: {
             health: {
                 default: 100,
@@ -47,7 +50,10 @@ export const CREATURE_CONFIG = {
     },
 
     [CREATURE_TYPE.GREATER_FOREST_CREATURE]: {
-                stats: {
+        image_padding_offset: {x: 0, y: 0},
+        scale: {x: .5 ,y: .5},
+        collision_factor: {x: .3, y:.7},
+        stats: {
             health: {
                 default: 100,
                 max: 100,
