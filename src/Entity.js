@@ -26,6 +26,7 @@ export default class Entity {
     constructor(type, role, position, size, velocity, cooldownTimer, cooldown) {
         this.type = type;
         this.role = role;
+        this.target = null;
         //this.role = role;
         this.position = position;
         this.direction = "left"; // not yet used besides in determineSprite() and the temporary code in sprite manager funcs inside gamelogic.js
@@ -66,6 +67,7 @@ export default class Entity {
 
    
     updateMeleeEntity(renderer, entity, target, camera, deltaTime) { 
+        this.target = target;
         updateModifiers(entity, deltaTime); //IMPORTED FROM APPLYEFFECTS WHILE TESTING
         entity.effectsOverTime.forEach((effect,i) =>{
             effect.update(deltaTime);
@@ -89,6 +91,7 @@ export default class Entity {
     }
 
     updateRangedEntity(renderer, entity, target, camera, deltaTime) {
+        this.target = target;
         updateModifiers(entity, deltaTime);
         entity.effectsOverTime.forEach((effect,i) =>{
             effect.update(deltaTime);
