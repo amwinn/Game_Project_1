@@ -1,15 +1,19 @@
 import { generateUID } from "./Utility.js";
+import { Vector2, Vector3 } from "./Utility.js";
 
 export default class Item {
-    constructor(itemData, sprite, x, y) {
+    constructor(itemData, sprite) {
         this.id = itemData.id;
         this.uid = generateUID();
         this.durability = itemData.durability; //will rely on item_data
         this.durability.current = this.durability.default;
         this.owner = null;
         this.sprite = sprite; //will rely on item_render and loaded imagegroup
-        this.x = x; //probably remove from class arg
-        this.y = y; //probably remove from class arg
+        this.position = {
+            inventory: new Vector3(null, null, null),
+            world: new Vector2(null, null)
+        };
+
 
     }
 }
