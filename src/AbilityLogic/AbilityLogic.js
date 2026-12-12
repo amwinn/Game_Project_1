@@ -24,13 +24,17 @@ export function castAbility(ability, source, dataSet){
 
 //is this better or worse than just putting the code inside the switch? tentative on it, can always switch back easily
 export function castProjectile(ability, source, dataSet) {
-    const vectorX = (dataSet.cursorData.cursor.world.x - (source.position.x + source.size.dw/2));
-    const vectorY = (dataSet.cursorData.cursor.world.y - (source.position.y + source.size.dh/2));
+    let destination = {
+        x: source.target ? source.target.position.x + source.target.size.dw /2 : dataSet.cursorData.cursor.world.x,
+        y: source.target ? source.target.position.y + source.target.size.dh /2 : dataSet.cursorData.cursor.world.y
+    }
+    const vectorX = (destination.x - (source.position.x + source.size.dw/2));
+    const vectorY = (destination.y - (source.position.y + source.size.dh/2));
     const distance = Math.sqrt(((vectorX**2) + (vectorY**2)));
     if(distance === 0) {
         return; //incase target is at source center
     }
-    const velocity = {x:(vectorX/distance)*5, y:(vectorY/distance)*5};
+    const velocity = {x:(vectorX/distance), y:(vectorY/distance)};
     // const radius = ability.form.data_config.radius;
     const size = new Size(ability.form.data_config.radius*2, ability.form.data_config.radius*2); //change to not be hardcoded, will need to refactor tilemap to be outside of mapdb class
     // const x = (dataSet.cursorData.cursor.world.x) - (source.position.x + source.size.dw/2); //was originally target. source.position.x + +32, and both cursor.y and .x were -20 instead of -5, still havent fixed that portion
