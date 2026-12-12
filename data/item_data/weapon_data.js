@@ -16,6 +16,7 @@ export const gnarled_staff = {
     },
     form: {
         type: "staff",
+        slot: "weapon",
         data_config: {
             sprite: [],
             //no size in data, think it will have to be tied to player size in order to "snap" the weapon into the right position/place
