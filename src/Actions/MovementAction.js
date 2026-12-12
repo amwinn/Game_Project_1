@@ -58,8 +58,6 @@ export default class MovementAction extends Action {
                 y: tileMapConfig.tsize *  PLAYER_CONFIG[player.type].image_padding_offset.y
             }
             const objectOffset = {
-                // x: tileMapConfig.tsize * GAMEOBJECT_TYPE_CONFIG[object.type].image_padding_offset.x,
-                // y: tileMapConfig.tsize * GAMEOBJECT_TYPE_CONFIG[object.type].image_padding_offset.y
                 x: object.size.dw * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].image_padding_offset.x,
                 y: object.size.dh * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].image_padding_offset.y
 
@@ -69,12 +67,9 @@ export default class MovementAction extends Action {
                 y:player.size.dh *PLAYER_CONFIG[player.type].collision_factor.y
             }
             const objectCollisionFactor = {
-                // x:object.size.dw *GAMEOBJECT_TYPE_CONFIG[object.type].collision_factor.x,
-                // y:object.size.dh *GAMEOBJECT_TYPE_CONFIG[object.type].collision_factor.y
                 x: object.size.dw * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].collision_factor.x,
                 y: object.size.dh * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].collision_factor.y
             }
-            //TODO: CHANGE OBJECT OFFSET TO BE THE TILE_SIZE_OFFSET.X/Y, AND THEN RENAME IT IN CONFIGS SINCE ITS NOT USED
 
             //player collision factor x dictates padding on left side of object, right side of player | player collision y dictates padding on top of object, bottom of player
             //object collision factor x dictates padding on right side of object, left side of player | object collision y dictates padding on botton of object, top of player
