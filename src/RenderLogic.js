@@ -1,6 +1,6 @@
 import { meleeEntityArray, rangedEntityArray } from "./Entity.js";
 import { gameObjectArray } from "./GameObject.js";
-import { entityProjectilesArray, gameUI, projectilesArray, radialArray } from "./Main.js";
+import {  gameUI, projectilesArray, radialArray } from "./Main.js";
 import { objectSpawnTracker } from "./GameLogic/GameLogic.js";
 import { test_item_array, userInterface } from "./Main.js";
 import { mapDatabase } from "../data/map_data/map_data.js";
@@ -113,6 +113,7 @@ export default class RenderLogic{
     renderObjects(renderer, array, camera) {
         array.forEach((object, index) => {
             if(
+                // object.position.y - object.size.dh >= this.player.position.y - this.player.size.dh &&
                 object.position.x + object.size.dw >= camera.x &&
                 object.position.x <= camera.x + camera.size.dw &&
                 object.position.y + object.size.dh >= camera.y &&
