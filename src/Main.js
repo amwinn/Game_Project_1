@@ -6,7 +6,7 @@ import RenderLogic from "./RenderLogic.js";
 // import { spawnerArray } from "./Spawner.js";
 import { ability_repository } from "../data/ability_data/ability_repository.js";
 import { weapon_data } from "../data/item_data/weapon_data.js";
-import { castEntityProjectile } from "./AbilityLogic/AbilityLogic.js";
+import { castEntityProjectile, castProjectile } from "./AbilityLogic/AbilityLogic.js";
 import GameLogic from "./GameLogic/GameLogic.js";
 import InputLogic from "./Input/InputLogic.js";
 import { inputState } from "./Input/InputState.js";
@@ -184,7 +184,8 @@ function gameLoop(){
             rangedEntityArray.splice(index, 1);
         }
         if(entity.cooldownTimer <= 0) {
-            castEntityProjectile(dataSet, entity, renderLogic.player, ability_repository.simple_magic["spellbolt"]); //dataSet was projectilesArray, slowly conglomerating with player cast logic
+            castProjectile(ability_repository.simple_magic["spellbolt"], entity, dataSet);
+            //castEntityProjectile(dataSet, entity, renderLogic.player, ability_repository.simple_magic["spellbolt"]); //dataSet was projectilesArray, slowly conglomerating with player cast logic
             //castProjectile(ability_repository["spellbolt"], enemy, dataSet)
             entity.cooldownTimer = entity.cooldown
             entity.stats.mana.current -= 10;
