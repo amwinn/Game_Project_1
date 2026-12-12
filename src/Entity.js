@@ -26,7 +26,7 @@ export default class Entity {
     constructor(type, role, position, size, velocity, cooldownTimer, cooldown) {
         this.type = type;
         this.role = role;
-        this.target = null;
+        this.target = null; //used in AbilityLogic to allow entity/player using unified castProjectile function, replaces destination with target rather than click pos
         //this.role = role;
         this.position = position;
         this.direction = "left"; // not yet used besides in determineSprite() and the temporary code in sprite manager funcs inside gamelogic.js
