@@ -480,17 +480,11 @@ entityCollisionResolution(entity1, entity2) {
                             : GAMEOBJECT_TYPE_CONFIG[type];
 
                             const tilePositionOffset = {
-                                // x: (1-GAMEOBJECT_TYPE_CONFIG[type].scale.x)/2,
-                                // y: (1-GAMEOBJECT_TYPE_CONFIG[type].scale.y)/2
                                 x: (1-gameobjectConfig.scale.x)/2,
                                 y: (1-gameobjectConfig.scale.y)/2
                             } 
-                            // if(type === "tree") {
-                            //         console.log(GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]].scale)
-                            // }
+
                             const scale = {
-                                // x:GAMEOBJECT_TYPE_CONFIG[type].scale.x,
-                                // y:GAMEOBJECT_TYPE_CONFIG[type].scale.y
                                 x: gameobjectConfig.scale.x,
                                 y: gameobjectConfig.scale.y
                             }
@@ -501,38 +495,6 @@ entityCollisionResolution(entity1, entity2) {
                             gameObject.size = new Size(tileMapConfig.tsize*scale.x, tileMapConfig.tsize*scale.y); 
                             gameObject.sprite = biomeSprites[gameObject.type][gameObject.subType]; //was gameObjectSprite[grouping][GAMEOBJECT_TYPE[grouping][item]]
                             gameObjectArray.push(gameObject);
-
-                            //redundant now that gameobjects in unified array, sizes/positions and their scale/offsets are data-defined and not hardcoded
-                            //remove if no side-effects
-                            // switch(grouping) {
-                            //     case GAMEOBJECT_TYPE.BUSH:
-                                    
-                            //         // gameObject.position = new Position(x + (tileMapConfig.tsize / 3.3), y + tileMapConfig.tsize / 3.5);
-                            //         // gameObject.size = new Size(tileMapConfig.tsize /2, tileMapConfig.tsize /2);
-                            //         //bushObjectArray.push(gameObject);
-                            //         gameObjectArray.push(gameObject);
-                            //         break;
-                            //     case GAMEOBJECT_TYPE.PORTAL:
-                            //         //portalObjectArray.push(gameObject);
-
-                            //         gameObjectArray.push(gameObject);
-                            //         break;
-                            //     case GAMEOBJECT_TYPE.ROCK:
-                            //         //rockObjectArray.push(gameObject);
-
-                            //         gameObjectArray.push(gameObject);
-                            //         break;
-                            //     case GAMEOBJECT_TYPE.SPAWNER:
-                            //         //spawnerArray.push(gameObject);
-
-                            //         gameObjectArray.push(gameObject);
-                            //         break;
-                            //     case GAMEOBJECT_TYPE.TREE:
-                            //         //treeObjectArray.push(gameObject);
-
-                            //         gameObjectArray.push(gameObject);
-                            //         break;
-                            // }
                         }
                     }
                 }
@@ -584,6 +546,7 @@ entityCollisionResolution(entity1, entity2) {
         this.player.spawnState = ENTITY_STATE.SPAWNED;
         //movementLogicUpdate(this.player); //was from this file in the movement logic section
         animationLogicUpdate(deltaTime, this.player, entityArraysObject); //was from this fiel in the movement logic section
+
         this.radialEntityCollision(radialArray, meleeEntityArray);
         this.radialEntityCollision(radialArray, rangedEntityArray);
         this.entityCollisionCheck(meleeEntityArray, meleeEntityArray);
@@ -592,21 +555,14 @@ entityCollisionResolution(entity1, entity2) {
         this.playerEntityCollision(this.player, meleeEntityArray);
         this.playerEntityCollision(this.player, rangedEntityArray);
         this.projectileCollisionCheck(projectilesArray, projectilesArray);
-        // if(nextMap === true) {
-        //     this.changeMap();
-        // }
-        // this.createGameObjects();
-        // this.playerSpawnCollisionCheck(this.player, gameObjectArray);
-        //this.repositionPlayer();
-        // this.camera.clampCamera(this.player); 
-        // this.player.spawnState = ENTITY_STATE.SPAWNED;
-
         this.projectileObjectCollision(projectilesArray, gameObjectArray);
+
         this.playerPortalCheck(this.player, gameObjectArray);
 
         this.projectilePlayerCollision(projectilesArray, this.player);
         this.projectileEntityCollision(meleeEntityArray, projectilesArray);
         this.projectileEntityCollision(rangedEntityArray, projectilesArray);
+
         for(let i = radialArray.length -1; i >= 0; i--) {
             const radial = radialArray[i];
             radial.updateForm(radial, radial.ability,this.player)//atm is just a clamp-to-player
@@ -616,41 +572,13 @@ entityCollisionResolution(entity1, entity2) {
                 radialArray.splice(i, 1);
             }
         }
-        // radialArray.forEach((radial, index) => {
-        //     radial.updateForm(radial, radial.ability,this.player)//atm is just a clamp-to-player
-        //     radial.animateBehavior(radial, radial.ability, this.player, deltaTime);
-        //     radial.updateBehavior(radial, radial.ability, this.player, deltaTime);
-        //     if(radial.delete ===true) {
-        //         radialArray.splice(index, 1);
-        //         //index--;
-        //     }
-        // })
         for(let i = projectilesArray.length-1; i >= 0; i--) {
             const projectile = projectilesArray[i];
             if(projectile.setToSplice === true) {
                 projectilesArray.splice(i, 1);
             }
         }
-        // projectilesArray.forEach((projectile, index) => {
-        //     if(projectile.setToSplice === true) {
-        //         projectilesArray.splice(index, 1);
-        //         //index --;
-        //     }
-        // })
-
-        // entityProjectilesArray.forEach((projectile, index) => {
-        //     console.log(entityProjectilesArray.length)
-        //     if(projectile.setToSplice === true) {
-        //         entityProjectilesArray.splice(index, 1);
-        //         //index--;
-        //     }
-        // })
-        //there were two lines of player entity collision checks here, moved them up
-        //this.playerSpawnCollisionCheck(this.player, gameObjectArray);
-        //this.player.spawnState = ENTITY_STATE.SPAWNED;
         movementLogicUpdate(this.player);
-        //this.camera.clampCamera(this.player);
-
     }
 
     spawnLogicUpdate(deltaTime) {
