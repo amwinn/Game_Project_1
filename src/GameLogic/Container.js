@@ -9,6 +9,10 @@ export default class Container {
         this.inventory.push(item);
     }
 
+    clampItems() {
+        //iterate through array making sure items' x/y are within container bounds
+    }
+
 
 }
 
