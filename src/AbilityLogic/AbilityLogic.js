@@ -48,12 +48,20 @@ export function castProjectile(ability, source, dataSet) {
 //not yet ready, need to remove enemyProjectile, just have projectilesArray, conform the castEntityProjectile parameters to the castProjectile
 //dataSet.projectilesArray.push was just array.push
 export function castEntityProjectile(dataSet, source, target, ability) {
+    const vectorX = ((target.position.x + target.size.dw/2) - (source.position.x + source.size.dw/2));
+    const vectorY = ((target.position.y + target.size.dh/2) - (source.position.y + source.size.dh/2));
+    const distance = Math.sqrt(((vectorX**2) + (vectorY**2)));
+    if(distance === 0) {
+        return; //incase target is at source center
+    }
+    const velocity = {x:(vectorX/distance)*2, y:(vectorY/distance)*2};
     const radius = ability.form.data_config.radius;
     const size = new Size(30,30);
-    const angle = Math.atan2(((target.position.y + target.size.dh/5) - source.position.y), ((target.position.x + target.size.dw/5) - source.position.x)); //dw/5 and dh/5 can be adjusted as needed
+    //const angle = Math.atan2(((target.position.y + target.size.dh/5) - source.position.y), ((target.position.x + target.size.dw/5) - source.position.x)); //dw/5 and dh/5 can be adjusted as needed
     const position = new Position(source.position.x+source.size.dw/2, source.position.y+source.size.dh/2);
     const sprite = new Sprite("Images/Abilities/simple_magic/spellbolt_test.png", size.dw, size.dh)
-    dataSet.projectilesArray.push(new Projectile(ABILITY_ENTITY_TYPE.PROJECTILE, ability, source, position, {x: Math.cos(angle), y:Math.sin(angle)}, sprite));
+    dataSet.projectilesArray.push(new Projectile(ABILITY_ENTITY_TYPE.PROJECTILE, ability, source, position, velocity, sprite));
+    //old velocity was {x: Math.cos(angle), y:Math.sin(angle)}
 }
 
 function castRadial(ability, source, dataSet) {
