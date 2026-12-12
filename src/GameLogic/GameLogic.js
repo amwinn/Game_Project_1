@@ -14,7 +14,7 @@ import Projectile from "../AbilityEntity/Projectile.js";
 import { applyEffects } from "../AbilityLogic/AbilityEffect.js";
 import { biomeSprites } from "../AssetRegistry.js";
 import Item from "../Item.js";
-import { entityProjectilesArray, projectilesArray, radialArray, screenSize, test_item_array, testItemMap } from "../Main.js";
+import { projectilesArray, radialArray, screenSize, test_item_array, testItemMap } from "../Main.js";
 import { animationLogicUpdate } from "./AnimationLogic.js";
 import { getMapHeight, getMapWidth, getTile, tileMap, tileMapConfig, tileMapData } from "./MapLogic.js";
 import { movementLogicUpdate } from "./MovementLogic.js";
@@ -72,7 +72,7 @@ updatePortalSpawner(array, deltaTime) {
             const meleeEnemySize = new Size(tileMapConfig.tsize/2, tileMapConfig.tsize/2); //eventually remove these and inside the spawnEntity function just call a new Size(creatureTypeData.creature_name.size.dw/dh)
             const rangedEnemySize = new Size(tileMapConfig.tsize/2, tileMapConfig.tsize/2); //eventually remove these and inside the spawnEntity function just call a new Size(creatureTypeData.creature_name.size.dw/dh)
             this.spawnEntity(meleeEntityArray, 0, CREATURE_TYPE.FOREST_CREATURE, Entity.melee, meleePosition, meleeEnemySize, {x: 1, y: 1}, 5, 7); //had to have both velocity values or else it wouldnt have worked
-            this.spawnEntity(rangedEntityArray, 0, CREATURE_TYPE.GREATER_FOREST_CREATURE, Entity.mage, magePosition, rangedEnemySize, {x:1, y:1}, 5, 7); //maybe change cooldown number to random number, between 400-500?   
+            this.spawnEntity(rangedEntityArray, 5, CREATURE_TYPE.GREATER_FOREST_CREATURE, Entity.mage, magePosition, rangedEnemySize, {x:1, y:1}, 5, 7); //maybe change cooldown number to random number, between 400-500?   
             portal.spawnTimer = 0;      
         }
     }
