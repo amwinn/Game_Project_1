@@ -10,7 +10,7 @@ export default class Item {
         this.owner = null;
         this.sprite = sprite; //will rely on item_render and loaded imagegroup
         this.position = {
-            inventory: new Vector3(null, null, null),
+            inventory: new Vector2(null, null),
             world: new Vector2(null, null)
         };
 
