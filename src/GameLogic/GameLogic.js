@@ -472,7 +472,6 @@ entityCollisionResolution(entity1, entity2) {
                                 continue; //if use return, it will only load the first screen chunk of items
                             } else {objectSpawnTracker.add(tileID);}
                             const gameObject = type === GAMEOBJECT_TYPE.SPAWNER ? new Spawner() : new GameObject();
-                            console.log(GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]])
                             
                             const gameobjectConfig = 
                             GAMEOBJECT_SUBTYPE_CONFIG[type][GAMEOBJECT_SUBTYPE[type][subType]] 
