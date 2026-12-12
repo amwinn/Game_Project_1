@@ -71,8 +71,8 @@ updatePortalSpawner(array, deltaTime) {
             const magePosition  = new Position(portal.position.x, portal.position.y) //same
             const meleeEnemySize = new Size(tileMapConfig.tsize/2, tileMapConfig.tsize/2); //eventually remove these and inside the spawnEntity function just call a new Size(creatureTypeData.creature_name.size.dw/dh)
             const rangedEnemySize = new Size(tileMapConfig.tsize/2, tileMapConfig.tsize/2); //eventually remove these and inside the spawnEntity function just call a new Size(creatureTypeData.creature_name.size.dw/dh)
-            this.spawnEntity(meleeEntityArray, 0, CREATURE_TYPE.FOREST_CREATURE, Entity.melee, meleePosition, meleeEnemySize, {x: 1, y: 1}, 5, 7); //had to have both velocity values or else it wouldnt have worked
-            this.spawnEntity(rangedEntityArray, 0, CREATURE_TYPE.GREATER_FOREST_CREATURE, Entity.mage, magePosition, rangedEnemySize, {x:1, y:1}, 5, 7); //maybe change cooldown number to random number, between 400-500?   
+            this.spawnEntity(meleeEntityArray, 200, CREATURE_TYPE.FOREST_CREATURE, Entity.melee, meleePosition, meleeEnemySize, {x: 1, y: 1}, 5, 7); //had to have both velocity values or else it wouldnt have worked
+            this.spawnEntity(rangedEntityArray, 200, CREATURE_TYPE.GREATER_FOREST_CREATURE, Entity.mage, magePosition, rangedEnemySize, {x:1, y:1}, 5, 7); //maybe change cooldown number to random number, between 400-500?   
             portal.spawnTimer = 0;      
         }
     }
