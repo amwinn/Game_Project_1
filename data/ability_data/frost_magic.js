@@ -22,7 +22,7 @@ export const frostbolt = {
         },
     },
     effect:[
-        {type: "damage", amount: 5},
+        {type: "damage", sub_type: "health",amount: 5},
         {type: "slow", duration: 10, amount: 0.3},
         {type: "drain", sub_type: "health", duration:10, amount:2, ticks: 5}
     ]

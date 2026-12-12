@@ -26,7 +26,7 @@ export const spellbolt = {
         },
     },
     effect:[
-        {type: "damage", amount: 1},
+        {type: "damage", sub_type: "health", amount: 1},
         {type: "slow", duration: 5, amount: 0.35},
         {type: "drain", sub_type: "mana", duration: 10, amount: 1, ticks: 5}, //decided not to tie initital damage into the same effect, keeping a separate type: "damage" format instead
         {type: "drain", sub_type: "health", duration: 20, amount: 1, ticks: 5},

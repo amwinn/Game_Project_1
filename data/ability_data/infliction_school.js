@@ -22,7 +22,7 @@ export const strike = {
         },
     },
     effect: [
-        {type: "damage", amount: 10}
+        {type: "damage", sub_type: "health", amount: 10}
     ]
 
 }
