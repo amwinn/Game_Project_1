@@ -1,5 +1,6 @@
 import EffectOverTime from "../AbilityEntity/EffectOverTime.js";
 import Modifier from "../AbilityEntity/Modifier.js";
+import { applyDamage } from "./Damage.js";
 import { assignActiveness, updateActiveness } from "./ModifierLogic.js";
 //called in gamelogic.js in collision functions
 //to clarify, effects is called effect in the spell data, therefor when this func is called in gamelogic.js the first param is (ability.effect), not (ability.effects)
@@ -14,7 +15,8 @@ export function applyEffects(effects, abilityEntity, abilityData, inflictor, inf
                 }
                 break;
             case "damage":
-                inflicted.stats.health.current -= effect.amount;
+                applyDamage(inflicted, inflictor, effect, abilityEntity, abilityData);
+                //inflicted.stats.health.current -= effect.amount;
                 break;
             case "mana_leech":
                 if("mana" in inflicted) {
