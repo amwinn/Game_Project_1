@@ -4,7 +4,7 @@ import { GAMEOBJECT_SUBTYPE } from "./biome_type.js";
 //if subtypes such as ALPINE_TREE needs to be made, can be swapped in collision function (movementaction.js) and gameobjectcreation function (gamelogic.js)
 export const GAMEOBJECT_TYPE_CONFIG = {
     [GAMEOBJECT_TYPE.BUSH]: {
-       image_padding_offset: {x: .25, y: .10},
+       image_padding_offset: {x: -.25, y: -.10},
        scale: {x: .5, y: .5},
        collision_factor: {x: .5, y: .5}
     },
@@ -34,7 +34,7 @@ export const GAMEOBJECT_TYPE_CONFIG = {
 export const GAMEOBJECT_SUBTYPE_CONFIG = {
    [GAMEOBJECT_TYPE.BUSH]: {
       [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.BUSH].BUSH_FOREST]: {
-         image_padding_offset: {x: .25, y: .10},
+         image_padding_offset: {x: -.4, y: -.10},
          scale: {x: .5, y: .5},
          collision_factor: {x: .5, y: .5}
       },
