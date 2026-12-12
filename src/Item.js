@@ -4,7 +4,8 @@ export default class Item {
     constructor(itemData, sprite, x, y) {
         this.id = itemData.id;
         this.uid = generateUID();
-        this.durability = itemData.durability.default; //will rely on item_data
+        this.durability = itemData.durability; //will rely on item_data
+        this.durability.current = this.durability.default;
         this.owner = null;
         this.sprite = sprite; //will rely on item_render and loaded imagegroup
         this.x = x; //probably remove from class arg
