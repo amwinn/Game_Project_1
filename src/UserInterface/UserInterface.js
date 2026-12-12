@@ -9,3 +9,8 @@ export function loadUI() {
         vitalsUI: vitalsUI
     }
 }
+
+
+export function toggleVisibility(element) {
+    element.classList.toggle("hidden");
+}
