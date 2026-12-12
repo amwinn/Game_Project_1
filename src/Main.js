@@ -87,7 +87,6 @@ const inputLogic = new InputLogic(gameLogic, camera, player);
 
 
 export const projectilesArray = [];
-export const entityProjectilesArray = [];
 export const radialArray = [];
 
 export const dataSet = {
