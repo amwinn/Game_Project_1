@@ -18,6 +18,12 @@ import { loadUI } from "./UserInterface/UserInterface.js";
 import { fillBar } from "./UserInterface/Vitals.js"
 import { PLAYER_CONFIG } from "../data/entity_data/entity_config.js";
 import { PLAYER_TYPE } from "../data/entity_data/entity_type.js";
+import { renderInventoryContainer } from "./UserInterface/ContainerInterface.js";
+
+
+
+
+
 //******************************************************************************INITIAL GUIDANCE******************************************************************************
 //firstly, ctrl and - will zoom out on code and side bars, ctrl and + will zome in, we are one increment zoomed in, so to go default hit ctrl and -
 //to add curor to multiple lines, ctrl alt up/down, alt click to selectively do so
@@ -129,6 +135,7 @@ function displayControls() {
 //        renderer.drawImage(item.sprite.image, item.x-camera.x, item.y-camera.x, 64, 64);
 //     });
 // }
+renderInventoryContainer(player.backpack);
 export const userInterface = loadUI();
 let lastTime = null;
 function gameLoop(){
