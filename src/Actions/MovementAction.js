@@ -53,13 +53,18 @@ export default class MovementAction extends Action {
     playerObjectCollision(player, array) {
         array.forEach((object, objectIndex) => {
             if(object.type === GAMEOBJECT_TYPE.PORTAL) {return;}
+
+            const gameobjectConfig = 
+                GAMEOBJECT_SUBTYPE_CONFIG[object.type][GAMEOBJECT_SUBTYPE[object.type][object.subType]] 
+                ? GAMEOBJECT_SUBTYPE_CONFIG[object.type][GAMEOBJECT_SUBTYPE[object.type][object.subType]] 
+                : GAMEOBJECT_TYPE_CONFIG[object.type];
             const playerOffset = {
                 x: tileMapConfig.tsize *  PLAYER_CONFIG[player.type].image_padding_offset.x,
                 y: tileMapConfig.tsize *  PLAYER_CONFIG[player.type].image_padding_offset.y
             }
             const objectOffset = {
-                x: object.size.dw * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].image_padding_offset.x,
-                y: object.size.dh * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].image_padding_offset.y
+                x: object.size.dw * gameobjectConfig.image_padding_offset.x,
+                y: object.size.dh * gameobjectConfig.image_padding_offset.y
 
             }
             const playerCollisionFactor = {
@@ -67,8 +72,8 @@ export default class MovementAction extends Action {
                 y:player.size.dh *PLAYER_CONFIG[player.type].collision_factor.y
             }
             const objectCollisionFactor = {
-                x: object.size.dw * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].collision_factor.x,
-                y: object.size.dh * GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType].collision_factor.y
+                x: object.size.dw * gameobjectConfig.collision_factor.x,
+                y: object.size.dh * gameobjectConfig.collision_factor.y
             }
 
             //player collision factor x dictates padding on left side of object, right side of player | player collision y dictates padding on top of object, bottom of player
