@@ -42,6 +42,7 @@ export const GAMEOBJECT_SUBTYPE = {
     },
     [GAMEOBJECT_TYPE.ROCK]: {
         ROCK_FOREST: "forest_rock",
+        OBELISK_BASE: "base_obelisk"
     },
     [GAMEOBJECT_TYPE.SPAWNER]: {
         SPAWNER_FOREST: "forest_spawner",

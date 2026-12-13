@@ -15,6 +15,7 @@ export const BIOME_RENDER = {
     },
     [GAMEOBJECT_TYPE.ROCK]: {
         [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.ROCK].ROCK_FOREST]: "Images/Forest/practice_rock1.png",
+        [GAMEOBJECT_SUBTYPE[GAMEOBJECT_TYPE.ROCK].OBELISK_BASE]: "Images/Forest/BASE_OBELISK_1.png"
 
     },
     [GAMEOBJECT_TYPE.SPAWNER]: {
