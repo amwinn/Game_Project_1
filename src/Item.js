@@ -5,12 +5,14 @@ export default class Item {
     constructor(itemData, sprite) {
         this.id = itemData.id;
         this.uid = generateUID();
-        this.durability = itemData.durability; //will rely on item_data
-        this.durability.current = this.durability.default;
+        this.durability = {
+            current: itemData.durability.default,
+            max: itemData.durability.max
+        };
         this.owner = null;
         this.sprite = sprite; //will rely on item_render and loaded imagegroup
         this.position = {
-            inventory: new Vector2(null, null),
+            inventory: new Vector2(null, null), //add clamp function when in inventory so it cant leave bounds of container
             world: new Vector2(null, null)
         };
 
