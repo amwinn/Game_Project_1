@@ -1,7 +1,7 @@
 import Entity, { entityArraysObject, meleeEntityArray, rangedEntityArray } from "../Entity.js";
 import GameObject, { gameObjectArray } from "../GameObject.js";
 import Spawner from "../Spawner.js";
-import { Position, Size, Sprite } from "../Utility.js";
+import { Position, Size, Sprite, Vector2 } from "../Utility.js";
 //import { nextMap, changeNextMap } from "./Grid.js";
 //import { playerSpawned, changePlayerSpawnState } from "./Grid.js";
 import { BIOME_CONFIG } from "../../data/biome_data/biome_config.js";
@@ -13,7 +13,7 @@ import Area from "../AbilityEntity/AreaOfEffect.js";
 import Projectile from "../AbilityEntity/Projectile.js";
 import { applyEffects } from "../AbilityLogic/AbilityEffect.js";
 import { biomeSprites } from "../AssetRegistry.js";
-import Item from "../Item.js";
+import Item, { worldItems } from "../Item.js";
 import { projectilesArray, radialArray, screenSize, test_item_array, testItemMap } from "../Main.js";
 import { animationLogicUpdate } from "./AnimationLogic.js";
 import { getMapHeight, getMapWidth, getTile, tileMap, tileMapConfig, tileMapData } from "./MapLogic.js";
@@ -22,6 +22,7 @@ import { ABILITY_ENTITY_TYPE } from "../../data/ability_entity_data/ability_enti
 import { GAMEOBJECT_SUBTYPE_CONFIG, GAMEOBJECT_TYPE_CONFIG } from "../../data/biome_data/gameobject_config.js";
 import { item_repository } from "../../data/item_data/item_repository.js";
 import { gnarled_staff } from "../../data/item_data/weapon_data.js";
+import { GNARLED_STAFF_RENDER } from "../../data/item_data/weapon_render.js";
 
 
 let nextMap = false;
@@ -235,7 +236,11 @@ projectileObjectCollision(projectileArray, array) {
                     array.splice(objectIndex, 1);
                 }
                 if(object.type === GAMEOBJECT_TYPE.SPAWNER) {
-                    test_item_array.push(new Item(item_repository.weapons[gnarled_staff.id], new Sprite("Images/draft_loot_bag1.png", tileMapConfig.tsize/3, tileMapConfig.tsize/3), object.position.x, object.position.y));
+                    const item = new Item(item_repository.weapons[gnarled_staff.id]);
+                    item.size = {dw: 50, dh: 50};
+                    item.position.world = new Vector2(object.position.x, object.position.y);
+                    worldItems.push(item);
+                    //test_item_array.push(new Item(item_repository.weapons[gnarled_staff.id], new Sprite("Images/draft_loot_bag1.png", tileMapConfig.tsize/3, tileMapConfig.tsize/3), object.position.x, object.position.y));
                 }
                 projectileArray.splice(projectileIndex, 1);
             }
@@ -406,6 +411,29 @@ entityCollisionResolution(entity1, entity2) {
 }
 
 
+itemCollisionCheck(entity1, entity2) {
+    if(
+        entity1.position.world.x + entity1.size.dw > entity2.position.x  &&
+        entity1.position.world.x  < entity2.position.x + entity2.size.dw &&
+        entity1.position.world.y + entity1.size.dh > entity2.position.y &&
+        entity1.position.world.y  < entity2.position.y + entity2.size.dh
+    ) {
+        return true;
+    } else return false;
+}
+
+PlayerItemCollision(itemArray, player) {
+    for(let i = itemArray.length-1; i >= 0; i--) {
+        if(this.itemCollisionCheck(itemArray[i], player)) {
+            itemArray[i].position.world = {x: null, y: null};
+            itemArray[i].position.inventory = new Vector2(player.backpack.position.x, player.backpack.position.y);
+            player.backpack.addItem(itemArray[i]);
+            itemArray.splice(i, 1);
+        }
+    }
+}
+
+
 
 /*
 ..................................................................................................................................
@@ -545,7 +573,9 @@ entityCollisionResolution(entity1, entity2) {
         this.player.spawnState = ENTITY_STATE.SPAWNED;
         //movementLogicUpdate(this.player); //was from this file in the movement logic section
         animationLogicUpdate(deltaTime, this.player, entityArraysObject); //was from this fiel in the movement logic section
-
+//START TEST
+        this.PlayerItemCollision(worldItems, this.player);
+//END TEST
         this.radialEntityCollision(radialArray, meleeEntityArray);
         this.radialEntityCollision(radialArray, rangedEntityArray);
         this.entityCollisionCheck(meleeEntityArray, meleeEntityArray);
