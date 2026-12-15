@@ -1,8 +1,11 @@
-import { generateUID } from "./Utility.js";
+import { generateUID, Sprite } from "./Utility.js";
 import { Vector2, Vector3 } from "./Utility.js";
 
+export const worldItems = [];
+
 export default class Item {
-    constructor(itemData, sprite) {
+    constructor(itemData) {
+        this.itemData = itemData;
         this.id = itemData.id;
         this.uid = generateUID();
         this.durability = {
@@ -10,14 +13,14 @@ export default class Item {
             max: itemData.durability.max
         };
         this.owner = null;
-        this.sprite = sprite; //will rely on item_render and loaded imagegroup
+        this.sprite = new Sprite(itemData.form.data_config.icon_sprite, 50, 50); //will rely on item_render and loaded imagegroup
         this.position = {
             inventory: new Vector2(null, null), //add clamp function when in inventory so it cant leave bounds of container
             world: new Vector2(null, null)
         };
 
-
     }
+    
 }
 
 
