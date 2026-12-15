@@ -86,3 +86,9 @@ function spriteManager_mageForestSprite(array,player){
         }
     })
 }
+
+function spriteManager_equipment(entity) {
+    if(entity.equipment) {
+        
+    }
+}
