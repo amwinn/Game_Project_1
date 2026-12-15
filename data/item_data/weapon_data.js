@@ -1,4 +1,5 @@
 import { Sprite } from "../../src/Utility.js"
+import { GNARLED_STAFF_RENDER } from "./weapon_render.js"
 
 //removed cooldown key because it would just go into the ability data of the ability that is triggered
 export const gnarled_staff = {
@@ -18,7 +19,8 @@ export const gnarled_staff = {
         type: "staff",
         slot: "weapon",
         data_config: {
-            sprite: [],
+            icon_sprite: GNARLED_STAFF_RENDER.icon,
+            render: GNARLED_STAFF_RENDER,
             //no size in data, think it will have to be tied to player size in order to "snap" the weapon into the right position/place
         },
     },
