@@ -9,6 +9,7 @@ import { BIOME_CONFIG } from "../data/biome_data/biome_config.js";
 import { GAMEOBJECT_SUBTYPE, MESH_SUBTYPE, MESH_TYPE } from "../data/biome_data/biome_type.js";
 import { biomeSprites } from "./AssetRegistry.js";
 import { fillBar } from "./UserInterface/Vitals.js";
+import { worldItems } from "./Item.js";
 
 
 
@@ -122,11 +123,32 @@ export default class RenderLogic{
             //this.renderSprite(renderer, object.sprite, object.position.x, object.position.y, object.size.dw, object.size.dh);
         })
     }
+    
+
+
+    renderBackpack(renderer, entity) {
+        // console.log(entity.backpack.inventory)
+        //if(entity.backpack.inventory.length = 0) {return};
+        entity.backpack.inventory.forEach((item) => {
+            this.renderSprite(renderer, item.sprite, item.position.inventory.x+this.camera.x, item.position.inventory.y+this.camera.y, item.size.dw, item.size.dh)
+        })
+        // for(let i = entity.backpack.inventory.length-1; i >= 0; i--) {
+        //     const item = entity.backpack.inventory[i];
+        //     this.renderSprite(renderer, item.sprite,item.position.inventory.x, item.position.inventory.y, item.size.dw, item.size.dh);
+        // }
+    }
+
+    renderWorldItems(renderer, worldItems){
+        worldItems.forEach((item, index) => {
+            this.renderSprite(renderer, item.sprite, item.position.world.x, item.position.world.y, 100, 100);
+        })
+    }
 
 
 //REMEMBER: first to render means deepest on the render layer, if wanting to cover other rendered objects, must be rendered AFTER said objects
     renderHandler(renderer) {      
         this.renderMap(renderer);
+        this.renderWorldItems(renderer, worldItems);
         radialArray.forEach((radial, index) => {
             radial.renderAreaOfEffect(renderer, this.camera);
             
@@ -148,6 +170,7 @@ export default class RenderLogic{
         test_item_array.forEach((item, i) => {
             this.test_renderLoot(renderer, item, this.camera)
         })
+        this.renderBackpack(renderer, this.player);
         //END TEST CODE
 
         
