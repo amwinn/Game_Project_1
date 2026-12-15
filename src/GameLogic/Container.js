@@ -1,8 +1,11 @@
+import { Vector2 } from "../Utility.js";
+
 export default class Container {
     constructor() {
         this.inventory = [];
         this.dw = 500;//test property, move to data/config eventually
         this.dh = 500;//test property, move to data/config eventually
+        this.position = new Vector2(10,10);
     }
 
     addItem(item) {
