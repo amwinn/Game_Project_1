@@ -43,6 +43,10 @@ export default class Player{
         this.stats.mana.current = this.stats.mana.default;
         this.defenses = this.config.defenses;
         this.backpack = new Container();
+        this.equipment = {
+            handRight: null,
+            handLeft: null
+        };
         
         //maybe use dot notation for default? not sure, either works.
         //this.sprite = new Sprite(spriteData_player.walk[this.direction[this.animationIndex]]);
