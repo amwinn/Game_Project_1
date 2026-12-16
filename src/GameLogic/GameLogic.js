@@ -22,7 +22,7 @@ import { ABILITY_ENTITY_TYPE } from "../../data/ability_entity_data/ability_enti
 import { GAMEOBJECT_SUBTYPE_CONFIG, GAMEOBJECT_TYPE_CONFIG } from "../../data/biome_data/gameobject_config.js";
 import { item_repository } from "../../data/item_data/item_repository.js";
 import { gnarled_staff } from "../../data/item_data/weapon_data.js";
-import { GNARLED_STAFF_RENDER } from "../../data/item_data/weapon_render.js";
+import { GNARLED_STAFF_RENDER } from "../../data/item_data/staff_render.js";
 
 
 let nextMap = false;
