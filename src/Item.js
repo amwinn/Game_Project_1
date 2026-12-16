@@ -10,6 +10,7 @@ export default class Item {
         this.id = itemData.id;
         this.uid = generateUID();
         this.state = ITEM_STATE.STATELESS;
+        this.uiObject = null;
         this.durability = {
             current: itemData.durability.default,
             max: itemData.durability.max
