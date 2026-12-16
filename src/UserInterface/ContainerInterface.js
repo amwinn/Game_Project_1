@@ -10,8 +10,12 @@ export function renderInventoryContainer(container) {
     gameUI.appendChild(inventoryContainer);
 }
 
-export function renderContainerContents(container) {
-    
+export function renderContainerContents(container, containerElement) {
+    //loop through container.inventory for each item
+    //each item in loop:
+    //create div element
+    //createdDivName.style.width/height/backgroundImage:ICON_RENDER or thus akin/backgroundSize:contain, backgroundRepeat: no-repeat
+    //connect element to item with item property such as item.uiObject = createdDivName
 }
 
 
