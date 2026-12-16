@@ -10,6 +10,8 @@ export function renderInventoryContainer(container) {
     gameUI.appendChild(inventoryContainer);
 }
 
+//the loop that iterates through the container could also be outside the function, and then in each iteration of the loop it calls the function
+//would then need to change the parameters of the function to work
 export function renderContainerContents(container, containerElement) {
     //loop through container.inventory for each item
     //each item in loop:
