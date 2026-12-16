@@ -10,6 +10,10 @@ export function renderInventoryContainer(container) {
     gameUI.appendChild(inventoryContainer);
 }
 
+export function renderContainerContents(container) {
+    
+}
+
 
 
 //bstorm
