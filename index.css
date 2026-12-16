@@ -1,6 +1,10 @@
 #gameUI {
-    padding: 0px;
-    margin: 0px;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    pointer-events: none; /*stops mouse events from hitting ui layer instead of dom, but e listeners are currently on document so may not be needed*/
 }
 /* UTILS START */
 .hidden {
@@ -59,5 +63,6 @@
 
 .defaultInventoryContainer {
     border: 2px solid black;
+    background-color: rgba(6, 6, 7, .3);
 
 }
