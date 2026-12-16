@@ -23,6 +23,7 @@ import { GAMEOBJECT_SUBTYPE_CONFIG, GAMEOBJECT_TYPE_CONFIG } from "../../data/bi
 import { item_repository } from "../../data/item_data/item_repository.js";
 import { gnarled_staff } from "../../data/item_data/weapon_data.js";
 import { GNARLED_STAFF_RENDER } from "../../data/item_data/staff_render.js";
+import { ITEM_STATE } from "../../data/item_data/item_state.js";
 
 
 let nextMap = false;
@@ -237,9 +238,10 @@ projectileObjectCollision(projectileArray, array) {
                 }
                 if(object.type === GAMEOBJECT_TYPE.SPAWNER) {
                     const item = new Item(item_repository.weapons[gnarled_staff.id]);
-                    item.size = {dw: 50, dh: 50};
-                    item.position.world = new Vector2(object.position.x, object.position.y);
+                    item.size = {dw: tileMapConfig.tsize, dh: tileMapConfig.tsize};
+                    item.position = new Vector2(object.position.x, object.position.y);
                     worldItems.push(item);
+                    item.state = ITEM_STATE.WORLD;
                     //test_item_array.push(new Item(item_repository.weapons[gnarled_staff.id], new Sprite("Images/draft_loot_bag1.png", tileMapConfig.tsize/3, tileMapConfig.tsize/3), object.position.x, object.position.y));
                 }
                 projectileArray.splice(projectileIndex, 1);
@@ -413,10 +415,10 @@ entityCollisionResolution(entity1, entity2) {
 
 itemCollisionCheck(entity1, entity2) {
     if(
-        entity1.position.world.x + entity1.size.dw > entity2.position.x  &&
-        entity1.position.world.x  < entity2.position.x + entity2.size.dw &&
-        entity1.position.world.y + entity1.size.dh > entity2.position.y &&
-        entity1.position.world.y  < entity2.position.y + entity2.size.dh
+        entity1.position.x + entity1.size.dw > entity2.position.x  &&
+        entity1.position.x  < entity2.position.x + entity2.size.dw &&
+        entity1.position.y + entity1.size.dh > entity2.position.y &&
+        entity1.position.y  < entity2.position.y + entity2.size.dh
     ) {
         return true;
     } else return false;
@@ -425,9 +427,11 @@ itemCollisionCheck(entity1, entity2) {
 PlayerItemCollision(itemArray, player) {
     for(let i = itemArray.length-1; i >= 0; i--) {
         if(this.itemCollisionCheck(itemArray[i], player)) {
-            itemArray[i].position.world = {x: null, y: null};
-            itemArray[i].position.inventory = new Vector2(player.backpack.position.x, player.backpack.position.y);
+            itemArray[i].position = {x: null, y: null};
+            itemArray[i].state = ITEM_STATE.STATELESS;
             player.backpack.addItem(itemArray[i]);
+            itemArray[i].position = new Vector2(player.backpack.position.x, player.backpack.position.y);
+            itemArray[i].state = ITEM_STATE.INVENTORY;
             itemArray.splice(i, 1);
         }
     }
