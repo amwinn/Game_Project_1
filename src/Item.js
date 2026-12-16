@@ -1,3 +1,4 @@
+import { ITEM_STATE } from "../data/item_data/item_state.js";
 import { generateUID, Sprite } from "./Utility.js";
 import { Vector2, Vector3 } from "./Utility.js";
 
@@ -8,16 +9,19 @@ export default class Item {
         this.itemData = itemData;
         this.id = itemData.id;
         this.uid = generateUID();
+        this.state = ITEM_STATE.STATELESS;
         this.durability = {
             current: itemData.durability.default,
             max: itemData.durability.max
         };
         this.owner = null;
         this.sprite = new Sprite(itemData.form.data_config.icon_sprite, 50, 50); //will rely on item_render and loaded imagegroup
-        this.position = {
-            inventory: new Vector2(null, null), //add clamp function when in inventory so it cant leave bounds of container
-            world: new Vector2(null, null)
-        };
+        this.position = new Vector2(null, null);
+
+        // this.position = {
+        //     inventory: new Vector2(null, null), //add clamp function when in inventory so it cant leave bounds of container
+        //     world: new Vector2(null, null)
+        // };
 
     }
     
