@@ -130,7 +130,7 @@ export default class RenderLogic{
         // console.log(entity.backpack.inventory)
         //if(entity.backpack.inventory.length = 0) {return};
         entity.backpack.inventory.forEach((item) => {
-            this.renderSprite(renderer, item.sprite, item.position.inventory.x+this.camera.x, item.position.inventory.y+this.camera.y, item.size.dw, item.size.dh)
+            this.renderSprite(renderer, item.sprite, item.position.x+this.camera.x, item.position.y+this.camera.y, item.size.dw, item.size.dh)
         })
         // for(let i = entity.backpack.inventory.length-1; i >= 0; i--) {
         //     const item = entity.backpack.inventory[i];
@@ -140,7 +140,7 @@ export default class RenderLogic{
 
     renderWorldItems(renderer, worldItems){
         worldItems.forEach((item, index) => {
-            this.renderSprite(renderer, item.sprite, item.position.world.x, item.position.world.y, 100, 100);
+            this.renderSprite(renderer, item.sprite, item.position.x, item.position.y, 100, 100);
         })
     }
 
@@ -200,6 +200,10 @@ export default class RenderLogic{
 
     renderEntity(renderer, entity, camera) {
         renderer.drawImage(entity.sprite.image,entity.position.x - camera.x, entity.position.y - camera.y, entity.size.dw, entity.size.dh);
+    }
+
+    renderInventoryItem(renderer, item) {
+        renderer.drawImage(item.sprite.image, item.position.x, item.position.y, item.size.dw, item.size.dh);
     }
 
     //START TEST CODE
