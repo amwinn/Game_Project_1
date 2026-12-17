@@ -62,8 +62,8 @@
 /* VITALS HUD END */
 
 .defaultInventoryContainer {
-    border: 2px solid black;
-    background-color: rgba(6, 6, 7, .3);
+    border: 3px solid black;
+    background-color:rgba(98, 95, 92, 0.7);
     pointer-events: auto;
 
 }
