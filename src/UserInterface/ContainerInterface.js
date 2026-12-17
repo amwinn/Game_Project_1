@@ -1,3 +1,5 @@
+import { GNARLED_STAFF_ICON } from "../../data/item_data/staff_render.js";
+import { tileMapConfig } from "../GameLogic/MapLogic.js";
 import { gameUI } from "../Main.js";
 
 
@@ -12,9 +14,13 @@ export function renderInventoryContainer(container) {
 
 //the loop that iterates through the container could also be outside the function, and then in each iteration of the loop it calls the function
 //would then need to change the parameters of the function to work
-export function renderContainerContents(container, containerElement) {
-    //loop through container.inventory for each item
-    //each item in loop:
+export function renderContainerContents(containerElement, item) {
+    const itemUIObject = gameUI.createElement("div");
+    itemUIObject.style.width = `${tileMapConfig.tsize}px`;
+    itemUIObject.style.height = `${tileMapConfig.tsize}px`;
+    itemUIObject.style.backgroundImage = GNARLED_STAFF_ICON;
+    itemUIObject.style.backgroundSize = "contain"; //scales image to div
+    itemUIObject.backgroundRepeat = "no-repeat";
     //create div element
     //createdDivName.style.width/height/backgroundImage:ICON_RENDER or thus akin/backgroundSize:contain, backgroundRepeat: no-repeat
     //connect element to item with item property such as item.uiObject = createdDivName
