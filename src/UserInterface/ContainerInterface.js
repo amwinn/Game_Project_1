@@ -20,15 +20,16 @@ export function renderContainerContents(containerElement, item) {
     const itemUIObject = document.createElement("div");
     itemUIObject.style.width = `${tileMapConfig.tsize}px`;
     itemUIObject.style.height = `${tileMapConfig.tsize}px`;
-    itemUIObject.style.backgroundImage = GNARLED_STAFF_ICON;
+    itemUIObject.style.backgroundImage = `url("${GNARLED_STAFF_ICON}")`;
     itemUIObject.style.backgroundSize = "contain"; //scales image to div
     itemUIObject.style.backgroundRepeat = "no-repeat";
-    itemUIObject.style.backgroundColor = "red"
+    // itemUIObject.style.backgroundColor = "red"
 
-    if(item.uiObject) {
-        item.uiObject = itemUIObject;
-    }
+    
+    item.uiObject = itemUIObject;
+    
     containerElement.appendChild(itemUIObject);
+    console.log(containerElement.children)
     //create div element
     //createdDivName.style.width/height/backgroundImage:ICON_RENDER or thus akin/backgroundSize:contain, backgroundRepeat: no-repeat
     //connect element to item with item property such as item.uiObject = createdDivName
