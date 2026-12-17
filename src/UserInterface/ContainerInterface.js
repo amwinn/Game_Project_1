@@ -10,20 +10,25 @@ export function renderInventoryContainer(container) {
     inventoryContainer.style.width = `${container.dw}px`;
     inventoryContainer.style.height = `${container.dh}px`;
     gameUI.appendChild(inventoryContainer);
+    return inventoryContainer;
 }
 
 //the loop that iterates through the container could also be outside the function, and then in each iteration of the loop it calls the function
 //would then need to change the parameters of the function to work
 export function renderContainerContents(containerElement, item) {
-    const itemUIObject = gameUI.createElement("div");
+    if(item.uiObject !== null) {return;}
+    const itemUIObject = document.createElement("div");
     itemUIObject.style.width = `${tileMapConfig.tsize}px`;
     itemUIObject.style.height = `${tileMapConfig.tsize}px`;
     itemUIObject.style.backgroundImage = GNARLED_STAFF_ICON;
     itemUIObject.style.backgroundSize = "contain"; //scales image to div
-    itemUIObject.backgroundRepeat = "no-repeat";
+    itemUIObject.style.backgroundRepeat = "no-repeat";
+    itemUIObject.style.backgroundColor = "red"
+
     if(item.uiObject) {
         item.uiObject = itemUIObject;
     }
+    containerElement.appendChild(itemUIObject);
     //create div element
     //createdDivName.style.width/height/backgroundImage:ICON_RENDER or thus akin/backgroundSize:contain, backgroundRepeat: no-repeat
     //connect element to item with item property such as item.uiObject = createdDivName
