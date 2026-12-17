@@ -10,6 +10,7 @@ export function renderInventoryContainer(container) {
     inventoryContainer.style.width = `${container.dw}px`;
     inventoryContainer.style.height = `${container.dh}px`;
     gameUI.appendChild(inventoryContainer);
+    container.uiObject = inventoryContainer;
     return inventoryContainer;
 }
 
