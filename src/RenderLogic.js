@@ -1,6 +1,6 @@
 import { meleeEntityArray, rangedEntityArray } from "./Entity.js";
 import { gameObjectArray } from "./GameObject.js";
-import {  gameUI, projectilesArray, radialArray } from "./Main.js";
+import {  gameUI, playerBackpackUIObject, projectilesArray, radialArray } from "./Main.js";
 import { objectSpawnTracker } from "./GameLogic/GameLogic.js";
 import { test_item_array, userInterface } from "./Main.js";
 import { mapDatabase } from "../data/map_data/map_data.js";
@@ -10,6 +10,7 @@ import { GAMEOBJECT_SUBTYPE, MESH_SUBTYPE, MESH_TYPE } from "../data/biome_data/
 import { biomeSprites } from "./AssetRegistry.js";
 import { fillBar } from "./UserInterface/Vitals.js";
 import { worldItems } from "./Item.js";
+import { renderContainerContents } from "./UserInterface/ContainerInterface.js";
 
 
 
@@ -171,6 +172,11 @@ export default class RenderLogic{
             this.test_renderLoot(renderer, item, this.camera)
         })
         this.renderBackpack(renderer, this.player);
+        this.player.backpack.inventory.forEach((item) => {
+            renderContainerContents(playerBackpackUIObject, item);
+        })
+
+        
         //END TEST CODE
 
         
