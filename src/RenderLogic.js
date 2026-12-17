@@ -1,6 +1,6 @@
 import { meleeEntityArray, rangedEntityArray } from "./Entity.js";
 import { gameObjectArray } from "./GameObject.js";
-import {  gameUI, playerBackpackUIObject, projectilesArray, radialArray } from "./Main.js";
+import {  gameUI, projectilesArray, radialArray } from "./Main.js";
 import { objectSpawnTracker } from "./GameLogic/GameLogic.js";
 import { test_item_array, userInterface } from "./Main.js";
 import { mapDatabase } from "../data/map_data/map_data.js";
@@ -171,9 +171,9 @@ export default class RenderLogic{
         test_item_array.forEach((item, i) => {
             this.test_renderLoot(renderer, item, this.camera)
         })
-        this.renderBackpack(renderer, this.player);
+        //this.renderBackpack(renderer, this.player);
         this.player.backpack.inventory.forEach((item) => {
-            renderContainerContents(playerBackpackUIObject, item);
+            renderContainerContents(this.player.backpack.uiObject, item);
         })
 
         
