@@ -11,7 +11,7 @@ export function renderInventoryContainer(container) {
     inventoryContainer.style.height = `${container.dh}px`;
     gameUI.appendChild(inventoryContainer);
     container.uiObject = inventoryContainer;
-    return inventoryContainer;
+    //return inventoryContainer;
 }
 
 //the loop that iterates through the container could also be outside the function, and then in each iteration of the loop it calls the function
