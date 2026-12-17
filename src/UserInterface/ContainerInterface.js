@@ -21,6 +21,9 @@ export function renderContainerContents(containerElement, item) {
     itemUIObject.style.backgroundImage = GNARLED_STAFF_ICON;
     itemUIObject.style.backgroundSize = "contain"; //scales image to div
     itemUIObject.backgroundRepeat = "no-repeat";
+    if(item.uiObject) {
+        item.uiObject = itemUIObject;
+    }
     //create div element
     //createdDivName.style.width/height/backgroundImage:ICON_RENDER or thus akin/backgroundSize:contain, backgroundRepeat: no-repeat
     //connect element to item with item property such as item.uiObject = createdDivName
