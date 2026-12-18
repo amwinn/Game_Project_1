@@ -39,8 +39,8 @@ import { renderInventoryContainer } from "./UserInterface/ContainerInterface.js"
 document.body.style.cursor = "crosshair";
 
 //Canvas / Context
-const gameMap = document.getElementById("gameCanvas");
-const renderer = gameMap.getContext("2d");
+const game = document.getElementById("gameCanvas");
+const renderer = game.getContext("2d");
 export const gameUI = document.getElementById("gameUI"); //would prefer this in userinterface.js but it was circular dependency
 
 
@@ -48,8 +48,8 @@ export const gameUI = document.getElementById("gameUI"); //would prefer this in 
 export const screenSize = {width: window.innerWidth, height: window.innerHeight};
 
 //Sets total canvas size, not used atm
-gameMap.width = 8000//3328;  //canvas size, not used atm
-gameMap.height = 4000//1792; //canvas size, not used atm
+game.width = 8000//3328;  //canvas size, not used atm
+game.height = 4000//1792; //canvas size, not used atm
 //temp test start
 const audio = new Audio("Audio/changeOfSpirit1.wav");
 //temp test end
@@ -152,7 +152,7 @@ function gameLoop(){
     const deltaTime = Math.min((currentTime - lastTime) /1000, .10);
     //const deltaTime = (currentTime - lastTime) /1000;//REMINDER, MEASURED IN SECONDS, BECAUSE WE /1000 TO CONVERT MILLISECONDS TO SECONDS
     lastTime = currentTime;
-    renderer.clearRect(0,0, gameMap.width, gameMap.height);
+    renderer.clearRect(0,0, game.width, game.height);
     gameLogic.mapHandler(deltaTime);
     //gameLogic.movementLogicUpdate(deltaTime); //now called in gamelogic, using a function imported from MovementLogic.js, also split into AnimationLogic.js
     //movementLogicUpdate(player);
