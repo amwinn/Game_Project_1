@@ -1,3 +1,4 @@
+import { ITEM_STATE } from "../../data/item_data/item_state.js";
 import { GNARLED_STAFF_ICON } from "../../data/item_data/staff_render.js";
 import { tileMapConfig } from "../GameLogic/MapLogic.js";
 import { gameUI } from "../Main.js";
@@ -17,7 +18,7 @@ export function renderInventoryContainer(container) {
 //the loop that iterates through the container could also be outside the function, and then in each iteration of the loop it calls the function
 //would then need to change the parameters of the function to work
 export function renderContainerContents(containerElement, item) {
-    if(item.uiObject !== null) {return;}
+    if(item.uiObject !== null || item.state !== ITEM_STATE.INVENTORY) {return;}
     const itemUIObject = document.createElement("div");
     itemUIObject.style.width = `${tileMapConfig.tsize}px`;
     itemUIObject.style.height = `${tileMapConfig.tsize}px`;
