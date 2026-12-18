@@ -37,6 +37,10 @@ export function renderContainerContents(containerElement, item) {
     //connect element to item with item property such as item.uiObject = createdDivName
 }
 
+function dragManager(containerElement) {
+    
+}
+
 
 
 //bstorm
