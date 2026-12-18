@@ -39,7 +39,7 @@ import { renderInventoryContainer } from "./UserInterface/ContainerInterface.js"
 document.body.style.cursor = "crosshair";
 
 //Canvas / Context
-const game = document.getElementById("gameCanvas");
+export const game = document.getElementById("gameCanvas");
 const renderer = game.getContext("2d");
 export const gameUI = document.getElementById("gameUI"); //would prefer this in userinterface.js but it was circular dependency
 
