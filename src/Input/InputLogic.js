@@ -1,5 +1,5 @@
 import { defaultKeyBindings } from "../Configs/KeybindingsConfig.js";
-import { projectilesArray, radialArray } from "../Main.js";
+import { game, projectilesArray, radialArray } from "../Main.js";
 import MovementAction from "../Actions/MovementAction.js";
 import ProjectileAction from "../Actions/ProjectileAction.js";
 import AbilityAction from "../Actions/AbilityAction.js";
@@ -16,8 +16,8 @@ export default class InputLogic {
         document.addEventListener("mousemove", this.executeMouseMove)
         document.addEventListener("keydown", this.executeKeyDown);
         document.addEventListener("keyup", this.executeKeyUp);
-        document.addEventListener("mousedown", this.executeMouseDown);
-        document.addEventListener("mouseup", this.executeMouseUp);
+        game.addEventListener("mousedown", this.executeMouseDown);
+        game.addEventListener("mouseup", this.executeMouseUp);
         document.addEventListener("contextmenu", function (e) {e.preventDefault()}) //stops context menue from opening on right click
         /* important to note that apparently its bad practice to have the addEventListener functions in the constructor, but since its only called once i dont see an issue.
         if it becomes a problem, maybe make a create() func that holds the document.addEventListener and a destroy() func that holds document.removeEventListener */
