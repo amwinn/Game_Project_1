@@ -5,19 +5,28 @@ import { gameUI } from "../Main.js";
 
 
 
-export function renderInventoryContainer(container) {
+export function createInventoryContainer(container) {
     const inventoryContainer = document.createElement("div");
-    inventoryContainer.classList.add("defaultInventoryContainer");
+    inventoryContainer.classList.add("defaultContainer");
     inventoryContainer.style.width = `${container.dw}px`;
     inventoryContainer.style.height = `${container.dh}px`;
     gameUI.appendChild(inventoryContainer);
     container.uiObject = inventoryContainer;
+    const headerBar = document.createElement("div");
+    headerBar.classList.add("defaultContainerHeader");
+    headerBar.textContent = "Inventory"
+    inventoryContainer.appendChild(headerBar);
+
+
+
+
+    inventoryContainer.addEventListener("pointerdown", dragContainer);
     //return inventoryContainer;
 }
 
 //the loop that iterates through the container could also be outside the function, and then in each iteration of the loop it calls the function
 //would then need to change the parameters of the function to work
-export function renderContainerContents(containerElement, item) {
+export function createContainerContents(containerElement, item) {
     if(item.uiObject !== null || item.state !== ITEM_STATE.INVENTORY) {return;}
     const itemUIObject = document.createElement("div");
     itemUIObject.style.width = `${tileMapConfig.tsize}px`;
@@ -37,6 +46,11 @@ export function renderContainerContents(containerElement, item) {
     //connect element to item with item property such as item.uiObject = createdDivName
 }
 
+function dragContainer(e) {
+    let mouse = {x: e.ClientX, y: e.ClientY};
+    
+
+}
 function dragManager(containerElement, itemElement, event) {
     //figure out if dragging container or item
     //call a clamp function in here for items
