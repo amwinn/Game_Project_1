@@ -68,8 +68,8 @@
     margin: 0px;
     padding: 0px;
     position: absolute;
-    top: 50%;
-    right: 50%;
+    bottom: 10%;
+    left: 10%;
     background-color:rgba(98, 95, 92, 0.7);
     /* background-color: rgb(108, 70, 45, .7); */
     border-radius: 10px;
