@@ -16,11 +16,9 @@ export function createInventoryContainer(container) {
     headerBar.classList.add("defaultContainerHeader");
     headerBar.textContent = "Inventory"
     inventoryContainer.appendChild(headerBar);
-
-
-
-
-    inventoryContainer.addEventListener("pointerdown", dragContainer);
+    headerBar.addEventListener("pointerdown", (e) => {
+        dragContainer(e, inventoryContainer);
+    });
     //return inventoryContainer;
 }
 
@@ -46,8 +44,34 @@ export function createContainerContents(containerElement, item) {
     //connect element to item with item property such as item.uiObject = createdDivName
 }
 
-function dragContainer(e) {
-    let mouse = {x: e.ClientX, y: e.ClientY};
+function dragContainer(e, containerElement) {
+    // const mouse = {x: e.clientX, y: e.clientY};
+    const rect = containerElement.getBoundingClientRect();
+    // const x = rect.x;
+    // const y = rect.y;
+    // const dw = rect.width;
+    // const dh = rect.height;
+    const offSet = {
+        x: e.clientX - rect.x,
+        y: e.clientY - rect.y
+    }
+
+    if(rect.x < 0) {
+        rect.x === 0;
+    }
+    function move(e){
+        containerElement.style.left = `${e.clientX - offSet.x}px`;
+        containerElement.style.top = `${e.clientY - offSet.y}px`
+    }
+    function complete() {
+        document.removeEventListener("pointermove", move);
+        document.removeEventListener("pointerup", complete);
+    }
+
+    document.addEventListener("pointermove", move)
+    document.addEventListener("pointerup", complete);
+
+
     
 
 }
