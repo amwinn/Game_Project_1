@@ -1,7 +1,6 @@
 
 export function applyDamage(inflicted, inflictor, effect, abilityEntity, abilityData) {
     const damage = calculateDamage(inflicted, inflictor, effect,abilityEntity, abilityData);
-    console.log(damage)
     inflicted.stats[effect.sub_type].current -= damage;
     //return resource;
 }
