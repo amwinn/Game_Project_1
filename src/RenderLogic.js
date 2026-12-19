@@ -10,7 +10,7 @@ import { GAMEOBJECT_SUBTYPE, MESH_SUBTYPE, MESH_TYPE } from "../data/biome_data/
 import { biomeSprites } from "./AssetRegistry.js";
 import { fillBar } from "./UserInterface/Vitals.js";
 import { worldItems } from "./Item.js";
-import { renderContainerContents } from "./UserInterface/ContainerInterface.js";
+import { createContainerContents } from "./UserInterface/ContainerInterface.js";
 
 
 
@@ -173,7 +173,7 @@ export default class RenderLogic{
         })
         //this.renderBackpack(renderer, this.player);
         this.player.backpack.inventory.forEach((item) => {
-            renderContainerContents(this.player.backpack.uiObject, item);
+            createContainerContents(this.player.backpack.uiObject, item);
         })
 
         
