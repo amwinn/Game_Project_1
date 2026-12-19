@@ -46,19 +46,19 @@ export function createContainerContents(containerElement, item) {
 
 function dragContainer(e, containerElement) {
     // const mouse = {x: e.clientX, y: e.clientY};
-    const rect = containerElement.getBoundingClientRect();
+    const bounds = containerElement.getBoundingClientRect();
     // const x = rect.x;
     // const y = rect.y;
     // const dw = rect.width;
     // const dh = rect.height;
     const offSet = {
-        x: e.clientX - rect.x,
-        y: e.clientY - rect.y
+        x: e.clientX - bounds.x,
+        y: e.clientY - bounds.y
     }
 
 
-    const xMax = Math.max(0, screenSize.width - rect.width);
-    const yMax = Math.max(0, screenSize.height - rect.height);
+    const xMax = Math.max(0, screenSize.width - bounds.width);
+    const yMax = Math.max(0, screenSize.height - bounds.height);
 
 
     function move(e){
@@ -79,6 +79,10 @@ function dragContainer(e, containerElement) {
 
     
 
+}
+
+function dragItem(containerElement, itemElement) {
+    containerBounds = containerElement.getBoundingClientRect();
 }
 function dragManager(containerElement, itemElement, event) {
     //figure out if dragging container or item
