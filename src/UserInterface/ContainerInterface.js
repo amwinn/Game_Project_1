@@ -1,7 +1,7 @@
 import { ITEM_STATE } from "../../data/item_data/item_state.js";
 import { GNARLED_STAFF_ICON } from "../../data/item_data/staff_render.js";
 import { tileMapConfig } from "../GameLogic/MapLogic.js";
-import { gameUI } from "../Main.js";
+import { gameUI, screenSize } from "../Main.js";
 
 
 
@@ -56,12 +56,17 @@ function dragContainer(e, containerElement) {
         y: e.clientY - rect.y
     }
 
-    if(rect.x < 0) {
-        rect.x === 0;
-    }
+
+    const xMax = Math.max(0, screenSize.width - rect.width);
+    const yMax = Math.max(0, screenSize.height - rect.height);
+
+
     function move(e){
-        containerElement.style.left = `${e.clientX - offSet.x}px`;
-        containerElement.style.top = `${e.clientY - offSet.y}px`
+        const x = e.clientX - offSet.x;
+        const y = e.clientY - offSet.y;
+
+        containerElement.style.left = `${Math.max(0, Math.min(x, xMax))}px`;
+        containerElement.style.top = `${Math.max(0, Math.min(y, yMax))}px`
     }
     function complete() {
         document.removeEventListener("pointermove", move);
