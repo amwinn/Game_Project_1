@@ -124,13 +124,7 @@ function dragItem(e, container, item) {
 
 
 
-function dragManager(containerElement, itemElement, event) {
-    //figure out if dragging container or item
-    //call a clamp function in here for items
-    //call a clamp function for container (on window bounds?)
-    //probably need to separate the logic for dragging container and item into two diff functions?
-    
-}
+
 
 
 
