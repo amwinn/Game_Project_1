@@ -15,6 +15,7 @@ export function createInventoryContainer(container) {
     const headerBar = document.createElement("div");
     headerBar.classList.add("defaultContainerHeader");
     headerBar.textContent = "Inventory"
+    headerBar.style.color = "#a28fa4";
     inventoryContainer.appendChild(headerBar);
     headerBar.addEventListener("pointerdown", (e) => {
         dragContainer(e, inventoryContainer);
