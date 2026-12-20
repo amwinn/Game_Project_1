@@ -27,8 +27,9 @@ export function createInventoryContainer(container) {
 export function createContainerContents(containerElement, item) {
     if(item.uiObject !== null || item.state !== ITEM_STATE.INVENTORY) {return;}
     const itemUIObject = document.createElement("div");
-    itemUIObject.style.width = `${tileMapConfig.tsize}px`;
-    itemUIObject.style.height = `${tileMapConfig.tsize}px`;
+    itemUIObject.style.position = "absolute";
+    itemUIObject.style.width = `${tileMapConfig.tsize/2}px`;
+    itemUIObject.style.height = `${tileMapConfig.tsize/2}px`;
     itemUIObject.style.backgroundImage = `url("${GNARLED_STAFF_ICON}")`;
     itemUIObject.style.backgroundSize = "contain"; //scales image to div
     itemUIObject.style.backgroundRepeat = "no-repeat";
@@ -38,6 +39,9 @@ export function createContainerContents(containerElement, item) {
     item.uiObject = itemUIObject;
     
     containerElement.appendChild(itemUIObject);
+    itemUIObject.addEventListener("pointerdown", (e) => {
+        dragItem(e, containerElement, itemUIObject);
+    });
     console.log(containerElement.children)
     //create div element
     //createdDivName.style.width/height/backgroundImage:ICON_RENDER or thus akin/backgroundSize:contain, backgroundRepeat: no-repeat
@@ -57,33 +61,63 @@ function dragContainer(e, containerElement) {
     }
 
 
-    const xMax = Math.max(0, screenSize.width - bounds.width);
-    const yMax = Math.max(0, screenSize.height - bounds.height);
+    const xMax = screenSize.width - bounds.width;
+    const yMax = screenSize.height - bounds.height;
 
 
-    function move(e){
+    function start(e){
         const x = e.clientX - offSet.x;
         const y = e.clientY - offSet.y;
 
         containerElement.style.left = `${Math.max(0, Math.min(x, xMax))}px`;
-        containerElement.style.top = `${Math.max(0, Math.min(y, yMax))}px`
+        containerElement.style.top = `${Math.max(0, Math.min(y, yMax))}px`;
     }
-    function complete() {
-        document.removeEventListener("pointermove", move);
-        document.removeEventListener("pointerup", complete);
+    function end() {
+        document.removeEventListener("pointermove", start);
+        document.removeEventListener("pointerup", end);
     }
 
-    document.addEventListener("pointermove", move)
-    document.addEventListener("pointerup", complete);
-
-
-    
+    document.addEventListener("pointermove", start)
+    document.addEventListener("pointerup", end);
 
 }
 
-function dragItem(containerElement, itemElement) {
-    containerBounds = containerElement.getBoundingClientRect();
+function dragItem(e, containerElement, itemElement) {
+    const headerElement = containerElement.querySelector(".defaultContainerHeader");
+    const headerBounds = headerElement.getBoundingClientRect();
+    const containerBounds = containerElement.getBoundingClientRect();
+    const itemBounds = itemElement.getBoundingClientRect();
+
+    const offSet = {
+        x: e.clientX - itemBounds.x,
+        y: e.clientY - itemBounds.y
+    }
+    const yMin = containerBounds.y - headerBounds.y + headerBounds.height;
+    const xMax = containerBounds.width - itemBounds.width;
+    const yMax = containerBounds.height - itemBounds.height;
+    console.log(xMax, yMax)
+
+    function start(e) {
+        itemElement.style.backgroundColor = "rgba(0,0,0,.5)"
+        const x = e.clientX - containerBounds.x - offSet.x;
+        const y = e.clientY - containerBounds.y - offSet.y;
+        itemElement.style.left = `${Math.max(0, Math.min(x, xMax))}px`;
+        itemElement.style.top = `${Math.max(yMin, Math.min(y, yMax))}px`;
+    }
+
+    function end() {
+        itemElement.style.backgroundColor = "transparent";
+        document.removeEventListener("pointermove", start);
+        document.removeEventListener("pointerup", end);
+
+    }
+
+    document.addEventListener("pointermove", start);
+    document.addEventListener("pointerup", end);
 }
+
+
+
 function dragManager(containerElement, itemElement, event) {
     //figure out if dragging container or item
     //call a clamp function in here for items
