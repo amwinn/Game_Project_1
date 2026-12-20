@@ -72,7 +72,7 @@
     left: 10%;
     background-color:rgba(98, 95, 92, 0.7);
     /* background-color: rgb(108, 70, 45, .7); */
-    border-radius: 10px;
+    border-radius: 5px;
     pointer-events: auto;
 
 }
@@ -84,8 +84,8 @@
     height: 15%;
     background-color: rgba(98, 95, 92, 1);
     /* background-color: rgb(108, 70, 45); */
-    border-radius: 10px;
-    color: #968f97;
+    border-radius: 5px;
+    /* color: #968f97; called in the js file*/
     font-size: 2rem;
     display: flex;
     align-items: center;
