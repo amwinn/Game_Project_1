@@ -86,6 +86,7 @@ function dragContainer(e, container) {
 }
 
 function dragItem(e, container, item) {
+    container.uiObject.appendChild(item.uiObject); //no need to remove item element, calling append again seems to move it to top of render stack
     const containerElement = container.uiObject;
     const itemElement = item.uiObject;
     const headerElement = containerElement.querySelector(".defaultContainerHeader");
