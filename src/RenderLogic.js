@@ -173,7 +173,7 @@ export default class RenderLogic{
         })
         //this.renderBackpack(renderer, this.player);
         this.player.backpack.inventory.forEach((item) => {
-            createContainerContents(this.player.backpack.uiObject, item);
+            createContainerContents(this.player.backpack, item);
         })
 
         

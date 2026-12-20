@@ -18,14 +18,15 @@ export function createInventoryContainer(container) {
     headerBar.style.color = "#a28fa4";
     inventoryContainer.appendChild(headerBar);
     headerBar.addEventListener("pointerdown", (e) => {
-        dragContainer(e, inventoryContainer);
+        dragContainer(e, container);
     });
     //return inventoryContainer;
 }
 
 //the loop that iterates through the container could also be outside the function, and then in each iteration of the loop it calls the function
 //would then need to change the parameters of the function to work
-export function createContainerContents(containerElement, item) {
+export function createContainerContents(container, item) {
+    const containerElement = container.uiObject;
     if(item.uiObject !== null || item.state !== ITEM_STATE.INVENTORY) {return;}
     const itemUIObject = document.createElement("div");
     itemUIObject.style.position = "absolute";
@@ -41,7 +42,7 @@ export function createContainerContents(containerElement, item) {
     
     containerElement.appendChild(itemUIObject);
     itemUIObject.addEventListener("pointerdown", (e) => {
-        dragItem(e, containerElement, itemUIObject);
+        dragItem(e, container, item);
     });
     console.log(containerElement.children)
     //create div element
@@ -49,7 +50,8 @@ export function createContainerContents(containerElement, item) {
     //connect element to item with item property such as item.uiObject = createdDivName
 }
 
-function dragContainer(e, containerElement) {
+function dragContainer(e, container) {
+    const containerElement = container.uiObject;
     // const mouse = {x: e.clientX, y: e.clientY};
     const bounds = containerElement.getBoundingClientRect();
     // const x = rect.x;
@@ -83,7 +85,9 @@ function dragContainer(e, containerElement) {
 
 }
 
-function dragItem(e, containerElement, itemElement) {
+function dragItem(e, container, item) {
+    const containerElement = container.uiObject;
+    const itemElement = item.uiObject;
     const headerElement = containerElement.querySelector(".defaultContainerHeader");
     const headerBounds = headerElement.getBoundingClientRect();
     const containerBounds = containerElement.getBoundingClientRect();
