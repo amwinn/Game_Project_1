@@ -76,9 +76,9 @@ export const enemyMasterArray = [
     rangedEntityArray
 ];
 
-let playerPosition = new Position(null, null); // was screenSize.width/2, screenSize.height/2 but it is overwritten anyways in gamelogic on init
-let playerSize = new Size(tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].scale.x, tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].scale.y); //both were /1.5
-let player = new Player(playerPosition, playerSize);
+const playerPosition = new Position(null, null); // was screenSize.width/2, screenSize.height/2 but it is overwritten anyways in gamelogic on init
+const playerSize = new Size(tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].scale.x, tileMapConfig.tsize * PLAYER_CONFIG[PLAYER_TYPE.PLAYER].scale.y); //both were /1.5
+const player = new Player(playerPosition, playerSize);
 
 //DEPENDENTS
 const renderLogic = new RenderLogic(camera, player); //originally objectMap, changed to map, easier to type and more concise
@@ -114,16 +114,19 @@ function displayControls() {
     //renderer.textAlign = "center"; //only need if centering on screen, putting in bottom left corner for now
     renderer.fillStyle = "GhostWhite"; //BurlyWood was first choice but was somewhat hard to see
     renderer.fillText(
-        'CONTROLS', 25, screenSize.height - 100
+        'CONTROLS', 25, screenSize.height - 125
     );
     renderer.fillText(
-        'Q: Nova', 25, screenSize.height - 75
+        'Q: Nova', 25, screenSize.height - 100
     );
     renderer.fillText(
-        'T: Blast', 25, screenSize.height - 50
+        'T: Blast', 25, screenSize.height - 75
     );
     renderer.fillText(
-        'Click/E: Mana Drain', 25, screenSize.height - 25
+        'Click/E: Mana Drain', 25, screenSize.height - 50
+    );
+    renderer.fillText(
+        'B: Backpack Toggle', 25,  screenSize.height -25
     );
     renderer.textAlign = "left" //resetting it for the displayVitals func
 }
