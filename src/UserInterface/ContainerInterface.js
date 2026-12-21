@@ -1,11 +1,12 @@
 import { ITEM_STATE } from "../../data/item_data/item_state.js";
 import { GNARLED_STAFF_ICON } from "../../data/item_data/staff_render.js";
+import EquipAction from "../Actions/EquipAction.js";
 import { tileMapConfig } from "../GameLogic/MapLogic.js";
 import { gameUI, screenSize } from "../Main.js";
 
 
 
-export function createInventoryContainer(container) {
+export function createInventoryContainer(entity, container) {
     const inventoryContainer = document.createElement("div");
     inventoryContainer.classList.add("defaultContainer");
     inventoryContainer.style.width = `${container.dw}px`;
@@ -24,7 +25,7 @@ export function createInventoryContainer(container) {
 }
 
 
-export function createContainerContents(container, item) {
+export function createContainerContents(entity, container, item) {
     const containerElement = container.uiObject;
     if(item.uiObject !== null || item.state !== ITEM_STATE.INVENTORY) {return;}
     const itemUIObject = document.createElement("div");
@@ -41,6 +42,9 @@ export function createContainerContents(container, item) {
     itemUIObject.addEventListener("pointerdown", (e) => {
         dragItem(e, container, item);
     });
+    itemUIObject.addEventListener("dblclick", (e) => {
+
+    })
 }
 
 function dragContainer(e, container) {
