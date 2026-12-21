@@ -23,8 +23,7 @@ export function createInventoryContainer(container) {
     //return inventoryContainer;
 }
 
-//the loop that iterates through the container could also be outside the function, and then in each iteration of the loop it calls the function
-//would then need to change the parameters of the function to work
+
 export function createContainerContents(container, item) {
     const containerElement = container.uiObject;
     if(item.uiObject !== null || item.state !== ITEM_STATE.INVENTORY) {return;}
@@ -35,8 +34,6 @@ export function createContainerContents(container, item) {
     itemUIObject.style.backgroundImage = `url("${GNARLED_STAFF_ICON}")`;
     itemUIObject.style.backgroundSize = "contain"; //scales image to div
     itemUIObject.style.backgroundRepeat = "no-repeat";
-    // itemUIObject.style.backgroundColor = "red"
-
     
     item.uiObject = itemUIObject;
     
@@ -44,29 +41,19 @@ export function createContainerContents(container, item) {
     itemUIObject.addEventListener("pointerdown", (e) => {
         dragItem(e, container, item);
     });
-    console.log(containerElement.children)
-    //create div element
-    //createdDivName.style.width/height/backgroundImage:ICON_RENDER or thus akin/backgroundSize:contain, backgroundRepeat: no-repeat
-    //connect element to item with item property such as item.uiObject = createdDivName
 }
 
 function dragContainer(e, container) {
     const containerElement = container.uiObject;
-    // const mouse = {x: e.clientX, y: e.clientY};
     const bounds = containerElement.getBoundingClientRect();
-    // const x = rect.x;
-    // const y = rect.y;
-    // const dw = rect.width;
-    // const dh = rect.height;
+
     const offSet = {
         x: e.clientX - bounds.x,
         y: e.clientY - bounds.y
     }
 
-
     const xMax = screenSize.width - bounds.width;
     const yMax = screenSize.height - bounds.height;
-
 
     function start(e){
         const x = e.clientX - offSet.x;
@@ -82,8 +69,9 @@ function dragContainer(e, container) {
 
     document.addEventListener("pointermove", start)
     document.addEventListener("pointerup", end);
-
 }
+
+
 
 function dragItem(e, container, item) {
     container.uiObject.appendChild(item.uiObject); //no need to remove item element, calling append again seems to move it to top of render stack
@@ -121,16 +109,3 @@ function dragItem(e, container, item) {
     document.addEventListener("pointermove", start);
     document.addEventListener("pointerup", end);
 }
-
-
-
-
-
-
-
-//bstorm
-//dont make box resizeable at first, just get working first
-//click and drag box around
-//make sure items objects in inventory cant be dragged outside (dont worry about delete yet)
-//dragging an item needs to remove and readd the item into the inventory array so that it renders first
-//make simple box for now, dont need art or styling yet
