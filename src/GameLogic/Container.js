@@ -4,6 +4,7 @@ export default class Container {
     constructor() {
         this.inventory = [];
         this.uiObject = null;
+        this.owner = null;
         this.dw = 350;//test property, move to data/config eventually
         this.dh = 350;//test property, move to data/config eventually
         this.position = new Vector2(10,10);
