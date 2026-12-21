@@ -5,6 +5,7 @@ import ProjectileAction from "../Actions/ProjectileAction.js";
 import AbilityAction from "../Actions/AbilityAction.js";
 import { inputState } from "./InputState.js";
 import { dataSet } from "../Main.js";
+import InterfaceAction from "../Actions/InterfaceAction.js";
 
 export const activeMovementKeys = new Set(); //perhaps move to a more centralized area?
 
@@ -62,6 +63,10 @@ export default class InputLogic {
         if(key in defaultKeyBindings && defaultKeyBindings[key] instanceof AbilityAction) {
             defaultKeyBindings[key].process(this.player, dataSet)
             //defaultKeyBindings[key].process(this.player, e, {this.camera, projectilesArray})
+        }
+
+        if(key in defaultKeyBindings && defaultKeyBindings[key] instanceof InterfaceAction) {
+            defaultKeyBindings[key].process(this.player);
         }
 
     }
