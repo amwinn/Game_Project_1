@@ -43,7 +43,7 @@ export default class Player{
         this.stats.mana.current = this.stats.mana.default;
         this.defenses = this.config.defenses;
         this.backpack = new Container();
-        this.equipment = {
+        this.paperdoll = {
             handRight: null,
             handLeft: null
         };
