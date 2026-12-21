@@ -137,7 +137,7 @@ function displayControls() {
 //        renderer.drawImage(item.sprite.image, item.x-camera.x, item.y-camera.x, 64, 64);
 //     });
 // }
-createInventoryContainer(player.backpack);
+createInventoryContainer(player, player.backpack);
 export const userInterface = loadUI();
 let lastTime = null;
 function gameLoop(){
