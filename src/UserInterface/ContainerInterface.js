@@ -43,7 +43,7 @@ export function createContainerContents(entity, container, item) {
         dragItem(e, container, item);
     });
     itemUIObject.addEventListener("dblclick", (e) => {
-
+        console.log("double-clicked")
     })
 }
 
@@ -78,7 +78,6 @@ function dragContainer(e, container) {
 
 
 function dragItem(e, container, item) {
-    container.uiObject.appendChild(item.uiObject); //no need to remove item element, calling append again seems to move it to top of render stack
     const containerElement = container.uiObject;
     const itemElement = item.uiObject;
     const headerElement = containerElement.querySelector(".defaultContainerHeader");
@@ -96,6 +95,9 @@ function dragItem(e, container, item) {
     console.log(xMax, yMax)
 
     function start(e) {
+        //no need to remove item element, calling append again seems to move it to top of render stack
+        //needs to be in start, if outside, will upend the native click/dblclick process
+        container.uiObject.appendChild(item.uiObject); 
         itemElement.style.backgroundColor = "rgba(0,0,0,.5)"
         const x = e.clientX - containerBounds.x - offSet.x;
         const y = e.clientY - containerBounds.y - offSet.y;
