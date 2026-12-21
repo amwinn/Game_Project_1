@@ -17,9 +17,6 @@ export default class Container {
         
     }
 
-    clampItems() {
-        //iterate through array making sure items' x/y are within container bounds
-    }
 
 
 }
