@@ -25,6 +25,15 @@ export default class Item {
         // };
 
     }
+
+    //keeping oldState incase flesh out more logic here
+    switchState(oldState, newState) {
+        if(!ITEM_STATE[newState]) {return;}
+        this.state = ITEM_STATE[newState];
+        this.uiObject = null;
+        this.position.x = null;
+        this.position.y = null;
+    }
     
 }
 
