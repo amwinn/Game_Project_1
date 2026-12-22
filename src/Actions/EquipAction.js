@@ -1,5 +1,17 @@
 export default class EquipAction {
-    constructor(entity) {
+    constructor(entity, container, item) {
+        this.entity = entity;
+        this.container = container;
+        this.item = item;
+
+    }
+
+
+    process() {
+        //dont add validation yet, just simply add item to player equipment obj
+        //then remove from inventory array
+        //create container class function that wipes the uiObject
+        //create an item class function that switches state
 
     }
 }
