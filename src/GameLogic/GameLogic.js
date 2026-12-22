@@ -13,7 +13,7 @@ import Area from "../AbilityEntity/AreaOfEffect.js";
 import Projectile from "../AbilityEntity/Projectile.js";
 import { applyEffects } from "../AbilityLogic/AbilityEffect.js";
 import { biomeSprites } from "../AssetRegistry.js";
-import Item, { worldItems } from "../Item.js";
+import Item, {worldItems} from "../Item/Item.js";
 import { projectilesArray, radialArray, screenSize, test_item_array, testItemMap } from "../Main.js";
 import { animationLogicUpdate } from "./AnimationLogic.js";
 import { getMapHeight, getMapWidth, getTile, tileMap, tileMapConfig, tileMapData } from "./MapLogic.js";

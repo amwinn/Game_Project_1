@@ -9,7 +9,7 @@ import { BIOME_CONFIG } from "../data/biome_data/biome_config.js";
 import { GAMEOBJECT_SUBTYPE, MESH_SUBTYPE, MESH_TYPE } from "../data/biome_data/biome_type.js";
 import { biomeSprites } from "./AssetRegistry.js";
 import { fillBar } from "./UserInterface/Vitals.js";
-import { worldItems } from "./Item.js";
+import { worldItems } from "./Item/Item.js";
 import { createContainerContents } from "./UserInterface/ContainerInterface.js";
 
 
