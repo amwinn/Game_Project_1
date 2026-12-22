@@ -26,8 +26,8 @@ export default class Item {
 
     }
 
-    //keeping oldState incase flesh out more logic here
-    switchState(oldState, newState) {
+
+    switchState(newState) {
         if(!ITEM_STATE[newState]) {return;}
         this.state = ITEM_STATE[newState];
         this.uiObject = null;
