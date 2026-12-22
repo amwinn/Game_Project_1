@@ -1,6 +1,7 @@
 import { ITEM_STATE } from "../../data/item_data/item_state.js";
 import { GNARLED_STAFF_ICON } from "../../data/item_data/staff_render.js";
 import EquipAction from "../Actions/EquipAction.js";
+import { processDoubleClick } from "../GameLogic/ContainerLogic.js";
 import { tileMapConfig } from "../GameLogic/MapLogic.js";
 import { gameUI, screenSize } from "../Main.js";
 
@@ -43,7 +44,7 @@ export function createContainerContents(entity, container, item) {
         dragItem(e, container, item);
     });
     itemUIObject.addEventListener("dblclick", (e) => {
-        console.log("double-clicked")
+        //processDoubleClick();
     })
 }
 
