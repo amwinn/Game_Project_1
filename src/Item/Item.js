@@ -1,6 +1,6 @@
-import { ITEM_STATE } from "../data/item_data/item_state.js";
-import { generateUID, Sprite } from "./Utility.js";
-import { Vector2, Vector3 } from "./Utility.js";
+import { ITEM_STATE } from "../../data/item_data/item_state.js";
+import { generateUID, Sprite } from "../Utility.js";
+import { Vector2 } from "../Utility.js";
 
 export const worldItems = [];
 
