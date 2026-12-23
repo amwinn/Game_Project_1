@@ -1,6 +1,6 @@
 export const ITEM_STATE = {
-    STATELESS: "STATELESS",
-    INVENTORY: "INVENTORY",
-    PAPERDOLL: "PAPERDOLL",
-    WORLD: "WORLD"
+    STATELESS: "stateless",
+    INVENTORY: "inventory",
+    PAPERDOLL: "paperdoll",
+    WORLD: "world"
 }
