@@ -43,9 +43,10 @@ export default class Player{
         this.stats.mana.current = this.stats.mana.default;
         this.defenses = this.config.defenses;
         this.backpack = new Container();
+        this.backpack.owner = this;
         this.paperdoll = {
-            handRight: null,
-            handLeft: null
+            hand_right: null,
+            hand_left: null
         };
         
         //maybe use dot notation for default? not sure, either works.
