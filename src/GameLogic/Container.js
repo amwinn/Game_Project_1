@@ -15,7 +15,10 @@ export default class Container {
     }
 
     removeItem(item) {
-        
+        const index = this.inventory.indexOf(item);
+        if(index>-1) {
+            this.inventory.splice(index, 1);
+        }
     }
 
 
