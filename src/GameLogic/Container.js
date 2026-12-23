@@ -1,3 +1,4 @@
+import { ITEM_STATE } from "../../data/item_data/item_state.js";
 import { Vector2 } from "../Utility.js";
 
 export default class Container {
@@ -12,6 +13,7 @@ export default class Container {
 
     addItem(item) {
         this.inventory.push(item);
+        item.switchState(ITEM_STATE.INVENTORY);
     }
 
     removeItem(item) {
