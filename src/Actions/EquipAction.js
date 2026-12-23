@@ -7,7 +7,8 @@ export default class EquipAction {
     }
 
 
-    process() {
+    process(entity, container, item) {
+        entity.equipment.hand_right = item;
         //dont add validation yet, just simply add item to player equipment obj
         //then remove from inventory array
         //create container class function that wipes the uiObject
