@@ -29,8 +29,8 @@ export default class Item {
 
     switchState(newState) {
         if(!Object.values(ITEM_STATE).includes(newState)) {return;}
-        this.state = ITEM_STATE[newState];
-        this.uiObject.remove();
+        this.state = newState;
+        this.uiObject?.remove();
         this.uiObject = null;
         this.position.x = null;
         this.position.y = null;
