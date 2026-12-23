@@ -30,4 +30,5 @@ function equip(entity, container, item) {
     entity.paperdoll[slot] = item;
     container.removeItem(item);
     item.switchState(ITEM_STATE.PAPERDOLL);
+    console.log(container.inventory)
 }
