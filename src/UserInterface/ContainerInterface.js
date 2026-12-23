@@ -44,7 +44,7 @@ export function createContainerContents(entity, container, item) {
         dragItem(e, container, item);
     });
     itemUIObject.addEventListener("dblclick", (e) => {
-        //processDoubleClick();
+        processDoubleClick(entity, container, item);
     })
 }
 
