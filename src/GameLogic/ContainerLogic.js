@@ -1,9 +1,14 @@
+import { ITEM_STATE } from "../../data/item_data/item_state.js";
+import { getEquipSlot } from "../Item/ItemLogic.js";
+
 export function processDoubleClick(entity, container, item) {
+    console.log("d")
     switch(container.owner) {
         case entity :
-            equip();
+            console.log("s")
+            equip(entity, container, item);
             break;
-        case !entity :
+        default :
             containerTransfer();
             break;
     }
@@ -18,5 +23,12 @@ function containerTransfer(item, oldContainer, newContainer) {
 }
 
 function equip(entity, container, item) {
-
+    const slot = getEquipSlot(item);
+    if(entity.paperdoll[slot]!== null) {
+        container.addItem(entity.paperdoll[slot]);
+    } 
+    entity.paperdoll[slot] = item;
+    container.removeItem(item);
+    item.uiObject = null;
+    //item.switchState(ITEM_STATE.PAPERDOLL);
 }
