@@ -17,7 +17,9 @@ export const gnarled_staff = {
     },
     form: {
         type: "staff",
-        slot: "weapon",
+        sub_type: "two-hand",
+        slot_primary: "hand_right",
+        slot_secondary: "hand_left", //maybe null if two hand? or can be either hand but no other item in other hand
         data_config: {
             icon_sprite: GNARLED_STAFF_ICON,
             render: GNARLED_STAFF_RENDER,
