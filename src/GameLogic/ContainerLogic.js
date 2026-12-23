@@ -29,6 +29,5 @@ function equip(entity, container, item) {
     } 
     entity.paperdoll[slot] = item;
     container.removeItem(item);
-    item.uiObject = null;
-    //item.switchState(ITEM_STATE.PAPERDOLL);
+    item.switchState(ITEM_STATE.PAPERDOLL);
 }
