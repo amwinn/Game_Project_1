@@ -3,7 +3,7 @@
 import { CREATURE_RENDER } from "../../data/entity_data/entity_render.js";
 import { PLAYER_RENDER } from "../../data/entity_data/entity_render.js";
 import { MOVE_STATE } from "../../data/entity_data/entity_state.js";
-import { forestCreatureSprites, greaterForestCreatureSprites, playerSprites } from "../AssetRegistry.js";
+import { forestCreatureSprites, greaterForestCreatureSprites, playerSprites, paperdollRenders } from "../AssetRegistry.js";
 import { activeMovementKeys } from "../Input/InputLogic.js";
 // let playerSprites = loadEntityRenders(PLAYER_RENDER);
 // let forest_creatureSprites = loadEntityRenders(CREATURE_RENDER["forest_creature"]);
@@ -13,6 +13,7 @@ export function animationLogicUpdate(deltaTime, player, entityArraysObject) {
     playerSpriteManager(player, deltaTime);
     spriteManager_meleeForestSprite(entityArraysObject.meleeEntityArray, player);
     spriteManager_mageForestSprite(entityArraysObject.rangedEntityArray, player);
+    spriteManager_equipment(player);
 
 }
 //slowly implement the animations frames to here
@@ -90,8 +91,29 @@ function spriteManager_mageForestSprite(array,player){
     })
 }
 
-function spriteManager_equipment(entity) {
-    if(entity.equipment) {
-        
+
+
+export function spriteManager_equipment(entity) {
+    const direction = entity.animationDirection;
+    const index = entity.animationIndex;
+    const moveState = entity.moveState;
+    const paperdoll = paperdollRenders;
+    for(const slot in entity.paperdoll) {
+        if(entity.paperdoll[slot] === null) {return};
+        const item = entity.paperdoll[slot];
+        const renderGroup = paperdollRenders[item.itemData.form.slot_primary]
+        item.sprite = renderGroup.walk[direction][index]
     }
+    if(direction === "left") {
+        //righthand, armor, lefthand (make func that groups them all in order)
+    }
+
+    if(direction === "right") {
+        //lefthand,armor, righthand (make func that groups them all in order)
+    }
+    //need player animationDirection
+    //need player animationIndex
+    //need player moveState
+    //if(animationDirection === "left") {renderLeftDirection()}
+    //if(animationDirection === "right") {renderRightDirection()}
 }
