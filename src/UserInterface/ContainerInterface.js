@@ -79,6 +79,7 @@ function dragContainer(e, container) {
 
 
 function dragItem(e, container, item) {
+    e.preventDefault(); //needed to prevent native html5 shenanigans, was causing red circle cursor icon to pop
     const containerElement = container.uiObject;
     const itemElement = item.uiObject;
     const headerElement = containerElement.querySelector(".defaultContainerHeader");
