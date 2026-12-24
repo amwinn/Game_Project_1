@@ -1,6 +1,7 @@
 import { CREATURE_RENDER, PLAYER_RENDER } from "../data/entity_data/entity_render.js";
 import { BIOME_RENDER } from "../data/biome_data/biome_render.js";
 import { Sprite } from "./Utility.js";
+import { GNARLED_STAFF_RENDER } from "../data/item_data/staff_render.js";
 //import all sprite paths here perhaps?
 //can act sort of as a registry akin to the spell registry
 
@@ -41,6 +42,10 @@ export const biomeSprites = loadBiomeRenders(BIOME_RENDER);
 export const playerSprites = loadEntityRenders(PLAYER_RENDER);
 export const forestCreatureSprites = loadEntityRenders(CREATURE_RENDER["forest_creature"]);
 export const greaterForestCreatureSprites = loadEntityRenders(CREATURE_RENDER["greater_forest_creature"]);
+
+
+
+export const handRightSprites = loadEntityRenders(GNARLED_STAFF_RENDER);
 
 
 
