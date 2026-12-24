@@ -28,6 +28,7 @@ export default class Item {
 
 
     switchState(newState) {
+        console.log("changing state from " + this.state + " to "+ newState )
         if(!Object.values(ITEM_STATE).includes(newState)) {return;}
         this.state = newState;
         this.uiObject?.remove();
