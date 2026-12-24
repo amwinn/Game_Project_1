@@ -145,6 +145,17 @@ export default class RenderLogic{
         })
     }
 
+    renderPaperdoll(renderer, entity) {
+        if(!entity.paperdoll || !entity.sprite) {return};
+        for(const slot in entity.paperdoll) {
+            const item = entity.paperdoll[slot];
+            if(item !== null) {
+                this.renderSprite(renderer, item.sprite, entity.position.x, entity.position.y, entity.size.dw, entity.size.dh);
+            }
+        }
+
+    }
+
 
 //REMEMBER: first to render means deepest on the render layer, if wanting to cover other rendered objects, must be rendered AFTER said objects
     renderHandler(renderer) {      
@@ -158,6 +169,7 @@ export default class RenderLogic{
         this.renderObjects(renderer, gameObjectArray, this.camera);
         //this.renderObjects(renderer);
         this.renderPlayer(renderer, this.player, this.camera);
+        this.renderPaperdoll(renderer, this.player);
 
         meleeEntityArray.forEach((entity, i) => {
             this.renderEntity(renderer,entity, this.camera);
