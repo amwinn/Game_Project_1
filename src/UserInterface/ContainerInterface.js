@@ -94,7 +94,6 @@ function dragItem(e, container, item) {
     const yMin = containerBounds.y - headerBounds.y + headerBounds.height;
     const xMax = containerBounds.width - itemBounds.width;
     const yMax = containerBounds.height - itemBounds.height;
-    console.log(xMax, yMax)
 
     function start(e) {
         //no need to remove item element, calling append again seems to move it to top of render stack
