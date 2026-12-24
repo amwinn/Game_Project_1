@@ -2,7 +2,7 @@ import { Sprite, Position } from "./Utility.js";
 import { PLAYER_RENDER } from "../data/entity_data/entity_render.js";
 import { PLAYER_CONFIG } from "../data/entity_data/entity_config.js";
 import { PLAYER_TYPE } from "../data/entity_data/entity_type.js";
-import { ENTITY_STATE } from "../data/entity_data/entity_state.js";
+import { ENTITY_STATE, MOVE_STATE } from "../data/entity_data/entity_state.js";
 import { updateModifiers } from "./AbilityLogic/ModifierLogic.js";
 import { screenSize } from "./Main.js";
 import Container from "./GameLogic/Container.js"
@@ -31,6 +31,7 @@ export default class Player{
         // this.mana = 100;//rough draft
         // this.max_mana = 100;
         this.spawnState = ENTITY_STATE.UNSPAWNED;
+        this.moveState = MOVE_STATE.IDLE;
         this.base_speed = 332;
         this.speed = this.base_speed; //was 1, could make this.base_speed
         this.modifiers = [];
