@@ -52,7 +52,7 @@ export const paperdollRenders = {
 }
 //export const handRightSprites = loadEntityRenders(GNARLED_STAFF_RENDER);
 
-
+//WIP
 function createPaperdollRenderGroups(entity) {
     const paperdoll = entity.paperdoll;
     const paperdollRenders = {}; //return this
@@ -62,6 +62,12 @@ function createPaperdollRenderGroups(entity) {
         paperdollRenders[slot] = loadEntityRenders(item.itemData.form.data_config.render);
     }
 
+}
+
+//WIP
+export function updatePaperdollRenders(paperdoll, paperdollRenders, slot, item) {
+    //for const slot of paperdoll if slot === null paperdollRenders[slot], delete paperdollRenders[slot]
+    //paperdollRenders[slot] = loadEntityRenders(item.itemData.form.data_config.render);
 }
 
 //when a new item is equipped during equipAction, can do slot = getEquipSlot, then paperdollRenders[equipSlot] = loadEntityRenders(item.itemData.form.data_config.render); or something akin to this
