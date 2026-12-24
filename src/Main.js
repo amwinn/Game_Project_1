@@ -36,7 +36,8 @@ import { createInventoryContainer } from "./UserInterface/ContainerInterface.js"
 // immediate to do:
 // look into moving mapWidth/mapHeight to mapDB.js, place  in the tilemap object perhaps? can also create new object mapSize {w: whatever * whatever, h: whatever * whatever}
 
-document.body.style.cursor = "crosshair";
+document.body.style.cursor = "cell";
+//document.body.style.cursor = "none" will hide it, will need if implementing own
 
 //Canvas / Context
 export const game = document.getElementById("gameCanvas");
