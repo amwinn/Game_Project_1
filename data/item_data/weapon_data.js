@@ -1,4 +1,5 @@
 import { Sprite } from "../../src/Utility.js"
+import { PAPERDOLL_TYPE } from "../paperdoll_data/paperdoll_type.js"
 import { GNARLED_STAFF_ICON, GNARLED_STAFF_RENDER } from "./staff_render.js"
 
 //removed cooldown key because it would just go into the ability data of the ability that is triggered
@@ -18,8 +19,8 @@ export const gnarled_staff = {
     form: {
         type: "staff",
         sub_type: "two-hand",
-        slot_primary: "hand_right",
-        slot_secondary: "hand_left", //maybe null if two hand? or can be either hand but no other item in other hand
+        slot_primary: PAPERDOLL_TYPE.RIGHT_HAND,
+        slot_secondary: PAPERDOLL_TYPE.LEFT_HAND, //maybe null if two hand? or can be either hand but no other item in other hand
         data_config: {
             icon_sprite: GNARLED_STAFF_ICON,
             render: GNARLED_STAFF_RENDER,
