@@ -2,6 +2,7 @@
 
 import { CREATURE_RENDER } from "../../data/entity_data/entity_render.js";
 import { PLAYER_RENDER } from "../../data/entity_data/entity_render.js";
+import { MOVE_STATE } from "../../data/entity_data/entity_state.js";
 import { forestCreatureSprites, greaterForestCreatureSprites, playerSprites } from "../AssetRegistry.js";
 import { activeMovementKeys } from "../Input/InputLogic.js";
 // let playerSprites = loadEntityRenders(PLAYER_RENDER);
@@ -26,9 +27,11 @@ function playerSpriteManager(player, deltaTime) {
     let selectedSpriteSet = playerSprites.walk[player.animationDirection];
 
     if (activeMovementKeys.size > 0) {
+        player.moveState = MOVE_STATE.WALKING;
         player.animationTimer+= deltaTime;
     }
     if (activeMovementKeys.size === 0) {
+        player.moveState = MOVE_STATE.IDLE;
         player.animationIndex = 0;
         player.sprite = selectedSpriteSet[player.animationIndex];
     }
