@@ -2,6 +2,7 @@ import { CREATURE_RENDER, PLAYER_RENDER } from "../data/entity_data/entity_rende
 import { BIOME_RENDER } from "../data/biome_data/biome_render.js";
 import { Sprite } from "./Utility.js";
 import { GNARLED_STAFF_RENDER } from "../data/item_data/staff_render.js";
+import { PAPERDOLL_TYPE } from "../data/paperdoll_data/paperdoll_type.js";
 //import all sprite paths here perhaps?
 //can act sort of as a registry akin to the spell registry
 
@@ -43,10 +44,27 @@ export const playerSprites = loadEntityRenders(PLAYER_RENDER);
 export const forestCreatureSprites = loadEntityRenders(CREATURE_RENDER["forest_creature"]);
 export const greaterForestCreatureSprites = loadEntityRenders(CREATURE_RENDER["greater_forest_creature"]);
 
+function findRenderGroup(entity) {
+    
+}
+export const paperdollRenders = {
+    [PAPERDOLL_TYPE.RIGHT_HAND]: loadEntityRenders(GNARLED_STAFF_RENDER),
+}
+//export const handRightSprites = loadEntityRenders(GNARLED_STAFF_RENDER);
 
 
-export const handRightSprites = loadEntityRenders(GNARLED_STAFF_RENDER);
+function createPaperdollRenderGroups(entity) {
+    const paperdoll = entity.paperdoll;
+    const paperdollRenders = {}; //return this
+    for(const slot in paperdoll) {
+        const item = paperdoll[slot];
+        if(item === null) {continue;}
+        paperdollRenders[slot] = loadEntityRenders(item.itemData.form.data_config.render);
+    }
 
+}
+
+//when a new item is equipped during equipAction, can do slot = getEquipSlot, then paperdollRenders[equipSlot] = loadEntityRenders(item.itemData.form.data_config.render); or something akin to this
 
 
 
