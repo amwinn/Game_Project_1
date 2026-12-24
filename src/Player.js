@@ -8,6 +8,7 @@ import { screenSize } from "./Main.js";
 import Container from "./GameLogic/Container.js"
 import GameLogic from "./GameLogic/GameLogic.js";
 import { tileMapConfig } from "./GameLogic/MapLogic.js";
+import { PAPERDOLL_TYPE } from "../data/paperdoll_data/paperdoll_type.js";
 
 export default class Player{
     constructor(position, size) {
@@ -46,7 +47,7 @@ export default class Player{
         this.backpack = new Container();
         this.backpack.owner = this;
         this.paperdoll = {
-            hand_right: null,
+            [PAPERDOLL_TYPE.RIGHT_HAND]: null,
             hand_left: null
         };
         
