@@ -99,10 +99,10 @@ export function spriteManager_equipment(entity) {
     const moveState = entity.moveState;
     const paperdoll = paperdollRenders;
     for(const slot in entity.paperdoll) {
-        if(entity.paperdoll[slot] === null) {return};
+        if(entity.paperdoll[slot] === null) {continue;}
         const item = entity.paperdoll[slot];
-        const renderGroup = paperdollRenders[item.itemData.form.slot_primary]
-        item.sprite = renderGroup.walk[direction][index]
+        const renderGroup = paperdollRenders[item.itemData.form.slot_primary];
+        item.sprite = renderGroup.walk[direction][index];
     }
     if(direction === "left") {
         //righthand, armor, lefthand (make func that groups them all in order)
