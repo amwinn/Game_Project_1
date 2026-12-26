@@ -24,6 +24,7 @@ import { item_repository } from "../../data/item_data/item_repository.js";
 import { gnarled_staff } from "../../data/item_data/weapon_data.js";
 import { GNARLED_STAFF_RENDER } from "../../data/item_data/staff_render.js";
 import { ITEM_STATE } from "../../data/item_data/item_state.js";
+import { phrygian_cap } from "../../data/item_data/Armor_data/helmet_data.js";
 
 
 let nextMap = false;
@@ -237,7 +238,7 @@ projectileObjectCollision(projectileArray, array) {
                     array.splice(objectIndex, 1);
                 }
                 if(object.type === GAMEOBJECT_TYPE.SPAWNER) {
-                    const item = new Item(item_repository.weapons[gnarled_staff.id]);
+                    const item = new Item(item_repository.armor[phrygian_cap.id]);
                     item.size = {dw: tileMapConfig.tsize, dh: tileMapConfig.tsize};
                     item.position = new Vector2(object.position.x, object.position.y);
                     worldItems.push(item);
