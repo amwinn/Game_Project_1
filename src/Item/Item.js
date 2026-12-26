@@ -16,7 +16,7 @@ export default class Item {
             max: itemData.durability.max
         };
         this.owner = null;
-        this.sprite = new Sprite(itemData.form.data_config.icon_sprite, 50, 50); //will rely on item_render and loaded imagegroup
+        this.sprite = new Sprite(itemData.form.data_config.icon_sprite, null, null); //will rely on item_render and loaded imagegroup
         this.position = new Vector2(null, null);
 
         // this.position = {
