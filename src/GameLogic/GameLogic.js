@@ -230,7 +230,13 @@ radialEntityCollision(radialArray, entityArray) {
 
     })
 }
+
 projectileObjectCollision(projectileArray, array) {
+    const testLootTable = [
+        item_repository.weapons[gnarled_staff.id],
+        item_repository.armor[phrygian_cap.id],
+    ];
+
     projectileArray.forEach((projectile, projectileIndex) => {
         array.forEach((object, objectIndex) => {
             if(this.collisionCheck(projectile, object)) {
@@ -238,11 +244,13 @@ projectileObjectCollision(projectileArray, array) {
                     array.splice(objectIndex, 1);
                 }
                 if(object.type === GAMEOBJECT_TYPE.SPAWNER) {
-                    const item = new Item(item_repository.armor[phrygian_cap.id]);
+                    const lootIndex = Math.round(Math.random()); //either 1 or 0
+                    const item = new Item(testLootTable[lootIndex]);
                     item.size = {dw: tileMapConfig.tsize, dh: tileMapConfig.tsize};
                     item.position = new Vector2(object.position.x, object.position.y);
                     worldItems.push(item);
                     item.state = ITEM_STATE.WORLD;
+                    
                     //test_item_array.push(new Item(item_repository.weapons[gnarled_staff.id], new Sprite("Images/draft_loot_bag1.png", tileMapConfig.tsize/3, tileMapConfig.tsize/3), object.position.x, object.position.y));
                 }
                 projectileArray.splice(projectileIndex, 1);
