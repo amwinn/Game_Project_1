@@ -1,6 +1,7 @@
 import { PAPERDOLL_TYPE } from "../../paperdoll_data/paperdoll_type.js";
 import { PHRYGIAN_CAP_ICON, PHRYGIAN_CAP_RENDER } from "./helmet_render.js";
 
+
 export const phrygian_cap = {
     id:"phrygian_cap",
     display_id: "Phrygian Cap",
