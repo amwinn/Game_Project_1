@@ -141,7 +141,7 @@ export default class RenderLogic{
 
     renderWorldItems(renderer, worldItems){
         worldItems.forEach((item, index) => {
-            this.renderSprite(renderer, item.sprite, item.position.x, item.position.y, 100, 100);
+            this.renderSprite(renderer, item.sprite, item.position.x, item.position.y, tileMapConfig.tsize/2, tileMapConfig.tsize/2);
         })
     }
 
