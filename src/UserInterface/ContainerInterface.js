@@ -33,7 +33,7 @@ export function createContainerContents(entity, container, item) {
     itemUIObject.style.position = "absolute";
     itemUIObject.style.width = `${tileMapConfig.tsize/2}px`;
     itemUIObject.style.height = `${tileMapConfig.tsize/2}px`;
-    itemUIObject.style.backgroundImage = `url("${GNARLED_STAFF_ICON}")`;
+    itemUIObject.style.backgroundImage = `url("${item.itemData.form.data_config.icon_sprite}")`;
     itemUIObject.style.backgroundSize = "contain"; //scales image to div
     itemUIObject.style.backgroundRepeat = "no-repeat";
     
