@@ -1,4 +1,4 @@
-export const PHRYGIAN_CAP_ICON = "../../Images/Items/Armor/Helmets/Cloth/phrygian_cap_red_left.png";
+export const PHRYGIAN_CAP_ICON = "../../Images/Items/Armor/Helmets/Cloth/phrygian_cap_red_icon.png";
 export const PHRYGIAN_CAP_RENDER = {
     idle: {
         left: [
