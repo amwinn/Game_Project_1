@@ -5,6 +5,7 @@ import { GNARLED_STAFF_RENDER } from "../data/item_data/staff_render.js";
 import { PAPERDOLL_TYPE } from "../data/paperdoll_data/paperdoll_type.js";
 import { phrygian_cap } from "../data/item_data/Armor_data/helmet_data.js";
 import { PHRYGIAN_CAP_RENDER } from "../data/item_data/Armor_data/helmet_render.js";
+import { PHRYGIAN_ROBE_RENDER } from "../data/item_data/Armor_data/chest_render.js";
 //import all sprite paths here perhaps?
 //can act sort of as a registry akin to the spell registry
 
@@ -50,8 +51,9 @@ function findRenderGroup(entity) {
     
 }
 export const paperdollRenders = {
+    [PAPERDOLL_TYPE.HELMET]: loadEntityRenders(PHRYGIAN_CAP_RENDER),
+    [PAPERDOLL_TYPE.CHEST]: loadEntityRenders(PHRYGIAN_ROBE_RENDER),
     [PAPERDOLL_TYPE.RIGHT_HAND]: loadEntityRenders(GNARLED_STAFF_RENDER),
-    [PAPERDOLL_TYPE.HELMET]: loadEntityRenders(PHRYGIAN_CAP_RENDER)
 }
 //export const handRightSprites = loadEntityRenders(GNARLED_STAFF_RENDER);
 
