@@ -47,9 +47,10 @@ export default class Player{
         this.backpack = new Container();
         this.backpack.owner = this;
         this.paperdoll = {
+            [PAPERDOLL_TYPE.HELMET]: null,
+            [PAPERDOLL_TYPE.CHEST]: null,
             [PAPERDOLL_TYPE.RIGHT_HAND]: null,
             [PAPERDOLL_TYPE.LEFT_HAND]: null,
-            [PAPERDOLL_TYPE.HELMET]: null,
         };
         
         //maybe use dot notation for default? not sure, either works.
