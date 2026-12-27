@@ -44,10 +44,10 @@ export const spellnova = {
     },
     cooldown: 6,
     resource: [
-        {type: "mana", amount: 40}
+        {type: "mana", amount: 1}
     ],
     required: [
-        {type: "mana", amount: 40}
+        {type: "mana", amount: 10}
     ],
     form: {
         type: "radial", //would like this to eventually be AREA_TYPE["radial"] or akin to that
