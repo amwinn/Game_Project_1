@@ -53,7 +53,6 @@ export default class MovementAction extends Action {
     playerObjectCollision(player, array) {
         array.forEach((object, objectIndex) => {
             if(object.type === GAMEOBJECT_TYPE.PORTAL) {return;}
-            console.log(GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType])
             const gameobjectConfig = 
                 GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType]
                 ? GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType]
