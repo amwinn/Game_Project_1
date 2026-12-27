@@ -53,10 +53,10 @@ export default class MovementAction extends Action {
     playerObjectCollision(player, array) {
         array.forEach((object, objectIndex) => {
             if(object.type === GAMEOBJECT_TYPE.PORTAL) {return;}
-
+            console.log(GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType])
             const gameobjectConfig = 
-                GAMEOBJECT_SUBTYPE_CONFIG[object.type][GAMEOBJECT_SUBTYPE[object.type][object.subType]] 
-                ? GAMEOBJECT_SUBTYPE_CONFIG[object.type][GAMEOBJECT_SUBTYPE[object.type][object.subType]] 
+                GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType]
+                ? GAMEOBJECT_SUBTYPE_CONFIG[object.type][object.subType]
                 : GAMEOBJECT_TYPE_CONFIG[object.type];
             const playerOffset = {
                 x: tileMapConfig.tsize *  PLAYER_CONFIG[player.type].image_padding_offset.x,
