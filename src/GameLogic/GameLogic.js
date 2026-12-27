@@ -20,11 +20,12 @@ import { getMapHeight, getMapWidth, getTile, tileMap, tileMapConfig, tileMapData
 import { movementLogicUpdate } from "./MovementLogic.js";
 import { ABILITY_ENTITY_TYPE } from "../../data/ability_entity_data/ability_entity_type.js";
 import { GAMEOBJECT_SUBTYPE_CONFIG, GAMEOBJECT_TYPE_CONFIG } from "../../data/biome_data/gameobject_config.js";
-import { item_repository } from "../../data/item_data/item_repository.js";
+import { item_repository, loot_table } from "../../data/item_data/item_repository.js";
 import { gnarled_staff } from "../../data/item_data/weapon_data.js";
 import { GNARLED_STAFF_RENDER } from "../../data/item_data/staff_render.js";
 import { ITEM_STATE } from "../../data/item_data/item_state.js";
 import { phrygian_cap } from "../../data/item_data/Armor_data/helmet_data.js";
+import { phrygian_robe } from "../../data/item_data/Armor_data/chest_data.js";
 
 
 let nextMap = false;
@@ -232,10 +233,6 @@ radialEntityCollision(radialArray, entityArray) {
 }
 
 projectileObjectCollision(projectileArray, array) {
-    const testLootTable = [
-        item_repository.weapons[gnarled_staff.id],
-        item_repository.armor[phrygian_cap.id],
-    ];
 
     projectileArray.forEach((projectile, projectileIndex) => {
         array.forEach((object, objectIndex) => {
@@ -244,8 +241,8 @@ projectileObjectCollision(projectileArray, array) {
                     array.splice(objectIndex, 1);
                 }
                 if(object.type === GAMEOBJECT_TYPE.SPAWNER) {
-                    const lootIndex = Math.round(Math.random()); //either 1 or 0
-                    const item = new Item(testLootTable[lootIndex]);
+                    const lootIndex = Math.floor(Math.random()*(loot_table.length)); //whole number between 0 and 2
+                    const item = new Item(loot_table[lootIndex]);
                     item.size = {dw: tileMapConfig.tsize, dh: tileMapConfig.tsize};
                     item.position = new Vector2(object.position.x, object.position.y);
                     worldItems.push(item);
