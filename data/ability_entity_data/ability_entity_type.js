@@ -12,3 +12,10 @@ export const ABILITY_ENTITY_TYPE = {
 //already inherits a type/subtype from the spell data
 
 //for aoe, probably only need an aoe type, not an aoe_radial, aoe_conal etc.
+
+export const MODIFIER_LIFE_TYPE ={
+    TEMPORAL: "temporal",
+    CONDITIONAL: "conditional",
+    INDETERMINATE: "indeterminate"
+    
+}
