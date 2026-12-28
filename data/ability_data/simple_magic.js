@@ -107,7 +107,7 @@ export const spellblast = {
         }
     },
     effect: [
-        {type: "damage", amount: 1},
+        {type: "damage", sub_type: "stamina", amount: 1},
         {type: "fast", duration: 15, amount: 1.5}
     ]
 }
