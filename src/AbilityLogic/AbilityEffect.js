@@ -27,7 +27,7 @@ export function applyEffects(effects, abilityEntity, abilityData, inflictor, inf
                     //console.log("hasmana")
                     inflictor.stats.mana.current += effect.amount;
                 } else if (inflictor.stats.mana && (inflictor.stats.mana.current + effect.amount > inflictor.stats.mana.max)) {
-                    inflictor.mana = inflictor.stats.mana.max;
+                    inflictor.mana.current = inflictor.stats.mana.max;
                 }
                 if(inflicted.stats.mana.current < inflicted.stats.mana.min) {
                     inflicted.stats.mana.current = inflicted.stats.mana.min;
