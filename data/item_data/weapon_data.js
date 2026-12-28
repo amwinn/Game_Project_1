@@ -27,7 +27,9 @@ export const gnarled_staff = {
             //no size in data, think it will have to be tied to player size in order to "snap" the weapon into the right position/place
         },
     },
-    effect: [], //this is essentially the modifications, to attributes, defenses, resources, abilities, etc.
+    effect: [
+        {type: "stat", sub_type: "mana", amount: 20},
+    ], //this is essentially the modifications, to attributes, defenses, resources, abilities, etc.
 }
 //for effects; brainstorm formats and types:
 //type: "stat", sub_type: health, amount: 50
