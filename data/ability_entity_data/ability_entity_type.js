@@ -13,7 +13,7 @@ export const ABILITY_ENTITY_TYPE = {
 
 //for aoe, probably only need an aoe type, not an aoe_radial, aoe_conal etc.
 
-export const MODIFIER_LIFE_TYPE ={
+export const MODIFIER_PERSISTENCE_TYPE ={
     TEMPORAL: "temporal",
     CONDITIONAL: "conditional",
     INDETERMINATE: "indeterminate"
