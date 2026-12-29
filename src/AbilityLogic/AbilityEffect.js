@@ -33,23 +33,14 @@ export function applyEffects(effects, abilityEntity, abilityData, inflictor, inf
                     inflicted.stats.mana.current = inflicted.stats.mana.min;
                 }
                 break;
-                //in progress:
                 case "fast":
+                case "slow":
+                case "stun":
                     if (inflicted.modifiers) {
                         const modifier = new Modifier(effect, inflictor, inflicted, abilityEntity);
                         assignActiveness(inflicted, modifier);
                         inflicted.modifiers.push(modifier); //IMPORTANT effect is an object, not just "slow", slow is the effect object's value for the type key {type:"slow"}
                     }
-                    break;
-                case "slow":
-                    if (inflicted.modifiers) { //&& inflicted.slowed !== true
-                        const modifier = new Modifier(effect, inflictor, inflicted, abilityEntity);
-                        assignActiveness(inflicted, modifier);
-                        inflicted.modifiers.push(modifier); //IMPORTANT effect is an object, not just "slow", slow is the effect object's value for the type key {type:"slow"}
-                        //assignActiveness(effect));
-                        //coordinateModifiers(inflicted, ability, effect);
-                        //inflicted.speed = setSpeed(inflicted);
-                    } 
                     break;
                 case "knockback":
                     //code taken from my gamelogic.js entityCollisionResolution and tweaked to only adjust one entity; if making improvements there, maybe tweak this again
@@ -70,17 +61,8 @@ export function applyEffects(effects, abilityEntity, abilityData, inflictor, inf
                     if(inflicted.position.y >= abilityEntity.position.y) {
                         inflicted.position.y += effect.amount;
                     }
-                    
-                    // inflicted.position.x += (inflicted.velocity.x + effect.amount);
-                    // inflicted.position.y += (inflicted.velocity.y + effect.amount);
                     break;
-                case "stun":
-                    if(inflicted.modifiers) {
-                        const modifier = new Modifier(effect, inflictor, inflicted, abilityEntity);
-                        assignActiveness(inflicted, modifier);
-                        inflicted.modifiers.push(modifier);
-                    }
-                    break;
+
         } 
     }); 
     //cylce through the effects array
