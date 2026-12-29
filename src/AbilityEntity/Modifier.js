@@ -15,6 +15,7 @@ export default class Modifier {
     
     //idk if this is the best way to create duration remaining
     update(deltaTime) {
+        if(this.duration === null) {return};
         this.durationTimer +=deltaTime;
         this.durationRemaining = this.duration -this.durationTimer;
         if(this.durationTimer >= this.duration) {
