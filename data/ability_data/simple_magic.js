@@ -116,17 +116,21 @@ export const spellblast = {
 
 
 
-
+//difference between restore and infuse, damage and leech are that damage and restore dont transfer the stat amount between the inflictor and inflictee, leech will take their hp and give it to you
+//likewise, infuse will take your stat amount and give it to the inflicted, damage and restore's respective stat amounts are created, not transferred 
 
 //DIRECT EFFECTS
 // Damage: type, sub_type, amount
-// Knockback: type, amount
-
-
-
-//EFFECT OVER TIME EFFECTS
+// Restore: type, sub_type, amount
 // Leech: type, sub_type, damage_type, amount
 // Infuse: type, sub_type, damage_type, amount
+
+
+//MOVEMENT EFFECTS
+// Knockback: type, amount
+// Dash: type, amount
+
+//EFFECT OVER TIME EFFECTS
 // Drain: type, sub_type, damage_type(optional), duration, amount, ticks
 // Funnel: type, sub_type, damage_type(optional), duration, amount, ticks
 // ^Note, still undecided on if Funnel needs to have damage_type, even as a consideration; doesn't hurt to have, just incase of the odd spell
