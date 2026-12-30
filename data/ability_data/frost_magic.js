@@ -1,3 +1,5 @@
+import { MODIFIER_PERSISTENCE_TYPE } from "../ability_entity_data/ability_entity_type.js";
+
 export const frostbolt = {
     id:"frostbolt",
     display_id: "Frostbolt",
@@ -23,7 +25,7 @@ export const frostbolt = {
     },
     effect:[
         {type: "damage", sub_type: "health",amount: 5},
-        {type: "slow", duration: 10, amount: 0.3},
+        {type: "slow", duration: 10, amount: 0.3, persistence_type: MODIFIER_PERSISTENCE_TYPE.TEMPORAL},
         {type: "drain", sub_type: "health", duration:10, amount:2, ticks: 5}
     ]
 
