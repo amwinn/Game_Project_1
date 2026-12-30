@@ -48,5 +48,16 @@ export function updateModifiers(entity, deltaTime) {
     entity.speed = returnSpeed(entity);
 }
 
+
+
+//intent is to call these functions only when an item is removed/equipped
+//could even put inside an object? 
+//when adding or removing item:
+//modifierCheck.item.effect.persistence_type
+//which would call as such:
+//const modifierCheck = {MODIFIER_PERSISTENCE_TYPE.CONDITIONAL: updateConditionalModifiers()}
+//or even just make modifierCheck a function with internal switch statement with cases for conditional/indeterminate which is passed as param
+//modifierCheck(item.effect.persistence_type)
+
 function updateConditionalModifiers() {}
 function updateIndeterminateModifiers() {}
