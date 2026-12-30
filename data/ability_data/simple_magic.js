@@ -112,16 +112,24 @@ export const spellblast = {
     ]
 }
 
-//maybe add spritePath?
 
-//if an effect is a dot, or multi tick nova, then under effect, there would be type: damage, amount 10, hitCount/tick: 5, interval: 200, or something akin to this
 
-// Effect Type Formats:
-// Damage: type, amount
-// Fast: type, duration, amount
+
+
+//DIRECT EFFECTS
+// Damage: type, sub_type, amount
 // Knockback: type, amount
-// Slow: type, duration, amount
-// Stun: type, duration
+
+
+
+//EFFECT OVER TIME EFFECTS
 // Drain: type, sub_type, damage_type(optional), duration, amount, ticks
 // Funnel: type, sub_type, damage_type(optional), duration, amount, ticks
 // ^Note, still undecided on if Funnel needs to have damage_type, even as a consideration; doesn't hurt to have, just incase of the odd spell
+
+
+
+//TEMPORAL MODIFIER EFFECTS
+// Fast: type, duration, amount, persistence_type: MODIFIER_PERSISTENCE.TEMPORAL
+// Slow: type, duration, amount, persistence_type: MODIFIER_PERSISTENCE.TEMPORAL
+// Stun: type, duration, persistence_type: MODIFIER_PERSISTENCE.TEMPORAL
