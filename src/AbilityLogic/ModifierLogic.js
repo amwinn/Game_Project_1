@@ -47,3 +47,6 @@ export function updateModifiers(entity, deltaTime) {
     }
     entity.speed = returnSpeed(entity);
 }
+
+function updateConditionalModifiers() {}
+function updateIndeterminateModifiers() {}
