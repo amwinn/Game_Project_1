@@ -125,6 +125,8 @@ export const spellblast = {
 
 
 //EFFECT OVER TIME EFFECTS
+// Leech: type, sub_type, damage_type, amount
+// Infuse: type, sub_type, damage_type, amount
 // Drain: type, sub_type, damage_type(optional), duration, amount, ticks
 // Funnel: type, sub_type, damage_type(optional), duration, amount, ticks
 // ^Note, still undecided on if Funnel needs to have damage_type, even as a consideration; doesn't hurt to have, just incase of the odd spell
