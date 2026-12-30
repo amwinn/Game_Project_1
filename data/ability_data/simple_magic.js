@@ -2,6 +2,8 @@
 //id may be redundant
 //need the array [] for required and effect because ill be feeding into a forEach (unless?), form will mostly all be type, speed, scale - could even add cooldown into there?
 
+import { MODIFIER_PERSISTENCE_TYPE } from "../ability_entity_data/ability_entity_type"
+
 export const spellbolt = {
     id:"spellbolt",
     display_id: "Spellbolt",
@@ -27,7 +29,7 @@ export const spellbolt = {
     },
     effect:[
         {type: "damage", sub_type: "health", amount: 1},
-        {type: "slow", duration: 5, amount: 0.35},
+        {type: "slow", duration: 5, amount: 0.35, persistence_type: MODIFIER_PERSISTENCE_TYPE.TEMPORAL},
         {type: "drain", sub_type: "mana", duration: 10, amount: 1, ticks: 5}, //decided not to tie initital damage into the same effect, keeping a separate type: "damage" format instead
         {type: "drain", sub_type: "health", duration: 20, amount: 1, ticks: 5},
         {type: "drain", sub_type: "stamina", duration: 5, amount: 5, ticks: 3}
@@ -68,8 +70,8 @@ export const spellnova = {
     effect: [
         {type: "damage", sub_type: "health", amount: 10},
         {type: "knockback", amount: 75},
-        {type: "slow", duration: 25, amount: 0.9},
-        {type: "stun", duration: 10},
+        {type: "slow", duration: 25, amount: 0.9, persistence_type: MODIFIER_PERSISTENCE_TYPE.TEMPORAL},
+        {type: "stun", duration: 10, persistence_type: MODIFIER_PERSISTENCE_TYPE.TEMPORAL},
         //{type: "fast", duration: 25, amount: 1.1},
         {type: "funnel", sub_type: "stamina", damage_type: {category: "sorcery", type: "ritual"}, duration: 10, amount: .02, ticks: 12},
         {type: "drain", sub_type: "mana", damage_type: {category: "sorcery", type: "ritual"}, duration: 10, amount: 1, ticks: 10},
@@ -108,7 +110,7 @@ export const spellblast = {
     },
     effect: [
         {type: "damage", sub_type: "stamina", amount: 1},
-        {type: "fast", duration: 15, amount: 1.5}
+        {type: "fast", duration: 15, amount: 1.5, persistence_type: MODIFIER_PERSISTENCE_TYPE.TEMPORAL}
     ]
 }
 
