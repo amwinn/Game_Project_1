@@ -61,7 +61,9 @@ export function updateModifiers(entity, deltaTime) {
 
 function updateConditionalModifiers(entity) {
     if(!entity.modifiers) {alert("No Modifier Array!"); return;}
+    //this function will not handle the stat changes of the modifiers, just modifier activeness, setting to inactive and or delete if not validated (equipped)
 }
 function updateIndeterminateModifiers(entity) {
     if(!entity.modifiers) {alert("No Modifier Array!"); return;}
+    //this function will not handle the stat changes of the modifiers, just modifier activeness, setting to inactive and or delete if not validated (equipped)
 }
