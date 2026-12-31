@@ -57,7 +57,7 @@ export const paperdollRenders = {
 }
 //export const handRightSprites = loadEntityRenders(GNARLED_STAFF_RENDER);
 
-//WIP
+//WIP //make sure not to call in a loop function, only call once, can update each slot on equip/unequip
 function createPaperdollRenderGroups(entity) {
     const paperdoll = entity.paperdoll;
     const paperdollRenders = {}; //return this
@@ -66,7 +66,7 @@ function createPaperdollRenderGroups(entity) {
         if(item === null) {continue;}
         paperdollRenders[slot] = loadEntityRenders(item.itemData.form.data_config.render);
     }
-
+    return paperdollRenders;
 }
 
 //WIP
