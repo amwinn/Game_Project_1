@@ -59,5 +59,9 @@ export function updateModifiers(entity, deltaTime) {
 //or even just make modifierCheck a function with internal switch statement with cases for conditional/indeterminate which is passed as param
 //modifierCheck(item.effect.persistence_type)
 
-function updateConditionalModifiers() {}
-function updateIndeterminateModifiers() {}
+function updateConditionalModifiers(entity) {
+    if(!entity.modifiers) {alert("No Modifier Array!"); return;}
+}
+function updateIndeterminateModifiers(entity) {
+    if(!entity.modifiers) {alert("No Modifier Array!"); return;}
+}
