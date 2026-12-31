@@ -71,7 +71,7 @@ function createPaperdollRenderGroups(entity) {
 }
 
 //WIP
-export function updatePaperdollRenders(paperdoll, paperdollRenders, slot, item) {
+export function updatePaperdollRenders(paperdoll, paperdollRenders, item) {
     const slot = getEquipSlot(item);
     paperdollRenders[slot] = loadEntityRenders(item.itemData.form_data_config.render);
 }
