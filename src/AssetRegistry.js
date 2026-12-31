@@ -6,6 +6,7 @@ import { PAPERDOLL_TYPE } from "../data/paperdoll_data/paperdoll_type.js";
 import { phrygian_cap } from "../data/item_data/Armor_data/helmet_data.js";
 import { PHRYGIAN_CAP_RENDER } from "../data/item_data/Armor_data/helmet_render.js";
 import { PHRYGIAN_ROBE_RENDER } from "../data/item_data/Armor_data/chest_render.js";
+import { getEquipSlot } from "./Item/ItemLogic.js";
 //import all sprite paths here perhaps?
 //can act sort of as a registry akin to the spell registry
 
@@ -71,11 +72,10 @@ function createPaperdollRenderGroups(entity) {
 
 //WIP
 export function updatePaperdollRenders(paperdoll, paperdollRenders, slot, item) {
-    //for const slot of paperdoll if slot === null paperdollRenders[slot], delete paperdollRenders[slot]
-    //paperdollRenders[slot] = loadEntityRenders(item.itemData.form.data_config.render);
+    const slot = getEquipSlot(item);
+    paperdollRenders[slot] = loadEntityRenders(item.itemData.form_data_config.render);
 }
 
-//when a new item is equipped during equipAction, can do slot = getEquipSlot, then paperdollRenders[equipSlot] = loadEntityRenders(item.itemData.form.data_config.render); or something akin to this
 
 
 
