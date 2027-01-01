@@ -1,4 +1,7 @@
+import { MODIFIER_PERSISTENCE_TYPE } from "../../data/ability_entity_data/ability_entity_type";
+
 export function modifyStat(stat, amount) { 
+    
 
 }
 
@@ -10,12 +13,27 @@ export function manageVitalStats(entity) {
 function returnMaxStat(entity, stat) {
     const baselineMax = entity.configReference[stat].max;
     const max = 0;
+    for(const modifier of entity.modifiers) {
+        if(modifier.active === false) {continue;}
+        
+    }
     //iterate through modifiers
     //if active:
     //check for effect.type stat_max (literally stat_max, or whatever effect type is called, not stat parameter)
     //for such type:
     // max += modifer.effect.amount or something akin
     //at end of function, return (baselineMax + max);
+}
+
+function getComponentAmount(effectType, modifierPersistenceType) {
+    const component = 0;
+    for(const modifier of entity.modifiers) {
+        if(modifier.active === false || modifier.persistence_type !== modifierPersistenceType) {continue;}
+        if(modifier.effect.type = effectType) {
+            component += modifier.effect.amount;
+        }
+    }
+    return component;
 }
 
 
