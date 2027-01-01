@@ -24,12 +24,6 @@ function returnMaxStat(entity, stat) {
         }
     }
     return (baselineMax + max);
-    //iterate through modifiers
-    //if active:
-    //check for effect.type stat_max (literally stat_max, or whatever effect type is called, not stat parameter)
-    //for such type:
-    // max += modifer.effect.amount or something akin
-    //at end of function, return (baselineMax + max);
 }
 //didnt need, keeping incase can repurpose for other modification ops
 // function getComponentAmount(entity, effectType, effectSubType, modifierPersistenceType) {
@@ -43,6 +37,3 @@ function returnMaxStat(entity, stat) {
 //     return component;
 // }
 
-
-
-// when calculating max-hp, use player.stats.health.max for runtime, and then when using the baseline default for calculating, use player.configReference.stats.health.max, since it is immutable
