@@ -17,8 +17,11 @@ export function manageVitalStats(entity) {
 function returnMaxStat(entity, stat) {
     const baselineMax = entity.configReference.stats[stat].max;
     let max = 0;
-    for(const type of MODIFIER_PERSISTENCE_TYPE) { 
-        max += getComponentAmount(entity, EFFECT_TYPE.STAT_MAX ,stat, type);
+    for(const modifier of entity.modifiers) {
+        if(!modifier.active) {continue;}
+        if(modifier.effect.type === EFFECT_TYPE.STAT_MAX && modifier.effect.sub_type === stat) {
+            max += modifier.effect.amount;
+        }
     }
     return (baselineMax + max);
     //iterate through modifiers
@@ -28,17 +31,17 @@ function returnMaxStat(entity, stat) {
     // max += modifer.effect.amount or something akin
     //at end of function, return (baselineMax + max);
 }
-
-function getComponentAmount(entity, effectType, effectSubType, modifierPersistenceType) {
-    let component = 0;
-    for(const modifier of entity.modifiers) {
-        if(modifier.active === false || modifier.persistence_type !== modifierPersistenceType) {continue;}
-        if(modifier.effect.sub_type === effectSubType && modifier.effect.type === effectType) {
-            component += modifier.effect.amount;
-        }
-    }
-    return component;
-}
+//didnt need, keeping incase can repurpose for other modification ops
+// function getComponentAmount(entity, effectType, effectSubType, modifierPersistenceType) {
+//     let component = 0;
+//     for(const modifier of entity.modifiers) {
+//         if(modifier.active === false || modifier.persistence_type !== modifierPersistenceType) {continue;}
+//         if(modifier.effect.sub_type === effectSubType && modifier.effect.type === effectType) {
+//             component += modifier.effect.amount;
+//         }
+//     }
+//     return component;
+// }
 
 
 
