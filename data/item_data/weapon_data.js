@@ -40,6 +40,10 @@ export const gnarled_staff = {
 //type: "attribute", sub_type:"wisdom", amount: 4, descr: "+4 wisdom"
 
 
+//could make new effect types, called "modify_stat", "modify_max_stat", sub_type will be the stat itself, such as "health", "stamina", "mana"
+//persistence_type can be any MODIFIER_PERSISTENCE_TYPE
+
+
 
 
 
