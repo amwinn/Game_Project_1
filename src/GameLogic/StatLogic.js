@@ -8,15 +8,18 @@ export function modifyStat(stat, amount) {
 export function manageVitalStats(entity) {
     //check each stat, if stat.current > stat.max, stat.current = stat.max
     //check if health = 0, if so state = dead or delete - something akin
+    for(const stat of entity.stats) {
+        entity.stats.stat.max = returnMaxStat(entity, stat);
+    }
 }
 
 function returnMaxStat(entity, stat) {
     const baselineMax = entity.configReference[stat].max;
     const max = 0;
-    for(const modifier of entity.modifiers) {
-        if(modifier.active === false) {continue;}
-        
+    for(const type of MODIFIER_PERSISTENCE_TYPE) { 
+        max += getComponentAmount(stat, type);
     }
+    return (baselineMax + max);
     //iterate through modifiers
     //if active:
     //check for effect.type stat_max (literally stat_max, or whatever effect type is called, not stat parameter)
