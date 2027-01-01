@@ -1,6 +1,11 @@
+import { MODIFIER_PERSISTENCE_TYPE } from "../../data/ability_entity_data/ability_entity_type.js";
 import { returnSpeed } from "../GameLogic/MovementLogic.js";
 
 export function assignActiveness(entity, newModifier) {
+    if(newModifier.persistenceType !== MODIFIER_PERSISTENCE_TYPE.TEMPORAL) {
+        newModifier.active = true;
+        return;
+    }
     for(const modifier of entity.modifiers) {
         if(modifier === newModifier) {
             continue; //mainly for updateActiveness() to not check agains itself
