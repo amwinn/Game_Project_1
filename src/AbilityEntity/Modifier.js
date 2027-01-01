@@ -4,7 +4,7 @@ export default class Modifier {
         this.source = inflictor;
         this.inflicted = inflicted;
         this.ability = ability;
-        this.persistence_type = effect?.persistence_type ?? null;
+        this.persistenceType = effect?.persistence_type ?? null;
         this.duration = effect?.duration ?? null;
         this.amount = effect?.amount ?? null;
         this.durationTimer = 0;
