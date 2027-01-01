@@ -15,7 +15,7 @@ export function manageVitalStats(entity) {
 
 function returnMaxStat(entity, stat) {
     const baselineMax = entity.configReference[stat].max;
-    const max = 0;
+    let max = 0;
     for(const type of MODIFIER_PERSISTENCE_TYPE) { 
         max += getComponentAmount(stat, type);
     }
@@ -29,7 +29,7 @@ function returnMaxStat(entity, stat) {
 }
 
 function getComponentAmount(effectType, modifierPersistenceType) {
-    const component = 0;
+    let component = 0;
     for(const modifier of entity.modifiers) {
         if(modifier.active === false || modifier.persistence_type !== modifierPersistenceType) {continue;}
         if(modifier.effect.type = effectType) {
