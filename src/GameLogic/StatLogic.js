@@ -29,7 +29,7 @@ function returnMaxStat(entity, stat) {
 // function getComponentAmount(entity, effectType, effectSubType, modifierPersistenceType) {
 //     let component = 0;
 //     for(const modifier of entity.modifiers) {
-//         if(modifier.active === false || modifier.persistence_type !== modifierPersistenceType) {continue;}
+//         if(modifier.active === false || modifier.persistenceType !== modifierPersistenceType) {continue;}
 //         if(modifier.effect.sub_type === effectSubType && modifier.effect.type === effectType) {
 //             component += modifier.effect.amount;
 //         }
