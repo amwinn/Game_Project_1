@@ -1,12 +1,16 @@
 import { ITEM_STATE } from "../../data/item_data/item_state.js";
+import { applyEffects } from "../AbilityLogic/AbilityEffect.js";
+import EquipAction from "../Actions/EquipAction.js";
 import { getEquipSlot } from "../Item/ItemLogic.js";
 
 export function processDoubleClick(entity, container, item) {
     console.log("d")
     switch(container.owner) {
         case entity :
-            console.log("s")
-            equip(entity, container, item);
+            const equipAction = new EquipAction(entity, container, item);
+            equipAction.process();
+            //equip(entity, container, item);
+            
             break;
         default :
             containerTransfer();
@@ -22,7 +26,7 @@ function containerTransfer(item, oldContainer, newContainer) {
 
 }
 
-function equip(entity, container, item) {
+export function equip(entity, container, item) {
     const slot = getEquipSlot(item);
     if(entity.paperdoll[slot]!== null) {
         container.addItem(entity.paperdoll[slot]);
@@ -30,5 +34,6 @@ function equip(entity, container, item) {
     entity.paperdoll[slot] = item;
     container.removeItem(item);
     item.switchState(ITEM_STATE.PAPERDOLL);
+    applyEffects(item.itemData.effect, item, item.itemData, entity, entity)
     console.log(container.inventory)
 }
