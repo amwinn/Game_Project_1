@@ -1,4 +1,6 @@
 import { Sprite } from "../../src/Utility.js"
+import { MODIFIER_PERSISTENCE_TYPE } from "../ability_entity_data/ability_entity_type.js"
+import { EFFECT_SUB_TYPE, EFFECT_TYPE } from "../effect_data/effect_type.js"
 import { PAPERDOLL_TYPE } from "../paperdoll_data/paperdoll_type.js"
 import { GNARLED_STAFF_ICON, GNARLED_STAFF_RENDER } from "./staff_render.js"
 
@@ -29,6 +31,7 @@ export const gnarled_staff = {
     },
     effect: [
         {type: "stat", sub_type: "mana", amount: 20},
+        {type: EFFECT_TYPE.STAT_MAX, sub_type: EFFECT_SUB_TYPE.MANA, amount: 50, peristence_type: MODIFIER_PERSISTENCE_TYPE.CONDITIONAL}
     ], //this is essentially the modifications, to attributes, defenses, resources, abilities, etc.
 }
 //for effects; brainstorm formats and types:
