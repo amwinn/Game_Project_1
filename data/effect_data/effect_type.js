@@ -1,6 +1,14 @@
 export const EFFECT_TYPE = {
+    STAT_MIN: "stat_min",
     STAT_MAX: "stat_max",
-    STAT: "stat", //stat.current
+    STAT_CURRENT: "stat_current", //stat.current
+    LEECH: "leech",
+    INFUSE: "infuse",
+    DRAIN: "drain",
+    FUNNEL: "funnel:",
+    FAST: "fast",
+    SLOW: "slow",
+    STUN: "stun",
 }
 
 export const EFFECT_SUB_TYPE = {
