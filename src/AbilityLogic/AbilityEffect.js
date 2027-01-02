@@ -1,3 +1,4 @@
+import { EFFECT_TYPE } from "../../data/effect_data/effect_type.js";
 import EffectOverTime from "../AbilityEntity/EffectOverTime.js";
 import Modifier from "../AbilityEntity/Modifier.js";
 import { applyDamage } from "./Damage.js";
@@ -7,6 +8,12 @@ import { assignActiveness, updateActiveness } from "./ModifierLogic.js";
 export function applyEffects(effects, abilityEntity, abilityData, inflictor, inflicted) {
     effects.forEach((effect) => {
         switch(effect.type) {
+            //temp
+            //will create modifier, then add modifier to modifier array, then get the max stat from returnMaxStat in statlogic.js
+            case EFFECT_TYPE.STAT_MAX:
+                inflicted.stats[effect.sub_type].max += effect.amount;
+                break;
+            //end temp
             case "drain":
             case "funnel":
                 const effectOverTime = new EffectOverTime(effect, inflictor, inflicted, abilityEntity, abilityData);
