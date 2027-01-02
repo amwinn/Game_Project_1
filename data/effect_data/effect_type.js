@@ -16,3 +16,9 @@ export const EFFECT_SUB_TYPE = {
     STAMINA: "stamina",
     MANA: "mana",
 }
+
+export const EFFECT_GROUP = {
+    DIRECT: "direct",
+    MODIFIER: "modifier",
+    EFFECT_OVER_TIME: "effect_over_time",
+}
